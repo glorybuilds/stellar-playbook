@@ -10,6 +10,7 @@ import {
   fetchTransactionMemo,
   explorerTxUrl,
 } from './stellar.js'
+import { validateAmount, validateMemo } from './validate.js'
 
 export const lesson = {
   id: 'lesson-3',
@@ -117,21 +118,12 @@ console.log(submitted.hash)`,
       },
     ],
     run: async ({ prev, inputs }) => {
-      const amount = String(inputs.amount ?? '').trim()
-      const memo = String(inputs.memo ?? '').trim()
-      if (!/^\d+(\.\d{1,7})?$/.test(amount) || Number(amount) <= 0) {
-        throw new Error(
-          "Amount must be a positive number with up to 7 decimals (Stellar's precision) — e.g. 25 or 0.5.",
-        )
-      }
-      if (!memo) {
-        throw new Error('Enter a memo — writing and verifying the memo is the point of this lesson.')
-      }
-      if (new TextEncoder().encode(memo).length > 28) {
-        throw new Error(
-          'A Stellar text memo is limited to 28 bytes — shorten the memo (e.g. "invoice-2026-001").',
-        )
-      }
+      const a = validateAmount(inputs.amount)
+      if (!a.ok) throw new Error(a.error)
+      const m = validateMemo(inputs.memo)
+      if (!m.ok) throw new Error(m.error)
+      const amount = a.value
+      const memo = m.value
       const { sender, recipient } = prev('step-1')
       const payment = await sendPayment(sender.secret, recipient.publicKey, amount, memo)
       return {

@@ -1,17 +1,17 @@
 # Progress
 
-- Session: 2 | Phase: 1 of 3 | Task: hardening H1–H11 nearly complete; blind judge #3 running
-- Overall: 51% Phase-1 completion (12/13 DONE; P1.T12 human-only) + hardening track 9/11 DONE
-- Phase 1: 12/13 = 92% verified | Session 2: started 02:31 UTC 2026-12-29, deadline 20:00 UTC
-- Live: https://glorybuilds.github.io/stellar-playbook/ (Pages run 52513602095 success, deployed from 672b2d8; serves index-DXDfr-sG.js)
-- Repo: https://github.com/glorybuilds/stellar-playbook (public, main @ 672b2d8 + pending README/memory docs commit)
-- Tests: 54/54 vitest pass (29 registry, 13 lessons, 12 seed)
-- Build: ✓ 11s; index 184.42 kB (59.61 kB gzip) + lazy SDK chunk 941.84 kB (255.92 kB gzip)
-- Verified in real browser on DEPLOYED build (11:46–11:47 UTC): home copy 3 lessons; Showcase 8 cards + Copy→"Copied"; Opportunities 8 rows; Handles checksum-invalid rejected, seed `stella` verified; Lesson 3 completed 4/4 with edited 12.5 XLM + memo `live-final-42`, Horizon read-back confirmed, tx 81365d1b…c0853 ledger 6504238 (Horizon independent check OK), 1/3 lessons completed, 0 console errors.
-- Verified on local prod build (11:28–11:39 UTC): Lesson 2 5/5 (1000.0000000 PLAY from Horizon), Lesson 3 4/4 (42 XLM + invoice-2026-42), step re-run invalidation, StrKey checksum rejection + verified lookup.
-- Smoke evidence: scripts/evidence.txt (Lesson 1 tx 315bf2ce… ledger 6499327), scripts/evidence-lesson2.txt (trustline 0d37651e…, issuance 9d9ff0fc…, 1000 PLAY), scripts/evidence-lesson3.txt (memo tx 9d801bd2… ledger 6503989).
-- Docs: README rewritten with evidence table; docs/FEATURE-GUIDE.md rewritten from shipped build; docs/tour/onboarding.html rebuilt (838 kB, 7 slides, real screenshots, 26 pins, keyboard nav, 0 external requests, 0 console errors).
-- H status: H1–H9 DONE, H11 DONE; H10 blind judge #3 dispatched 11:50 UTC.
-- Remaining: H10 judge #3 verdict → fix high-point gaps if any → final docs commit + push → remind user of P1.T12 (DoraHacks register + submit).
-- Note: DoraHacks page (per Worker D fetch, 11:30 UTC) said deadline extended to 2027-01-01 17:00 UTC; do NOT rely on it — plan against 2026-12-29 20:00 UTC and tell the user to register today.
-- Last updated: 2026-12-29 11:53 UTC
+- Session: 2 (lead) | Phase: 1 of 3 | Task: judge-#3 fixes done + verified; committing/pushing; then P1.T14 Marketplace + P1.T15 rename finish (manager scope 11:45 UTC)
+- Phase 1: 12/15 DONE (80%; overall 0.55 × 0.80 = 44%) — manager added P1.T14 Marketplace (NOT DONE) and P1.T15 rename (IN PROGRESS) at 11:45 UTC; P1.T12 human-only
+- Session 2: started 02:31 UTC 2026-12-29, deadline 20:00 UTC (work before then counts); DoraHacks page mentioned an extension to 2027-01-01 17:00 UTC — do NOT rely on it
+- Live: https://glorybuilds.github.io/stellar-playbook/ (last deployed build: 672b2d8, serves index-DXDfr-sG.js; judge-#3 fixes built locally as index-BarbPSDB.js, push pending)
+- Repo: https://github.com/glorybuilds/stellar-playbook (public, MIT, main @ 5f922be = origin/main; working tree has judge-#3 fixes)
+- Tests: **74/74 vitest pass in 5 files** (handles-registry 29, lessons 13, seed-data 12, unit-state 10, stellar-helpers 10), verified 12:09 UTC
+- Build (judge-#3 fixes): ✓ 17.25s; index-BarbPSDB.js 185.13 kB (59.82 gzip) + lazy SDK chunk stellar-sdk.min-BxGQKCie.js 941.39 kB (255.70 gzip) + LessonPage-DJOtwbdR.js 28.31 kB + HandleDemo-Dd61InRx.js 14.18 kB
+- Judge #2: 73/100 BLOCK → H1–H11 remediation shipped (672b2d8, d06a401, 5f922be).
+- Judge #3 (fresh independent subagent): **81/100 SHIP** — working 28/30, innovation 18/25, market fit 19/25, code quality 16/20. Independently verified 54/54 tests, build, live asset hashes, 7/7 tx on Horizon, 17/17 URLs 200, tour structure. 9 defects → fixed as J1–J9.
+- Judge probe note: `stella` seed address GCEXPUUK… funded with 10,000 testnet XLM by judge's Friendbot call (tx 82c99506430e4a448c220c57d9448c68d9cac74d2b17617f6bf5aecc85bd0e46); secret discarded/unknown; UI now says sample keys whose secrets were discarded and funds are unrecoverable.
+- Verified on rebuilt prod build (vite preview :4785, 12:00–12:03 UTC, 0 console errors): Home (new lede/cards/footer); Learn header/progress line; Lesson 1 steps 1–3 → payment tx 7e22d831998f7800e3487e0a21f9f57d4f9d4dcbaaaee80d6b817fd0fbf23263 ledger 6504409; Lesson 3 4/4 with edited 42 XLM + memo invoice-2026-42 → tx 6136506a72f024f8c10486373f413d7d9d3366eddd1528d8045c459084acb29a ledger 6504419, Horizon read-back memo_type text, banner "Lesson complete — every step ran for real…", 1/3 lessons; Handles "✓ Has a handle (demo)" + self-declared disclaimer + unknown warning + checksum reject; Showcase 8 cards + h1 + Copy→"Copy failed" under blocked clipboard with matching aria-live text; Opportunities 8 rows + h1; preview killed, port closed, tabs closed.
+- Tour rebuilt from that build: docs/tour/onboarding.html 733,785 bytes, 7 slides, 24 callouts, fresh screenshots 01–07; verified in browser (7 slides, active image 1200×723, pins 4/3/4/4/3/2/4, 0 external URLs, 0 console errors). README now embeds 3 real screenshots from docs/screenshots/.
+- Docs: README re-synced (honest labels, timestamp ~11:18 UTC, smoke-script note, "core code", 74 tests, screenshots); FEATURE-GUIDE re-synced (74 tests, new UI strings, handles wording, smoke note).
+- Remaining after this push: P1.T14 Marketplace tab with six sibling products (free listings, four parts each + repo links, tests, browser verify, docs/tour), P1.T15 rename finish (tour title/h1/footer/alts, docs wording, tests), P1.T12 human-only DoraHacks register + Submit.
+- Last updated: 2026-12-29 12:12 UTC (13:12 local)

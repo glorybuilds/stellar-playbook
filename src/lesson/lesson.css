@@ -100,3 +100,4 @@
   font: inherit; font-size: 14px; font-weight: 400;
 }
 .lesson-input:focus { outline: none; border-color: var(--accent); }
+.lesson-input:focus-visible { outline: 2px solid var(--accent2); outline-offset: 1px; }

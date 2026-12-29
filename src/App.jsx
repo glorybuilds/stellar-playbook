@@ -22,9 +22,10 @@ function Home({ go }) {
         Learn Stellar <span className="accent">by building.</span>
       </h1>
       <p className="lede">
-        Not a course you read — a class you <em>do</em>. Every step explains the code, then runs it
-        for real on Stellar&apos;s test network with one click. Learn by doing, see what others
-        built, and prove who you pay with verified handles.
+        Not a course you read — a class you <em>do</em>. Every step explains the code, then does
+        real work with one click: keys generated in your browser, transactions and reads on
+        Stellar&apos;s test network. Learn by doing, see what others built, and try a demo of an
+        address-spoofing check with handles.
       </p>
       <div className="hero-actions">
         <button className="btn btn-primary" onClick={() => go('learn')}>
@@ -37,7 +38,7 @@ function Home({ go }) {
       <div className="grid grid-4">
         <div className="card">
           <h3>📚 Learn</h3>
-          <p>Three interactive lessons: click Run and a real transaction hits Stellar testnet. Show-me-the-code on every step.</p>
+          <p>Three interactive lessons: generate keys in your browser and send real transactions on Stellar testnet. Show-me-the-code on every step.</p>
         </div>
         <div className="card">
           <h3>🛠️ Showcase</h3>
@@ -45,7 +46,7 @@ function Home({ go }) {
         </div>
         <div className="card">
           <h3>🛡️ Verified Handles</h3>
-          <p>One unique username per person, bound to a Stellar address — a client-side demo of Stellar&apos;s SEP-2 federation flow. Stop address spoofing.</p>
+          <p>One username per address, as Stellar&apos;s SEP-2 federation describes. A client-side demo of an address-spoofing check — real server and wallet ownership proof are Phase 2.</p>
         </div>
         <div className="card">
           <h3>🚀 Grow</h3>
@@ -62,14 +63,16 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <button className="brand" onClick={() => go('home')}>
-          ✦ Stellar Playbook
+        <button type="button" className="brand" onClick={() => go('home')}>
+          ✦ Constella / Stellar Commons
         </button>
-        <nav className="tabs">
+        <nav className="tabs" aria-label="Main">
           {TABS.map((t) => (
             <button
               key={t.id}
+              type="button"
               className={'tab' + (tab === t.id ? ' active' : '')}
+              aria-current={tab === t.id ? 'page' : undefined}
               onClick={() => go(t.id)}
             >
               {t.label}
@@ -87,7 +90,7 @@ export default function App() {
         </Suspense>
       </main>
       <footer className="footer">
-        Built for the Stellar community · lessons run live on Stellar testnet · Verified Handles is a client-side, SEP-2-shaped demo ·
+        Built for the Stellar community · lessons do real keygen and live testnet calls · Verified Handles is a client-side, SEP-2-shaped demo ·
         {' '}<a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md" target="_blank" rel="noreferrer">SEP-2 spec</a>
       </footer>
     </div>

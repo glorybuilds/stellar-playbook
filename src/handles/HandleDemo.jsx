@@ -22,17 +22,17 @@ const MODES = [
 ]
 
 function CopyLine({ label, value }) {
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState('idle') // idle | copied | failed
 
   useEffect(() => {
-    if (!copied) return undefined
-    const t = window.setTimeout(() => setCopied(false), 1600)
+    if (copyState === 'idle') return undefined
+    const t = window.setTimeout(() => setCopyState('idle'), 1600)
     return () => window.clearTimeout(t)
-  }, [copied])
+  }, [copyState])
 
   const copy = async () => {
-    await copyText(value)
-    setCopied(true)
+    const ok = await copyText(value)
+    setCopyState(ok ? 'copied' : 'failed')
   }
 
   return (
@@ -40,8 +40,11 @@ function CopyLine({ label, value }) {
       {label ? <span className="pill">{label}</span> : null}
       <code>{value}</code>
       <button className="btn hd-copy" type="button" onClick={copy}>
-        {copied ? 'Copied!' : 'Copy'}
+        {copyState === 'copied' ? 'Copied!' : copyState === 'failed' ? 'Copy failed' : 'Copy'}
       </button>
+      <span className="sr-only" aria-live="polite">
+        {copyState === 'copied' ? 'Copied to clipboard' : copyState === 'failed' ? 'Copy failed' : ''}
+      </span>
     </div>
   )
 }
@@ -71,7 +74,9 @@ function RegisterMode({ onRegistered }) {
     <form className="hd-form" onSubmit={submit}>
       <p className="muted">
         Claim a username and bind it to your Stellar account ID. Saved in this browser only
-        (demo registry) — one handle per address, so reverse verification stays unambiguous.
+        (demo registry) — one handle per address, so reverse lookup stays unambiguous. Phase 1
+        checks no wallet signature: a registration is a self-declared binding, not proof of
+        ownership.
       </p>
       <label>
         Username
@@ -195,9 +200,9 @@ function VerifyMode() {
   return (
     <form className="hd-form" onSubmit={submit}>
       <p className="muted">
-        The anti-spoof check: paste <em>any</em> G… address before you send. No verified handle =
+        The anti-spoof check: paste <em>any</em> G… address before you send. No handle found =
         treat it as anonymous. Try a demo address from the list below, then paste a random one and
-        watch the warning.
+        watch the warning. This checks this browser&apos;s demo registry only.
       </p>
       <label>
         Stellar account ID
@@ -218,12 +223,18 @@ function VerifyMode() {
       {result && result.found ? (
         <div className="hd-okbox">
           <p>
-            <span className="hd-badge hd-badge-ok">✓ Verified</span>
+            <span className="hd-badge hd-badge-ok">✓ Has a handle (demo)</span>
           </p>
           <p>
-            This address belongs to <strong>{result.stellarAddress}</strong>.
+            This address is registered to <strong>{result.stellarAddress}</strong> in this
+            browser&apos;s demo registry.
           </p>
           <CopyLine label="handle" value={result.stellarAddress} />
+          <p className="muted">
+            The mapping is self-declared in this browser — no wallet signature was checked, so
+            ownership is not proven yet. Phase 2: wallet sign-in plus a live federation server turn
+            this into a real verification.
+          </p>
         </div>
       ) : null}
       {result && !result.found && result.reason === 'malformed' ? (
@@ -233,8 +244,8 @@ function VerifyMode() {
         <div className="hd-warnbox">
           <p className="bad">
             <strong>
-              ⚠ No verified handle — this address is anonymous. Verify with the receiver before
-              sending.
+              ⚠ No handle found — treat this address as anonymous and verify with the receiver
+              before sending.
             </strong>
           </p>
           <p className="muted">
@@ -325,40 +336,62 @@ export default function HandleDemo() {
   return (
     <section className="hd">
       <div className="hd-head">
-        <h2>Verified Handles</h2>
+        <h1>Verified Handles</h1>
         <span className="pill">Phase 1: client-side demo registry</span>
         <span className="pill">Phase 2: real federation server (SEP-2)</span>
       </div>
       <p className="muted">
-        Stellar addresses are long, and scammers swap them. Verified Handles binds a unique username
-        to a G… address using Stellar&apos;s own SEP-2 federation standard — pay{' '}
-        <code>stella*{DOMAIN}</code> instead of a 56-character string. Everything below runs in your
-        browser: the registry is localStorage only, not on-chain and not server-backed in this phase.
+        Stellar addresses are long, and scammers swap them. Verified Handles is a Phase 1{' '}
+        <strong>demo</strong> of that idea: one unique username mapped to a G… address with SEP-2
+        federation-shaped lookups — pay <code>stella*{DOMAIN}</code> instead of a 56-character
+        string. Everything below runs in your browser: the registry is localStorage only, not
+        on-chain and not server-backed, and registrations are self-declared (no wallet signature is
+        checked yet — Phase 2).
       </p>
-      <div className="hd-tabs">
+      <div className="hd-tabs" role="tablist" aria-label="Handle demo modes">
         {MODES.map((m) => (
           <button
             key={m.id}
+            id={`hd-tab-${m.id}`}
             type="button"
+            role="tab"
+            aria-selected={mode === m.id}
+            aria-controls="hd-mode-panel"
+            tabIndex={mode === m.id ? 0 : -1}
             className={'tab' + (mode === m.id ? ' active' : '')}
             onClick={() => setMode(m.id)}
+            onKeyDown={(e) => {
+              if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+              e.preventDefault()
+              const at = MODES.findIndex((x) => x.id === m.id)
+              const delta = e.key === 'ArrowRight' ? 1 : -1
+              const next = MODES[(at + delta + MODES.length) % MODES.length]
+              setMode(next.id)
+              document.getElementById(`hd-tab-${next.id}`)?.focus()
+            }}
           >
             {m.label}
           </button>
         ))}
       </div>
-      <div className="card">
+      <div
+        className="card"
+        role="tabpanel"
+        id="hd-mode-panel"
+        aria-labelledby={`hd-tab-${mode}`}
+      >
         {mode === 'register' && <RegisterMode onRegistered={onRegistered} />}
         {mode === 'resolve' && <ResolveMode />}
         {mode === 'verify' && <VerifyMode />}
         {mode === 'tag' && <TagMode presetHandle={lastRegistered} />}
       </div>
       <div className="card">
-        <h3>Demo users — not real accounts</h3>
+        <h3>Demo users — sample keys, not accounts anyone controls</h3>
         <p>
           Seeded so you can try resolve and reverse-verify immediately. The G… keys are
-          checksum-valid Stellar public keys generated for this demo (their secret keys were
-          discarded): they are not funded accounts, hold nothing, and exist only here.
+          checksum-valid Stellar public keys generated for this demo; their secret keys were
+          discarded, so nobody can sign for them and anything sent to one of these addresses is
+          unrecoverable. Treat them as sample data, never as payment destinations.
         </p>
         <div className="hd-list">
           {entries.map((e) => (

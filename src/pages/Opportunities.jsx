@@ -7,7 +7,7 @@ import './pages.css'
 export default function Opportunities() {
   return (
     <section>
-      <h2>Opportunities</h2>
+      <h1 className="page-title">Opportunities</h1>
       <p className="lede">
         Real ways to get funded, learn and compete in the Stellar ecosystem. Every link was
         hand-verified the day it was listed.

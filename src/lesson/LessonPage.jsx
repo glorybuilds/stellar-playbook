@@ -7,36 +7,45 @@ import {
   markLessonCompleted,
 } from './progress.js'
 import { copyText } from '../utils/clipboard.js'
+import { beginRun, settleRun } from './runnerState.js'
 import './lesson.css'
 
-// A value + copy button. "Copied ✓" feedback for ~1.6s.
+// A value + copy button. Shows "Copied ✓" for ~1.6s only when the copy
+// actually succeeded; otherwise "Copy failed" (the value stays selectable).
 function CopyLine({ label, value, secret = false }) {
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState('idle')
 
   useEffect(() => {
-    if (!copied) return undefined
-    const t = window.setTimeout(() => setCopied(false), 1600)
+    if (copyState === 'idle') return undefined
+    const t = window.setTimeout(() => setCopyState('idle'), 1600)
     return () => window.clearTimeout(t)
-  }, [copied])
+  }, [copyState])
 
   const copy = async () => {
-    await copyText(value)
-    setCopied(true)
+    const ok = await copyText(value)
+    setCopyState(ok ? 'copied' : 'failed')
   }
   return (
     <div className="copyline">
       {label && <span className="pill copy-label">{label}</span>}
       <code className={secret ? 'lesson-secret' : ''}>{value}</code>
-      <button className="btn btn-mini" onClick={copy}>
-        {copied ? 'Copied ✓' : 'Copy'}
+      <button type="button" className="btn btn-mini" onClick={copy}>
+        {copyState === 'copied' ? 'Copied ✓' : copyState === 'failed' ? 'Copy failed' : 'Copy'}
       </button>
+      <span className="sr-only" aria-live="polite">
+        {copyState === 'copied' ? 'Copied to clipboard' : copyState === 'failed' ? 'Copy failed' : ''}
+      </span>
     </div>
   )
 }
 
 function StepStatus({ status, error, onRetry }) {
   if (status === 'running') {
-    return <p className="lesson-status muted">⏳ Running for real on Stellar testnet…</p>
+    return (
+      <p className="lesson-status muted" role="status">
+        ⏳ Running for real — local key generation or a live testnet call…
+      </p>
+    )
   }
   if (status === 'error') {
     return (
@@ -83,6 +92,10 @@ function LessonRunner({ lesson, onCompleted }) {
   useEffect(() => {
     stateRef.current = state
   }, [state])
+  // Monotonic run token: every run/reset bumps it, and an async step whose
+  // token is no longer the latest has its result discarded. Without this, a
+  // slow step 2 finishing after step 1 was re-run would resurrect stale data.
+  const runTokenRef = useRef(0)
 
   const stepState = (id) => state[id] ?? { status: 'idle' }
   const doneCount = useMemo(
@@ -115,17 +128,11 @@ function LessonRunner({ lesson, onCompleted }) {
 
   const onRun = async (index) => {
     const step = steps[index]
+    const token = ++runTokenRef.current
     // Re-running a step invalidates every step after it: a fresh keypair in
     // step 1, for example, means later results belong to the old account and
-    // must be produced again.
-    setState((prev) => {
-      const next = {
-        ...prev,
-        [step.id]: { ...(prev[step.id] ?? {}), status: 'running', error: undefined },
-      }
-      for (const later of steps.slice(index + 1)) delete next[later.id]
-      return next
-    })
+    // must be produced again. beginRun is pure so the rule is unit tested.
+    setState((prev) => beginRun(steps, prev, index))
     try {
       const result = await step.run({
         // `prev` returns the raw `state` a previous step chose to hand on
@@ -133,22 +140,28 @@ function LessonRunner({ lesson, onCompleted }) {
         prev: (id) => stateRef.current[id]?.data,
         inputs: valuesFor(step),
       })
-      setState((prev) => ({
-        ...prev,
-        [step.id]: { status: 'done', data: result?.state, view: result ?? {} },
-      }))
+      setState((prev) =>
+        settleRun(prev, step.id, token, runTokenRef.current, {
+          status: 'done',
+          data: result?.state,
+          view: result ?? {},
+        }),
+      )
     } catch (e) {
       // Real errors only — the UI never fakes success.
-      setState((prev) => ({
-        ...prev,
-        [step.id]: { status: 'error', error: e ?? new Error('Unknown error') },
-      }))
+      setState((prev) =>
+        settleRun(prev, step.id, token, runTokenRef.current, {
+          status: 'error',
+          error: e ?? new Error('Unknown error'),
+        }),
+      )
     }
   }
 
   const toggleCode = (id) => setOpenCode((prev) => ({ ...prev, [id]: !prev[id] }))
 
   const reset = () => {
+    runTokenRef.current += 1 // discard any in-flight step result
     setState({})
     setOpenCode({})
     setInputs({})
@@ -171,8 +184,9 @@ function LessonRunner({ lesson, onCompleted }) {
 
       {complete && (
         <div className="lesson-complete" role="status">
-          🎉 <strong>Lesson complete — every step just ran for real on Stellar testnet.</strong>{' '}
-          Progress is saved in this browser.
+          🎉 <strong>Lesson complete — every step ran for real: keys generated in your
+          browser, transactions and network reads on Stellar testnet.</strong> Progress is saved in
+          this browser.
         </div>
       )}
 
@@ -182,7 +196,8 @@ function LessonRunner({ lesson, onCompleted }) {
             Step {Math.min(doneCount + 1, steps.length)} of {steps.length}
           </span>
           <span className="muted">
-            {doneCount}/{steps.length} steps done · every run is a real testnet call
+            {doneCount}/{steps.length} steps done · every step does real work — local key
+            generation, a live testnet transaction or a network read
           </span>
           <button
             type="button"
@@ -213,6 +228,7 @@ function LessonRunner({ lesson, onCompleted }) {
                 </span>
                 <h3 className="lesson-step-title">{step.title}</h3>
                 <button
+                  type="button"
                   className="btn btn-mini"
                   onClick={() => toggleCode(step.id)}
                   aria-expanded={!!openCode[step.id]}
@@ -247,6 +263,7 @@ function LessonRunner({ lesson, onCompleted }) {
 
               <div className="lesson-run-row">
                 <button
+                  type="button"
                   className="btn btn-primary"
                   disabled={!runnable || st.status === 'running'}
                   onClick={() => onRun(index)}
@@ -272,8 +289,9 @@ function LessonRunner({ lesson, onCompleted }) {
 
       <p className="muted lesson-foot">
         Lesson runs 100% in your browser against Stellar&apos;s public testnet — no API keys, no
-        backend. Re-run it as many times as you like; every run creates fresh accounts and new
-        transactions you can verify on the explorer.
+        backend. Re-run it as many times as you like; a full run creates fresh accounts and new
+        transactions you can verify on the explorer. Key generation happens locally in your
+        browser; funding, payments, trustlines and reads are live calls to Stellar testnet.
       </p>
     </div>
   )
@@ -295,8 +313,9 @@ export default function LessonPage() {
       <div className="lesson-head">
         <h1 className="lesson-title">Learn Stellar by building</h1>
         <p className="muted lesson-summary">
-          Real classes, not slideshows. Pick a lesson — every Run button sends a real transaction
-          to Stellar&apos;s public testnet, and every step shows the exact code it runs.
+          Real classes, not slideshows. Pick a lesson — keys are generated in your browser, and
+          funding, payments, trustlines and reads are live calls to Stellar&apos;s public testnet.
+          Every step shows the core code it runs (trimmed of UI plumbing).
         </p>
       </div>
 
@@ -307,11 +326,23 @@ export default function LessonPage() {
           return (
             <button
               key={l.id}
+              id={`lesson-tab-${l.id}`}
               type="button"
               role="tab"
               aria-selected={active}
+              aria-controls={`lesson-panel-${l.id}`}
+              tabIndex={active ? 0 : -1}
               className={`lesson-pick card${active ? ' active' : ''}`}
               onClick={() => setActiveId(l.id)}
+              onKeyDown={(e) => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+                e.preventDefault()
+                const at = LESSONS.findIndex((x) => x.id === l.id)
+                const delta = e.key === 'ArrowRight' ? 1 : -1
+                const next = LESSONS[(at + delta + LESSONS.length) % LESSONS.length]
+                setActiveId(next.id)
+                document.getElementById(`lesson-tab-${next.id}`)?.focus()
+              }}
             >
               <span className="pill">Lesson {l.number}</span>
               <strong>{l.title}</strong>
@@ -326,11 +357,17 @@ export default function LessonPage() {
         </div>
       </div>
 
-      <LessonRunner
-        key={activeLesson.id}
-        lesson={activeLesson}
-        onCompleted={() => setProgress(loadProgress())}
-      />
+      <div
+        role="tabpanel"
+        id={`lesson-panel-${activeLesson.id}`}
+        aria-labelledby={`lesson-tab-${activeLesson.id}`}
+      >
+        <LessonRunner
+          key={activeLesson.id}
+          lesson={activeLesson}
+          onCompleted={() => setProgress(loadProgress())}
+        />
+      </div>
     </section>
   )
 }

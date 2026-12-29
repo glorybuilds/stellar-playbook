@@ -1,4 +1,4 @@
-# Decisions log — Stellar Playbook
+# Decisions log — Constella / Stellar Commons
 
 - 2026-12-29 ~05:44 UTC (S2): GitHub push used the single active vault identity @glorybuilds (only saved token with repo scope) instead of blocking on the user's account question — pre-approved-fallback rule. Branch renamed main; repo public https://github.com/glorybuilds/stellar-playbook. Pages enabled (build_type=workflow) + .github/workflows/pages.yml added; vite base './'; npm test script added.
 - 2026-12-29 ~05:50 UTC (S2): Live URL confirmed — Pages workflow run 52508208177 success, https://glorybuilds.github.io/stellar-playbook/ HTTP 200. Live-site Lesson 1 click-through passed end to end (tx 25a3f0ad… ledger 6503897).
@@ -7,3 +7,6 @@
 - 2026-12-29 11:22 UTC (S2): Lessons generalized into a data-driven runner (`LessonRunner` + per-step `run(ctx)` returning a plain result descriptor). Added **Lesson 2 — Issue your own Stellar asset** (real changeTrust + issuance on testnet). Lesson completion persists in localStorage (`stellarplaybook.progress.v1`), completion marks only — never secret keys. Re-running any step invalidates all later steps.
 - 2026-12-29 11:22 UTC (S2): One shared clipboard helper (`src/utils/clipboard.js`) used by both lesson and handles CopyLine components.
 - 2026-12-29 11:23 UTC (S2): Lesson 2's real network path is proven by `scripts/lesson2-smoke.mjs` which imports the app's own `src/lesson/stellar.js` functions; green run logged in `scripts/evidence-lesson2.txt` (trustline 0d37651e…, issuance 9d9ff0fc…, raw Horizon balance 1000.0000000 PLAY).
+
+- 2026-12-29 11:45 UTC (manager): Product renamed **Constella / Stellar Commons** (user decision). Stellar Playbook is only **Section 1 (Learn)** inside it. Master scope rewritten at `C:\Users\Devine\full-orbit\CONSTELLA_SCOPE.md`; VISION/ROADMAP/BACKLOG/CHECKLIST updated (P1.T14 Marketplace with six sibling product listings free; P1.T15 rename). Folder + GitHub repo slug stay `stellar-playbook` for now so the live Pages URL keeps working. Build/community/groups sections are roadmap - do not claim them as shipped until built.
+

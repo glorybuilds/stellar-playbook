@@ -1,4 +1,4 @@
-/* Stellar Playbook — shared theme. Page-specific styles live next to their components. */
+/* Constella / Stellar Commons — shared theme. Page-specific styles live next to their components. */
 :root {
   --bg: #0b0e1a;
   --bg2: #11152a;
@@ -39,6 +39,12 @@ body {
 .footer a { color: var(--muted); }
 
 .hero h1 { font-size: 40px; margin: 10px 0 8px; line-height: 1.15; }
+.page-title { font-size: 28px; margin: 0 0 6px; line-height: 1.2; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
 .accent { color: var(--accent); }
 .lede { color: var(--muted); font-size: 18px; max-width: 760px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 34px; }
