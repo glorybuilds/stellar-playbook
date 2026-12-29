@@ -1,5 +1,7 @@
 import React, { lazy, Suspense, useState } from 'react'
 import Showcase from './pages/Showcase.jsx'
+import Marketplace from './pages/Marketplace.jsx'
+import { MARKETPLACE } from './pages/marketplace.js'
 import Opportunities from './pages/Opportunities.jsx'
 
 // The Learn and Verified Handles tabs pull in @stellar/stellar-sdk, which is
@@ -11,6 +13,7 @@ const HandleDemo = lazy(() => import('./handles/HandleDemo.jsx'))
 const TABS = [
   { id: 'learn', label: 'Learn' },
   { id: 'showcase', label: 'Showcase' },
+  { id: 'marketplace', label: 'Marketplace' },
   { id: 'handles', label: 'Verified Handles' },
   { id: 'opportunities', label: 'Opportunities' },
 ]
@@ -24,8 +27,8 @@ function Home({ go }) {
       <p className="lede">
         Not a course you read — a class you <em>do</em>. Every step explains the code, then does
         real work with one click: keys generated in your browser, transactions and reads on
-        Stellar&apos;s test network. Learn by doing, see what others built, and try a demo of an
-        address-spoofing check with handles.
+        Stellar&apos;s test network. Learn by doing, see what others built, browse projects you can
+        integrate in the Marketplace, and try a demo of an address-spoofing check with handles.
       </p>
       <div className="hero-actions">
         <button className="btn btn-primary" onClick={() => go('learn')}>
@@ -39,6 +42,10 @@ function Home({ go }) {
         <div className="card">
           <h3>📚 Learn</h3>
           <p>Three interactive lessons: generate keys in your browser and send real transactions on Stellar testnet. Show-me-the-code on every step.</p>
+        </div>
+        <div className="card">
+          <h3>🧩 Marketplace</h3>
+          <p>{MARKETPLACE.length} sibling hackathon builds listed free — what each one is, how it was built, how to integrate it and where to reach out.</p>
         </div>
         <div className="card">
           <h3>🛠️ Showcase</h3>
@@ -85,6 +92,7 @@ export default function App() {
           {tab === 'home' && <Home go={go} />}
           {tab === 'learn' && <LessonPage />}
           {tab === 'showcase' && <Showcase />}
+          {tab === 'marketplace' && <Marketplace />}
           {tab === 'handles' && <HandleDemo />}
           {tab === 'opportunities' && <Opportunities />}
         </Suspense>

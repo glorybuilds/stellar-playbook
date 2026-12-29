@@ -1,11 +1,11 @@
 # Constella / Stellar Commons — Feature Guide
 
-**What shipped:** Constella / Stellar Commons, a frontend-only interactive Stellar learning app — 3 real-testnet lessons (local key generation, live testnet transactions and network reads), a Showcase of 8 real Stellar projects with copyable snippets, 8 hand-verified funding/learning Opportunities, and Verified Handles (a client-side, SEP-2-shaped demo registry with StrKey checksum validation).
+**What shipped:** Constella / Stellar Commons, a frontend-only interactive Stellar learning app — 3 real-testnet lessons (local key generation, live testnet transactions and network reads), a Showcase of 8 real Stellar projects with copyable snippets, a free Marketplace of 6 sibling hackathon builds (each with an honest status note), 8 hand-verified funding/learning Opportunities, and Verified Handles (a client-side, SEP-2-shaped demo registry with StrKey checksum validation).
 
 - **Live app:** <https://glorybuilds.github.io/stellar-playbook/>
 - **Source:** <https://github.com/glorybuilds/stellar-playbook>
 - **Guided tour (self-contained, real screenshots):** [`docs/tour/onboarding.html`](tour/onboarding.html) — double-click to open, use ← / → or the buttons.
-- **Verified:** every feature below was checked in a real browser against the production build (`vite preview` of `npm run build`) on 2026-12-29, with zero console errors. Unit tests: `npm test` → 74 tests in 5 files.
+- **Verified:** every feature below was checked in a real browser against the production build (`vite preview` of `npm run build`) on 2026-12-29 (the Marketplace build was checked at ~12:23 UTC and again on the live site), with zero console errors. Unit tests: `npm test` → 83 tests in 6 files.
 
 This guide is written from the shipped build, not from the plan. Where something is a demo or not built yet, it says so.
 
@@ -13,18 +13,19 @@ This guide is written from the shipped build, not from the plan. Where something
 
 ## 1. App shell
 
-**What it is:** one page with four tabs and a home screen; no router, no backend, no API keys.
+**What it is:** one page with five tabs and a home screen (the logo opens Home; no tab is highlighted there); no router, no backend, no API keys.
 
 | Control | What it does | How to use |
 |---|---|---|
 | **✦ Constella / Stellar Commons** (logo, top-left) | Returns to the home screen from any tab. | Click it. |
 | **Learn** tab | Opens the interactive lessons (the default lesson is Lesson 1). | Click **Learn**. First time only: a short "Loading…" text appears while the Stellar SDK chunk downloads. |
 | **Showcase** tab | Opens the 8-card project showcase. | Click **Showcase**. |
+| **Marketplace** tab | Opens the 6-listing sibling-project Marketplace. | Click **Marketplace**. |
 | **Verified Handles** tab | Opens the handle demo. | Click **Verified Handles**. Loads the SDK chunk on first open. |
 | **Opportunities** tab | Opens the 8-row opportunities board. | Click **Opportunities**. |
 
 **Notes and limits**
-- **Performance:** the page loads ~185 kB of JS (~60 kB gzipped) on the home screen. The Stellar SDK (~941 kB, ~256 kB gzipped) is in a separate chunk fetched only when you open **Learn** or **Verified Handles**.
+- **Performance:** the home screen loads about 199 kB of JS (~65 kB gzipped), which also contains Showcase, Marketplace and Opportunities. The Stellar SDK (~941 kB, ~256 kB gzipped) is in a separate chunk fetched only when you open **Learn** or **Verified Handles**; the lesson runner and handle demo are separate lazy chunks too.
 - **Active tab** is highlighted with a rounded pill; the navigation has `aria-label="Main"` and the active tab is marked with `aria-current="page"`.
 - **Keyboard focus** is visible on every button, tab and input (`:focus-visible` outline).
 - **Footer** (bottom of every page): "Built for the Stellar community · lessons do real keygen and live testnet calls · Verified Handles is a client-side, SEP-2-shaped demo · SEP-2 spec" where "SEP-2 spec" is an external link to the Stellar protocol repository.
@@ -38,11 +39,12 @@ This guide is written from the shipped build, not from the plan. Where something
 **What it is:** the landing view explaining the product, with two shortcuts.
 
 - **Headline:** "Learn Stellar by building."
-- **Lede:** "Not a course you read — a class you do. Every step explains the code, then does real work with one click: keys generated in your browser, transactions and reads on Stellar's test network. Learn by doing, see what others built, and try a demo of an address-spoofing check with handles."
+- **Lede:** "Not a course you read — a class you do. Every step explains the code, then does real work with one click: keys generated in your browser, transactions and reads on Stellar's test network. Learn by doing, see what others built, browse projects you can integrate in the Marketplace, and try a demo of an address-spoofing check with handles."
 - **"Start Lesson 1 — your first Stellar payment"** (primary button) — opens the Learn tab.
 - **"See Verified Handles"** — opens the Verified Handles tab.
-- **Four summary cards** (not clickable — they are explanation only):
+- **Five summary cards** (not clickable — they are explanation only):
   - **Learn** — "Three interactive lessons: generate keys in your browser and send real transactions on Stellar testnet. Show-me-the-code on every step."
+  - **Marketplace** — "6 sibling hackathon builds listed free — what each one is, how it was built, how to integrate it and where to reach out." (the count comes from `MARKETPLACE.length`, not hard-coded)
   - **Showcase** — "Real Stellar projects and tools, each with a snippet you can copy straight into your own build."
   - **Verified Handles** — "One username per address, as Stellar's SEP-2 federation describes. A client-side demo of an address-spoofing check — real server and wallet ownership proof are Phase 2."
   - **Grow** — "Grants, hackathons and programs in the Stellar ecosystem — verified links to your next step."
@@ -153,13 +155,52 @@ Step 4 reads back the memo actually sent in step 3 (including your edit). Changi
 
 **Details**
 - Snippets are real code or commands from each project's own documentation (npm installs, `requestAccess()` wallet flow, Horizon balance and payment code, a SEP-0002 federation `curl`, Stellar CLI contract commands). Multi-line snippets wrap inside the card.
-- The clipboard write uses the shared helper `src/utils/clipboard.js`: Clipboard API with a hidden-textarea fallback for browsers or contexts that block it, returning `true`/`false` so callers can show the real result.
+- The button is the shared component `src/components/CopyButton.jsx` (used by Showcase and Marketplace) on top of the clipboard helper `src/utils/clipboard.js`: Clipboard API with a hidden-textarea fallback for browsers or contexts that block it, returning `true`/`false` so callers can show the real result.
 - **Link verification:** all 8 URLs were checked with curl on 2026-12-29. The full log — status codes, redirects, npm package checks and excluded dead links — lives in the comment at the top of `src/pages/seed.js`. One link (`www.freighter.app`) returns 301 to `varialwallet.com`, which returns 200; browsers follow it automatically.
 - In the tab's data, no URL appears twice and no URL is shared with Opportunities (enforced by `tests/seed-data.test.mjs`).
 
 ---
 
-## 5. Opportunities — 8 hand-verified funding and learning routes
+## 5. Marketplace — 6 free sibling hackathon builds
+
+**What it is:** a free, hand-curated list of six sibling projects from Stellar Hacks: Full Orbit under the `h1` **Marketplace**. Under the title: "Free listings from sibling Stellar Hacks: Full Orbit builds. Every card says what it is, how it was built, how to integrate it and where to reach out." and a meta line: "6 listings · links and facts checked 2026-12-29 · free to list, no paid placement · each listing is a public GitHub repository."
+
+**Each card** (two columns on desktop, one on narrow screens) has:
+- Three pills: the category tag, **Free**, and **by <owner>**.
+- An `h2` project name.
+- Four labelled parts: **What it is**, **How it was built**, **How to integrate**, **Where to reach out** (a link to the owner's GitHub issues, opens in a new tab).
+- An **Honest status** block: the real gaps and limits of that project.
+- **Quick start**: the command to run it locally in a code block with a **Copy** button, then the repository link and, for Proofgate only, a **Live dashboard** link.
+
+| # | Listing | Tag | By | Quick start | Links |
+|---|---|---|---|---|---|
+| 1 | **TrustLayer** | Escrow · Agent payments | eleven-smg | `npm install && npm run dev:api   # backend on http://127.0.0.1:8787` | [repo](https://github.com/eleven-smg/trustlayer) · [issues](https://github.com/eleven-smg/trustlayer/issues) |
+| 2 | **Guardrail** | Spending rules · Subscriptions | eleven-smg | `npm install && npm run test:contracts && npm test` | [repo](https://github.com/eleven-smg/guardrail) · [issues](https://github.com/eleven-smg/guardrail/issues) |
+| 3 | **PayPerPage** | x402 · Publisher paywall | eleven-smg | `pnpm install && pnpm run setup && pnpm run judge` | [repo](https://github.com/eleven-smg/payperpage) · [issues](https://github.com/eleven-smg/payperpage/issues) |
+| 4 | **Telegram Stellar Pay (OrbitPay)** | Telegram · Social payments | eleven-smg | `pnpm install && pnpm setup && pnpm dev   # then open http://localhost:5173` | [repo](https://github.com/eleven-smg/telegram-stellar-pay) · [issues](https://github.com/eleven-smg/telegram-stellar-pay/issues) |
+| 5 | **Proof of Impact** | Milestone funding · Escrow | eleven-smg | `pnpm install && pnpm judge   # then open http://localhost:5173` | [repo](https://github.com/eleven-smg/proof-of-impact) · [issues](https://github.com/eleven-smg/proof-of-impact/issues) |
+| 6 | **Proofgate** | Soroban upgrades · Verifier | Soro-merge | `powershell -ExecutionPolicy Bypass -File scripts/demo.ps1` | [repo](https://github.com/Soro-merge/proofgate) · [issues](https://github.com/Soro-merge/proofgate/issues) · [live dashboard](https://soro-merge.github.io/proofgate/) |
+
+**What each Honest status says (short form)**
+- **TrustLayer:** early prototype — frontend is a scaffold only, `agents/` holds only a `package.json`, x402 endpoints are placeholder stubs, `npm run judge` / `seed` / `smoke` point at scripts not in the repo yet, the escrow `fund()` policy hook is not active, and the policy API signs with committed testnet-only keys and is not admin-gated (do not expose it publicly). No hosted demo; testnet only, no audit. Needs Node 24+.
+- **Guardrail:** the README is a short summary and SUBMISSION.md was marked in progress; no hosted demo linked when checked (GitHub Pages 404) — run it locally. Testnet only; MIT.
+- **PayPerPage:** testnet only — TUSD is the project's own demo token (not Circle USDC), the browser demo uses an embedded testnet key, storage is a JSON file, no hosted demo linked. Needs Node 22+; MIT.
+- **Telegram Stellar Pay:** no root README at check time (docs live in SUBMISSION.md, MAP.md and `docs/`); a live bot needs a BotFather token and a public HTTPS host (human steps in SUBMISSION.md). Testnet only, demo TUSD; no hosted demo linked.
+- **Proof of Impact:** testnet only (demo TUSD); some actions are API/script only — evidence upload, refund claim, expiry, factory launch and judge seed are not wired as UI buttons. No hosted demo linked. Needs Node 22.6+.
+- **Proofgate:** the default demo is an offline replay against the recorded testnet IDs; publishing a fresh attestation needs `--live` plus the Stellar CLI and a testnet identity. Maintained under Soro-merge; MIT.
+
+**How to use:** click **Copy** to copy the quick-start command (shared Copy button, same behaviour as Showcase: Copied → Copy failed if the browser blocks the clipboard). Click **Where to reach out** / the repository link / **Live dashboard** to open the real page in a new tab.
+
+**Details**
+- Listings are **free**: no payment, no sign-up, no paid placement. Listings are curated by hand and nothing is published automatically. The page footer says: "Want a project listed here? Listings are free — open an issue at github.com/glorybuilds/stellar-playbook/issues ↗ with a link to the public repo."
+- **Fact checking (2026-12-29, ~12:15–12:25 UTC):** each fact was checked against the project's own GitHub repository (GitHub API 200 for all six, default branch `main`), its README (or `SUBMISSION.md` + `MAP.md` for Guardrail and Telegram Stellar Pay), and `package.json`. Hosted pages were probed: Proofgate's dashboard returns 200; the `eleven-smg.github.io` pages returned 404 at check time, so those listings say there was no hosted demo linked. The full log is the comment at the top of `src/pages/marketplace.js`; the date shown on the page is `MARKETPLACE_CHECKED`.
+- **Not an endorsement or audit:** listings describe third-party sibling projects and quote their own docs and status; external repos and links can change after 2026-12-29.
+- **Tests:** `tests/marketplace.test.mjs` (9 tests) checks the six listings exist exactly once, every field is non-empty, every listing is `Free`, links are https-only GitHub repos/issues, quick starts are commands and contain no placeholder text, the check date is present, the tab is registered, every card label is rendered, and Showcase/Marketplace reuse `CopyButton` instead of duplicating clipboard code.
+- **Not built in Marketplace (Phase 1):** no accounts, payments, checkout, submissions form, search, or database. No paid/escrowed transactions (that is Phase 3). No live data fetching from the listed repos.
+
+---
+
+## 6. Opportunities — 8 hand-verified funding and learning routes
 
 **What it is:** a board of real Stellar ecosystem programmes under a visible page heading (**Opportunities**, an `h1`). Each row has a category pill, a title, a short description, and an action link (Apply, Browse funding, Read the docs, Play quests, See opportunities, View hackathon, See events, Join the community) that opens the real page in a new tab.
 
@@ -181,7 +222,7 @@ Step 4 reads back the memo actually sent in step 3 (including your edit). Changi
 
 ---
 
-## 6. Verified Handles — client-side, SEP-2-shaped demo registry
+## 7. Verified Handles — client-side, SEP-2-shaped demo registry
 
 **What it is:** a working demonstration of the anti-spoofing idea behind the product: one unique username bound to one Stellar address, resolved the way SEP-2 federation resolves `name*domain`, plus a reverse lookup you run before sending. The page header is an `h1`: **Verified Handles**.
 
@@ -189,7 +230,7 @@ Step 4 reads back the memo actually sent in step 3 (including your edit). Changi
 
 **Header pills:** "Phase 1: client-side demo registry" and "Phase 2: real federation server (SEP-2)". Demo domain: `demo.stellarplaybook.dev`.
 
-### 6.1 Four modes
+### 7.1 Four modes
 
 The four mode buttons implement the ARIA tab pattern (`role="tablist"` / `role="tab"` / `role="tabpanel"`, `aria-selected`, roving `tabIndex`) and respond to **← / →** arrow keys.
 
@@ -220,13 +261,13 @@ The four mode buttons implement the ARIA tab pattern (`role="tablist"` / `role="
 
 Copy buttons inside the handle demo read **Copied!** for ~1.6 s on success or **Copy failed** if the browser blocks the clipboard, with a hidden `aria-live` announcement.
 
-### 6.2 Demo users list
+### 7.2 Demo users list
 
 - Two seeded users appear at the bottom: **stella** and **orbitaldev**, each shown with a "demo seed" pill, their full handle and their G… address. Handles you register appear below with a "yours (this browser)" pill.
 - The list heading is **"Demo users — sample keys, not accounts anyone controls"** and the caption reads: "Their secret keys were discarded, so nobody can sign for them and anything sent to one of these addresses is unrecoverable. Treat them as sample data, never as payment destinations."
 - The seeded G… keys are **checksum-valid Stellar public keys generated for this demo** (their secret keys were discarded). They exist only so resolve and reverse-verify work immediately. Note: during testing on 2026-12-29 an automated judge probe funded the `stella` seed address with testnet XLM (testnet only); its secret key remains unknown to everyone, so the warning above still applies.
 
-### 6.3 Not built in Verified Handles (Phase 2 backlog)
+### 7.3 Not built in Verified Handles (Phase 2 backlog)
 
 - No real federation server, no `stellar.toml` hosting, no on-chain registry, no server-side uniqueness across devices or browsers.
 - No wallet sign-in proving ownership of an address (so a registered handle is a self-declared binding in this browser, not a verified identity claim).
@@ -234,19 +275,19 @@ Copy buttons inside the handle demo read **Copied!** for ~1.6 s on success or **
 
 ---
 
-## 7. Running it locally
+## 8. Running it locally
 
 ```bash
 npm install
 npm run dev      # development server, default http://localhost:5173
-npm test         # vitest: 74 tests (handle registry 29, lessons 13, seed data 12, validators + runner state 10, network helpers 10)
+npm test         # vitest: 83 tests in 6 files (handle registry, lessons, seed data, validators + runner state, network helpers, Marketplace)
 npm run build    # production bundle in dist/
 npm run preview  # serve the production build locally
 ```
 
 - **Requirements:** Node 18+ and a browser. No API keys, no database, no server code.
-- **Network:** lessons talk directly to Stellar testnet: Friendbot (`friendbot.stellar.org`) and Horizon (`horizon-testnet.stellar.org`). Showcase, Opportunities and the local parts of Verified Handles work offline.
-- **Tests cover:** handle registry rules and StrKey checksum rejection; lesson structure, input definitions and code-panel content for all three lessons; lesson progress helpers; Lesson 3 amount/memo validators (`src/lesson/validate.js`); the runner's step-invalidation and stale-result guard (`src/lesson/runnerState.js`); the Friendbot and explorer helpers against a mocked `fetch` (success, already-funded in both error shapes, 429 rate limit, 500, non-JSON reply, offline); seed-data integrity (counts ≥ 8, non-empty fields, https-only, no duplicate IDs or URLs, no Showcase↔Opportunities URL overlap, snippets are code not bare URLs).
+- **Network:** lessons talk directly to Stellar testnet: Friendbot (`friendbot.stellar.org`) and Horizon (`horizon-testnet.stellar.org`). Showcase, Marketplace, Opportunities and the local parts of Verified Handles work offline.
+- **Tests cover:** handle registry rules and StrKey checksum rejection; lesson structure, input definitions and code-panel content for all three lessons; lesson progress helpers; Lesson 3 amount/memo validators (`src/lesson/validate.js`); the runner's step-invalidation and stale-result guard (`src/lesson/runnerState.js`); the Friendbot and explorer helpers against a mocked `fetch` (success, already-funded in both error shapes, 429 rate limit, 500, non-JSON reply, offline); seed-data integrity (counts ≥ 8, non-empty fields, https-only, no duplicate IDs or URLs, no Showcase↔Opportunities URL overlap, snippets are code not bare URLs); Marketplace data and wiring (6 listings, four parts + honest status + quick start, free, https-only, tab registered, shared CopyButton).
 - **Smoke scripts (optional, real testnet):**
   - `node scripts/testnet-smoke.mjs` — Lesson 1 path; log in `scripts/evidence.txt`. This script predates the shared helpers and calls `@stellar/stellar-sdk` directly.
   - `node scripts/lesson2-smoke.mjs` — Lesson 2 path (trustline + issuance + balance); log in `scripts/evidence-lesson2.txt`. Imports and calls the same `src/lesson/stellar.js` helpers the browser lesson uses.
@@ -255,13 +296,14 @@ npm run preview  # serve the production build locally
 
 ---
 
-## 8. Known limits and honest gaps
+## 9. Known limits and honest gaps
 
 | Area | Status |
 |---|---|
 | Lessons 1–3 on Stellar testnet | **Real** — key generation is local in the browser; funding, payments, trustlines, issuance and reads are live testnet calls. Every full run creates fresh testnet accounts and real transactions; errors are shown, never hidden. |
 | Progress marks | **Local only** — `localStorage`; clearing browser storage resets them. |
 | Showcase / Opportunities links | **Real and curl-verified on 2026-12-29**; external sites can change after that date. |
+| Marketplace listings | **Real third-party sibling projects, checked 2026-12-29** against their own repos/docs; free static listings, no accounts, payment, checkout or submissions form, no paid placement, not an endorsement or audit; repos and links can change after 2026-12-29. |
 | Verified Handles registry | **Demo** — client-side `localStorage`, SEP-2-shaped responses, self-declared mappings (no wallet signature checked), checksum-valid demo keys whose secret keys were discarded. |
 | One-time tag expiry | **Not built** — tag and memo are generated locally; server-side single-use expiry is Phase 2. |
 | Accounts, sign-in, DMs | **Not built** — Phase 2. |
@@ -272,16 +314,18 @@ Nothing in the UI claims a capability that is not in this table: demo features a
 
 ---
 
-## 9. Guided tour
+## 10. Guided tour
 
-Open **`docs/tour/onboarding.html`** by double-clicking it. It is a single self-contained file (screenshots embedded as data URIs, no external requests, no scripts that save or post anything) with 7 numbered slides and 24 numbered callouts:
+Open **`docs/tour/onboarding.html`** by double-clicking it. It is a single self-contained file (screenshots embedded as data URIs, no external requests, no scripts that save or post anything) with 9 numbered slides and 32 numbered callouts, in tab order:
 
-1. The landing page (4 callouts)
+1. The landing page — 5 tabs and the new Marketplace card (4 callouts)
 2. Lesson 1 — a real testnet payment, with the code panel and tx hash called out (3 callouts)
 3. Lesson 3 — editable amount and memo inputs (4 callouts)
 4. Lesson 3 — the memo read back from Horizon (4 callouts)
 5. Showcase — 8 projects with copyable snippets (3 callouts)
-6. Opportunities — 8 verified programmes (2 callouts)
-7. Verified Handles — reverse verification with StrKey checksum validation and the demo/ownership disclaimer (4 callouts)
+6. Marketplace — six free sibling hackathon builds, with the four parts and reach-out link called out (4 callouts)
+7. Marketplace — honest status, quick start, Copy button and repository link (4 callouts)
+8. Verified Handles — reverse verification with StrKey checksum validation and the demo/ownership disclaimer (4 callouts)
+9. Opportunities — 8 verified programmes (2 callouts)
 
-Navigate with **Next → / ← Back**, the arrow keys (**←** / **→**), **Home / End**, the dot buttons, or the numbered callouts listed under each screenshot. Every screenshot was captured from the production build of the final bundle on 2026-12-29, and the transactions shown in them are real testnet transactions (Lesson 1 payment tx `7e22d831…fbf23263`, ledger 6504409; Lesson 3 memo tx `6136506a…acb29a`, ledger 6504419).
+Navigate with **Next → / ← Back**, the arrow keys (**←** / **→**), **Home / End**, the dot buttons, or the numbered callouts listed under each screenshot. Every screenshot was captured from the production build on 2026-12-29 (renamed tour recaptured at ~12:23 UTC), and the transactions shown in them are real testnet transactions (Lesson 1 payment tx `0e820432…d01f51e60`, ledger 6504660; Lesson 3 memo tx `5f1713df…52cb72d5c`, ledger 6504670, settled `2026-12-29T12:23:31Z`). Earlier evidence runs are listed in the README table.

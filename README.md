@@ -4,14 +4,14 @@
 
 **Live demo (Section 1 MVP):** <https://glorybuilds.github.io/stellar-playbook/> - **Source:** <https://github.com/glorybuilds/stellar-playbook>
 
-**Constella / Stellar Commons** is one platform whose purpose is to promote building on Stellar. This repository holds the Phase-1 MVP: **Stellar Playbook**, the learning section - an interactive Stellar class where every step explains the code, then generates keys locally or makes a real call to Stellar's testnet. Three lessons - your first payment, issuing your own asset, and paying with a memo - run real transactions and network reads with one click and give you explorer links you can verify yourself. Around them sit a Showcase of real Stellar projects with copyable snippets, an Opportunities board of live grants and programs (the Grow section), and Verified Handles: a client-side, SEP-2-shaped demo of a payment-handle and address-spoofing check.
+**Constella / Stellar Commons** is one platform whose purpose is to promote building on Stellar. This repository holds the Phase-1 MVP: **Stellar Playbook**, the learning section - an interactive Stellar class where every step explains the code, then generates keys locally or makes a real call to Stellar's testnet. Three lessons - your first payment, issuing your own asset, and paying with a memo - run real transactions and network reads with one click and give you explorer links you can verify yourself. Around them sit a Showcase of real Stellar projects with copyable snippets, a free Marketplace of six sibling hackathon builds (what each one is, how it was built, how to integrate it and where to reach out, each with an honest status note), an Opportunities board of live grants and programs (the Grow section), and Verified Handles: a client-side, SEP-2-shaped demo of a payment-handle and address-spoofing check.
 
 <p>
-  <img src="docs/screenshots/home.jpg" alt="Stellar Playbook home page" width="49%">
+  <img src="docs/screenshots/home.jpg" alt="Constella / Stellar Commons home page" width="49%">
   <img src="docs/screenshots/lesson1-payment.jpg" alt="Lesson 1 step 3 — a real 10 XLM testnet payment" width="49%">
 </p>
 
-More screenshots (all captured from the production build on 2026-12-29) are in [`docs/screenshots/`](docs/screenshots/) and in the guided tour: open [`docs/tour/onboarding.html`](docs/tour/onboarding.html) by double-clicking it.
+More screenshots (all captured from the production build on 2026-12-29) are in [`docs/screenshots/`](docs/screenshots/) and in the 9-step guided tour: open [`docs/tour/onboarding.html`](docs/tour/onboarding.html) by double-clicking it.
 
 The full platform scope - Stellar Playbook (Learn), Build on Stellar, Marketplace, Verified Handles, Opportunities, plus proposed sections - is in [`project-memory/VISION.md`](project-memory/VISION.md) and `C:\Users\Devine\full-orbit\CONSTELLA_SCOPE.md`.
 
@@ -20,7 +20,7 @@ The full platform scope - Stellar Playbook (Learn), Build on Stellar, Marketplac
 ```bash
 npm install
 npm run dev      # open the URL Vite prints (default http://localhost:5173)
-npm test         # vitest suite — 74 tests (handle registry, lessons, validators, runner state, network helpers, seed data)
+npm test         # vitest suite — 83 tests (handle registry, lessons, validators, runner state, network helpers, seed data, Marketplace)
 npm run build    # production bundle in dist/
 npm run preview  # serve the production build locally
 ```
@@ -42,6 +42,7 @@ We'd rather tell you exactly what works than let you guess.
 - **Step integrity:** re-running a step invalidates every later step, and a slow in-flight result from an older run is discarded (a run-token guard, covered by unit tests), so stale results from an old keypair can never linger. Completed lessons are remembered in this browser's `localStorage` (completion marks only — never keys).
 - **StrKey checksum validation in Verified Handles.** Every G… address is checked against Stellar's built-in CRC16 checksum (`StrKey.isValidEd25519PublicKey`), not just the 56-character shape — a typo'd or character-swapped address is rejected instead of being looked up.
 - **Showcase and Opportunities links** were checked with `curl` on 2026-12-29; the full verification table lives at the top of `src/pages/seed.js`. The Showcase **Copy** button uses one shared clipboard helper and reports **Copy failed** if the browser blocks both the Clipboard API and the fallback.
+- **Marketplace — six free sibling hackathon builds.** TrustLayer, Guardrail, PayPerPage, Telegram Stellar Pay (OrbitPay), Proof of Impact and Proofgate, each with the same four parts (what it is, how it was built, how to integrate, where to reach out), an **Honest status** block that states what is and is not done, a copyable quick-start command and a link to the real repository / issue tracker. Listings are free (no payment, no sign-up, no paid placement). Every fact was checked on 2026-12-29 against the project's own GitHub repository, README, SUBMISSION/MAP docs and `package.json`; the verification note is at the top of `src/pages/marketplace.js`. The Copy button is the same shared component the Showcase uses.
 
 ### Demo (labelled as demo in the UI)
 
@@ -59,7 +60,8 @@ Every hash below was produced by real code in this repo against Stellar testnet 
 |---|---|---|
 | Live site, Lesson 1 click-through (~11:18 UTC) | Ran the deployed app at <https://glorybuilds.github.io/stellar-playbook/> in a real browser: keypair → Friendbot → 10 XLM payment → explorer | Friendbot tx `227597a141cf0061706086e804efff85252a0ac616bf3abb6158f976b86c3c91` (11:18:46Z); payment tx [`25a3f0adb723a7f669a82432604d145865ff8c2a551a3597c78c787a4bab2083`](https://testnet.steexp.com/tx/25a3f0adb723a7f669a82432604d145865ff8c2a551a3597c78c787a4bab2083), ledger 6503897, explorer reachable |
 | Live site, Lesson 3 on final build (11:47 UTC, deployed Pages @ `672b2d8`) | Ran the deployed app end to end in a real browser: Lesson 3 with edited amount **12.5 XLM** and memo **`live-final-42`**, then the Horizon read-back step; also verified 8 Showcase cards, 8 Opportunities, Copy button, StrKey checksum rejection and a verified reverse lookup, zero console errors | Tx [`81365d1b1f7c8fd983f9d058e24d88c6561d62b27a8b22b37b4dd47b7a4c0853`](https://testnet.steexp.com/tx/81365d1b1f7c8fd983f9d058e24d88c6561d62b27a8b22b37b4dd47b7a4c0853), ledger 6504238; independent Horizon check: `successful: true`, `memo: "live-final-42"`, `memo_type: text` |
-| Local production build (`vite preview`), 12:00–12:03 UTC | Lesson 1 steps 1→3 run in the browser (keypair, Friendbot, 10 XLM payment), then Lesson 3 run with edited **42 XLM** and memo **`invoice-2026-42`** and read back from Horizon; screenshots in `docs/tour/onboarding.html` | Payment tx [`7e22d831998f7800e3487e0a21f9f57d4f9d4dcbaaaee80d6b817fd0fbf23263`](https://testnet.steexp.com/tx/7e22d831998f7800e3487e0a21f9f57d4f9d4dcbaaaee80d6b817fd0fbf23263), ledger 6504409; memo tx [`6136506a72f024f8c10486373f413d7d9d3366eddd1528d8045c459084acb29a`](https://testnet.steexp.com/tx/6136506a72f024f8c10486373f413d7d9d3366eddd1528d8045c459084acb29a), ledger 6504419, Horizon read-back `memo_type: text`, `memo: "invoice-2026-42"` |
+| Local production build (`vite preview`), 12:00–12:03 UTC | Lesson 1 steps 1→3 run in the browser (keypair, Friendbot, 10 XLM payment), then Lesson 3 run with edited **42 XLM** and memo **`invoice-2026-42`** and read back from Horizon | Payment tx [`7e22d831998f7800e3487e0a21f9f57d4f9d4dcbaaaee80d6b817fd0fbf23263`](https://testnet.steexp.com/tx/7e22d831998f7800e3487e0a21f9f57d4f9d4dcbaaaee80d6b817fd0fbf23263), ledger 6504409; memo tx [`6136506a72f024f8c10486373f413d7d9d3366eddd1528d8045c459084acb29a`](https://testnet.steexp.com/tx/6136506a72f024f8c10486373f413d7d9d3366eddd1528d8045c459084acb29a), ledger 6504419, Horizon read-back `memo_type: text`, `memo: "invoice-2026-42"` |
+| Local production build (`vite preview`, Marketplace build), 12:23 UTC — screenshots recaptured for the renamed tour | Lesson 1 and Lesson 3 run again in the browser; Lesson 3 with edited **42 XLM** and memo **`invoice-2026-42`**, then Horizon read-back; Marketplace (6 cards), Showcase (8 cards) and Verified Handles checked with zero console errors | Friendbot tx `95dbe506bfb066e1b59964f9713c3680b71131d46b74781e67dc1c14d5561736`; Lesson 1 payment tx [`0e8204328ed2510c59bcd26a9833a8c9010fcb53ab32fc7f0bc6811d01f51e60`](https://testnet.steexp.com/tx/0e8204328ed2510c59bcd26a9833a8c9010fcb53ab32fc7f0bc6811d01f51e60), ledger 6504660; Lesson 3 memo tx [`5f1713df20cec47c301b74a8e83a83f36bc2fe370119670a406d1f252cb72d5c`](https://testnet.steexp.com/tx/5f1713df20cec47c301b74a8e83a83f36bc2fe370119670a406d1f252cb72d5c), ledger 6504670, settled `2026-12-29T12:23:31Z`, Horizon read-back `memo_type: text`, `memo: "invoice-2026-42"` |
 | `scripts/testnet-smoke.mjs` ([`scripts/evidence.txt`](scripts/evidence.txt)) | Two accounts funded via Friendbot, then 10 XLM paid A→B | Payment tx [`315bf2ce98fc573c528bb8fdd935035242ebef6c593bbda0ce36aad27bdf8312`](https://testnet.steexp.com/tx/315bf2ce98fc573c528bb8fdd935035242ebef6c593bbda0ce36aad27bdf8312), `successful: true`, ledger 6499327 |
 | `scripts/lesson2-smoke.mjs` ([`scripts/evidence-lesson2.txt`](scripts/evidence-lesson2.txt)) | Lesson 2 path: issuer + distributor funded, `changeTrust` for `PLAY`, 1,000 `PLAY` issued, balance read from raw Horizon | Trustline tx `0d37651e43cf4bd4bcab2096e89682f29c20222b4f884c695bb9c184097686e3` (ledger 6503955); issuance tx `9d9ff0fc16c367e137e27540ba45d3f56c3fe3e635ce741153c83e7279ca4e2d` (ledger 6503956); Horizon reports `1000.0000000 PLAY` |
 | `scripts/lesson3-smoke.mjs` ([`scripts/evidence-lesson3.txt`](scripts/evidence-lesson3.txt)) | Lesson 3 path: 25 XLM paid with text memo `invoice-2026-001`, then memo read back via the app helper and raw Horizon | Tx [`9d801bd2e81460ad08d7eeddf653a2fd30a4d3bb5b174a2727deb8cac129aa11`](https://testnet.steexp.com/tx/9d801bd2e81460ad08d7eeddf653a2fd30a4d3bb5b174a2727deb8cac129aa11), ledger 6503989; raw Horizon: `successful: true`, `memo: "invoice-2026-001"`, `memo_type: text` |
@@ -76,19 +78,19 @@ The anti-spoofing half is **reverse verification**: paste any `G…` address and
 
 Details and step-by-step status live in [`project-memory/ROADMAP.md`](project-memory/ROADMAP.md).
 
-- **Phase 1 — this submission:** the working MVP in this repo (3 lessons with real testnet transactions, Showcase, Opportunities, Verified Handles demo, live site).
+- **Phase 1 — this submission:** the working MVP in this repo (3 lessons with real testnet transactions, Showcase, free Marketplace with six sibling listings, Opportunities, Verified Handles demo, live site).
 - **Phase 2:** accounts via wallet sign-in, real DMs, a real SEP-2 federation server with an on-chain handle registry, editable in-browser code mode, Soroban smart-contract lesson, demo video.
-- **Phase 3:** component marketplace with Stellar-powered payments and escrow, share-your-build campaigns, wallet integrations, builder ranking, project workspace (B11).
+- **Phase 3:** paid component marketplace with Stellar-powered payments and escrow (the Phase 1 Marketplace is a free, static listing), share-your-build campaigns, wallet integrations, builder ranking, project workspace (B11).
 
 ## Repo map
 
 - `src/lesson/` — the lesson runner (`LessonPage.jsx`), three lessons (`lesson1.js`, `lesson2.js`, `lesson3.js`), all Stellar network access (`stellar.js`), pure runner-state transitions (`runnerState.js`), Lesson 3 input validators (`validate.js`), completion progress (`progress.js`).
 - `src/handles/` — Verified Handles demo: client-side registry with StrKey validation (`registry.js`) plus register, resolve, reverse-verify and one-time-tag UI (`HandleDemo.jsx`).
-- `src/pages/` — Showcase and Opportunities pages; the seeded data and the full link-verification log live in `src/pages/seed.js`.
-- `src/utils/clipboard.js` — one clipboard helper with a fallback, shared by every Copy button; callers show a failure state when it returns false.
-- `tests/` — vitest suite (74 tests in 5 files). Run `npm test`. Covers the handle registry (including StrKey checksum rejection), lesson structure and code panels, lesson progress helpers, Lesson 3 amount/memo validators, the runner's step-invalidation and stale-result guard, the Friendbot/explorer helpers against a mocked `fetch` (429, already-funded, HTTP error, offline), and seed-data integrity.
+- `src/pages/` — Showcase, Marketplace and Opportunities pages; the seeded/verified data and the full link-verification logs live in `src/pages/seed.js` (Showcase, Opportunities) and `src/pages/marketplace.js` (six Marketplace listings, checked 2026-12-29).
+- `src/components/CopyButton.jsx` — one Copy button component (Clipboard API + textarea fallback, honest Copy/Copied/Copy failed state, aria-live) used by Showcase and Marketplace; `src/utils/clipboard.js` is the shared helper underneath, shared by every Copy button.
+- `tests/` — vitest suite (83 tests in 6 files). Run `npm test`. Covers the handle registry (including StrKey checksum rejection), lesson structure and code panels, lesson progress helpers, Lesson 3 amount/memo validators, the runner's step-invalidation and stale-result guard, the Friendbot/explorer helpers against a mocked `fetch` (429, already-funded, HTTP error, offline), seed-data integrity, and the Marketplace data (six listings, required parts, https links, honest-status notes) plus the shared Copy button contract.
 - `scripts/` — `testnet-smoke.mjs`, `lesson2-smoke.mjs`, `lesson3-smoke.mjs` and their evidence logs (`evidence*.txt`).
-- `docs/` — feature guide (`docs/FEATURE-GUIDE.md`), screenshots (`docs/screenshots/`) and a self-contained guided tour with real screenshots (`docs/tour/onboarding.html`).
+- `docs/` — feature guide (`docs/FEATURE-GUIDE.md`), screenshots (`docs/screenshots/`) and a self-contained 9-step guided tour with real screenshots (`docs/tour/onboarding.html`).
 - `project-memory/` — vision, decisions, checklist, roadmap, backlog, audit: the project's single source of truth.
 
 ## License

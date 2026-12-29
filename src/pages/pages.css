@@ -1,10 +1,11 @@
-/* Local layout for the Showcase and Opportunities pages.
+/* Local layout for the Showcase, Marketplace and Opportunities pages.
    Shared theme classes (card, grid, grid-4, pill, copyline, btn, muted) come from ../styles.css. */
 
 /* --- Showcase --- */
 .showcase-grid { margin-top: 16px; }
 .showcase-card { display: flex; flex-direction: column; }
-.showcase-foot {
+.showcase-foot,
+.market-foot {
   margin-top: auto;
   padding-top: 12px;
   display: flex;
@@ -14,15 +15,18 @@
 .showcase-link { font-size: 13.5px; align-self: flex-start; }
 .snippet-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; }
 .card .snippet-note { margin: 0; font-size: 12px; }
-.showcase-foot .copyline {
+.showcase-foot .copyline,
+.market-foot .copyline {
   /* Stack: Copy button top-right, snippet full width underneath, so code
      never gets squeezed into a narrow column beside the button. */
   flex-direction: column-reverse;
   align-items: stretch;
   gap: 8px;
 }
-.showcase-foot .btn-copy { align-self: flex-end; }
-.showcase-foot .copyline code.snippet-code {
+.showcase-foot .btn-copy,
+.market-foot .btn-copy { align-self: flex-end; }
+.showcase-foot .copyline code.snippet-code,
+.market-foot .copyline code.snippet-code {
   flex: none;
   width: 100%;
   white-space: pre-wrap;
@@ -37,6 +41,33 @@
   min-width: 78px; /* keep Copy/Copied from shifting the row */
   flex-shrink: 0;
 }
+
+/* --- Marketplace --- */
+.marketplace-meta { margin: 8px 0 0; font-size: 13px; }
+.marketplace-add { margin-top: 22px; font-size: 13.5px; }
+.marketplace-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  margin-top: 16px;
+  align-items: stretch;
+}
+.market-card { display: flex; flex-direction: column; gap: 12px; }
+.market-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.market-card h2 { margin: 0; font-size: 19px; }
+.market-parts { display: flex; flex-direction: column; gap: 10px; }
+.market-part h3 {
+  margin: 0 0 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent2);
+}
+.card .market-part p { margin: 0; font-size: 13.5px; color: var(--text); }
+.market-honest {
+  border-left: 2px solid var(--line);
+  padding-left: 10px;
+}
+.card .market-honest p { color: var(--muted); }
+.market-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; }
 
 /* --- Opportunities --- */
 .opps-grid { margin-top: 16px; }
