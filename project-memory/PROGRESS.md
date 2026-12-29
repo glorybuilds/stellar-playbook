@@ -1,7 +1,9 @@
 # Progress
 
-- Session: 2 | Phase: 1 of 3 | Task: P1.T02–T07 build chunk (workers pending report agents)
-- Overall: 8% (1 of 12 Phase-1 tasks verified DONE: P1.T01; app shell files written by lead, unverified until build)
-- Phase 1: 8% verified | Session 2 start: 02:31 UTC 2026-12-29, deadline 20:00 UTC
-- Last updated: 2026-12-29 02:40 UTC
-- Next action: receive 4 report-only agent results → spawn 3 workers on disjoint files → lead merge → build + smoke test → blind judge → commit.
+- Session: 2 | Phase: 1 of 3 | Task: merge complete; awaiting human push/submit
+- Overall: 47% (0.55 × 11/13 Phase-1 items verified DONE)
+- Phase 1: 11/13 = 85% verified | Session 2: started 02:31 UTC 2026-12-29, deadline 20:00 UTC
+- Tests: 34/34 vitest pass + 4 lead smoke checks (build, bundle grep, preview 200, dev 200)
+- Remaining in Phase 1: P1.T11 push (user account), P1.T12 DoraHacks submit (human)
+- Last updated: 2026-12-29 05:30 UTC
+- Next: fresh blind judge #2 → optional Phase-1-lite features (B11 Build tab) if judge gaps worth it → human push + submit

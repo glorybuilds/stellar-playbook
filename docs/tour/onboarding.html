@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellar Playbook — guided tour</title>
+<style>
+  /* Palette mirrors src/styles.css of the real app. No external fonts or assets. */
+  :root{
+    --bg:#0b0e1a; --bg2:#11152a; --card:#161b33; --line:#262e55;
+    --text:#e8ecff; --muted:#9aa3c7; --accent:#7b6cff; --accent2:#29c4a9;
+    --danger:#ff6b81; --ok:#3ddc97; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 80% -10%, #1b2350 0%, var(--bg) 55%);
+    color:var(--text); font-family:'Segoe UI', system-ui, -apple-system, sans-serif; line-height:1.55;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:26px 18px 40px;
+  }
+  code,.mono{font-family:'Cascadia Code', Consolas, monospace}
+
+  .shell{width:100%; max-width:860px; display:flex; flex-direction:column; gap:16px}
+  .tourhead{text-align:center}
+  .tourhead h1{margin:0 0 6px; font-size:26px}
+  .tourhead h1 .a{color:var(--accent)}
+  .tourhead p{margin:0; color:var(--muted); font-size:14px}
+  .tourhead .kbd{color:var(--accent2)}
+
+  .stage{background:rgba(11,14,26,.55); border:1px solid var(--line); border-radius:20px; padding:22px}
+
+  /* one step at a time */
+  .step{display:none}
+  .step.active{display:block; animation:fade .18s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+  .stephead{display:flex; gap:16px; align-items:flex-start; margin-bottom:16px}
+  .bignum{
+    flex:none; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:var(--accent); color:#fff; font-size:26px; font-weight:800; letter-spacing:.5px;
+    box-shadow:0 6px 18px rgba(123,108,255,.35);
+  }
+  .stephead h2{margin:2px 0 4px; font-size:20px}
+  .instr{margin:0; color:var(--muted); font-size:14.5px; max-width:640px}
+  .instr b{color:var(--text)}
+
+  .statusline{margin:12px 0 0; font-size:13px; color:var(--muted)}
+  .tag{display:inline-block; border:1px solid var(--line); background:var(--bg2); color:var(--muted);
+    border-radius:999px; padding:2px 10px; font-size:11.5px; margin-right:6px}
+  .tag.pending{border-color:#8a6d2f; color:#e5c15c}
+  .tag.real{border-color:#2c6d57; color:var(--ok)}
+  .tag.demo{border-color:#4b4494; color:#b3aaff}
+
+  /* ---- mock screen area: stylized UI mimicry, clearly labelled ---- */
+  .screen{
+    position:relative; background:var(--bg2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px; overflow:hidden;
+  }
+  .mocktag{
+    position:absolute; top:10px; right:12px; font-size:10.5px; letter-spacing:.6px; text-transform:uppercase;
+    color:#6f78a3; border:1px dashed #3a4470; border-radius:999px; padding:2px 9px; background:rgba(11,14,26,.6);
+    z-index:3;
+  }
+
+  /* mock app pieces (mirror the app's class look) */
+  .m-topbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; border:1px solid var(--line);
+    background:#0d1122; border-radius:10px; padding:10px 14px; margin-bottom:14px}
+  .m-brand{font-weight:700; font-size:15px}
+  .m-tabs{display:flex; gap:6px; flex-wrap:wrap}
+  .m-tab{border:1px solid transparent; color:var(--muted); border-radius:999px; padding:5px 12px; font-size:12.5px}
+  .m-tab.on{color:var(--text); background:var(--card); border-color:var(--line)}
+
+  .m-h1{font-size:26px; margin:6px 0 8px; line-height:1.2}
+  .m-h1 .a{color:var(--accent)}
+  .m-lede{color:var(--muted); font-size:13.5px; max-width:560px; margin:0 0 14px}
+  .m-btn{display:inline-block; background:var(--card); border:1px solid var(--line); color:var(--text);
+    border-radius:10px; padding:9px 14px; font-size:13px; margin:0 8px 8px 0}
+  .m-btn.primary{background:var(--accent); border-color:var(--accent); font-weight:600}
+
+  .m-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+  .m-card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px}
+  .m-card h3{margin:0 0 6px; font-size:13.5px}
+  .m-card p{margin:0; color:var(--muted); font-size:12px}
+
+  .m-pill{display:inline-block; background:var(--bg); border:1px solid var(--line); border-radius:999px;
+    padding:2px 9px; font-size:11px; color:var(--muted); margin:0 6px 6px 0}
+  .m-copyline{display:flex; align-items:center; gap:8px; background:#0d1120; border:1px solid var(--line);
+    border-radius:10px; padding:8px 10px; font-size:12.5px; margin:8px 0}
+  .m-copyline code{flex:1; overflow-x:auto; white-space:nowrap; color:var(--text)}
+  .m-copy{flex:none; background:var(--card); border:1px solid var(--line); color:var(--text);
+    border-radius:8px; padding:4px 11px; font-size:11.5px}
+
+  .m-formlabel{display:block; font-size:11.5px; color:var(--muted); margin:10px 0 4px}
+  .m-input{display:block; width:100%; max-width:430px; background:var(--bg); border:1px solid var(--line);
+    border-radius:10px; color:var(--text); padding:8px 11px; font-size:12.5px; font-family:'Cascadia Code', Consolas, monospace}
+
+  .m-okbox{border:1px solid var(--ok); background:rgba(61,220,151,.06); border-radius:12px; padding:12px 14px; margin-top:12px}
+  .m-okbox p{margin:0 0 4px; font-size:13px}
+  .m-okbox .ok{color:var(--ok); font-weight:600}
+  .m-warnbox{border:1px solid var(--danger); background:rgba(255,107,129,.08); border-radius:12px; padding:12px 14px; margin-top:12px}
+  .m-warnbox p{margin:0; font-size:13px; color:var(--danger); font-weight:600}
+
+  .m-lessonhead{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .m-lessonhead h3{margin:0; font-size:16px}
+  .m-stepcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-top:10px}
+  .m-stepcard h4{margin:0 0 6px; font-size:13.5px}
+  .m-stepcard p{margin:0 0 10px; color:var(--muted); font-size:12.5px}
+  .m-run{display:inline-block; background:var(--accent2); border:none; color:#04241d; font-weight:700;
+    border-radius:9px; padding:7px 16px; font-size:12.5px}
+  .m-code-toggle{display:inline-block; background:var(--card); border:1px solid var(--line); color:var(--text);
+    border-radius:9px; padding:7px 13px; font-size:12.5px; margin-left:8px}
+  .m-pre{background:#0d1120; border:1px solid var(--line); border-radius:10px; padding:11px 13px;
+    font-family:'Cascadia Code', Consolas, monospace; font-size:11.5px; line-height:1.6; color:#c9d2f5;
+    overflow-x:auto; margin:10px 0 0}
+  .m-pre .k{color:#b3aaff} .m-pre .s{color:#7ee0c0} .m-pre .c{color:#6f78a3}
+  .m-exlink{font-size:12px; color:var(--accent2); margin-top:8px}
+
+  /* ---- controls ---- */
+  .controls{display:flex; align-items:center; gap:14px; justify-content:space-between}
+  .navbtn{
+    background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:12px;
+    padding:11px 22px; font-size:14.5px; cursor:pointer; font-family:inherit;
+  }
+  .navbtn:hover{border-color:var(--accent)}
+  .navbtn:disabled{opacity:.35; cursor:not-allowed; border-color:var(--line)}
+  .navbtn.primary{background:var(--accent); border-color:var(--accent); font-weight:600}
+  .dots{display:flex; gap:8px; align-items:center}
+  .dot{width:10px; height:10px; border-radius:50%; border:1px solid var(--line); background:var(--bg2);
+    cursor:pointer; padding:0}
+  .dot.on{background:var(--accent); border-color:var(--accent)}
+  .hint{text-align:center; color:#6f78a3; font-size:12px}
+  .foot{text-align:center; color:#6f78a3; font-size:11.5px; max-width:640px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="tourhead">
+    <h1>✦ Stellar Playbook — <span class="a">guided tour</span></h1>
+    <p>10 steps through the real app, in the order you'll actually use it. Use the <span class="kbd">←</span> <span class="kbd">→</span> arrow keys or the buttons below.</p>
+  </div>
+
+  <div class="stage" id="stage">
+
+    <!-- STEP 1 -->
+    <section class="step active" data-step="1">
+      <div class="stephead">
+        <div class="bignum">1</div>
+        <div>
+          <h2>Welcome — this is Home</h2>
+          <p class="instr">When you open Stellar Playbook you land here. The purple button jumps straight into <b>Lesson 1</b>; the second button takes you to <b>Verified Handles</b>. Four cards below preview everything the app does.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <div class="m-h1">Learn Stellar <span class="a">by building.</span></div>
+        <p class="m-lede">Not a course you read — a class you do. Every step runs for real on Stellar's test network with one click.</p>
+        <span class="m-btn primary">Start Lesson 1 — your first Stellar payment</span>
+        <span class="m-btn">See Verified Handles</span>
+        <div class="m-grid" style="margin-top:14px">
+          <div class="m-card"><h3>📚 Learn</h3><p>Click Run — a real transaction hits Stellar testnet.</p></div>
+          <div class="m-card"><h3>🛠️ Showcase</h3><p>Grab a snippet, plug it into your app.</p></div>
+          <div class="m-card"><h3>🛡️ Verified Handles</h3><p>Stop address spoofing, SEP-2 style.</p></div>
+          <div class="m-card"><h3>🚀 Grow</h3><p>Grants, bounties, jobs, campaigns.</p></div>
+        </div>
+      </div>
+      <p class="statusline"><span class="tag real">Real — verified in code</span> Home, hero buttons and pillar cards are live in the app.</p>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" data-step="2">
+      <div class="stephead">
+        <div class="bignum">2</div>
+        <div>
+          <h2>Getting around: the top tabs</h2>
+          <p class="instr">Four tabs sit at the top of every screen — <b>Learn</b>, <b>Showcase</b>, <b>Verified Handles</b>, <b>Opportunities</b>. The active tab is highlighted. Clicking <b>✦ Stellar Playbook</b> on the left returns Home from anywhere.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <div class="m-topbar">
+          <span class="m-brand">✦ Stellar Playbook</span>
+          <div class="m-tabs">
+            <span class="m-tab">Learn</span>
+            <span class="m-tab on">Showcase</span>
+            <span class="m-tab">Verified Handles</span>
+            <span class="m-tab">Opportunities</span>
+          </div>
+        </div>
+        <p class="m-lede" style="margin:4px 0 0">The bar stays pinned while you scroll, so navigation is always one click away. Tip: the footer carries a link to the official SEP-2 federation spec.</p>
+      </div>
+      <p class="statusline"><span class="tag real">Real — verified in code</span> Tabs are client-side; no URL routing in Phase 1.</p>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" data-step="3">
+      <div class="stephead">
+        <div class="bignum">3</div>
+        <div>
+          <h2>Learn — Lesson 1: your first Stellar payment</h2>
+          <p class="instr">The Learn tab runs guided builds. Lesson 1 takes you from zero to a real payment: <b>Friendbot funds a test account</b>, then <b>you send a payment</b>, then you <b>see it on the explorer</b>. Every step explains what the code does before it runs.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <div class="m-lessonhead"><h3>Lesson 1 — Your first Stellar payment</h3><span class="m-pill">testnet · no real funds</span></div>
+        <div class="m-stepcard"><h4>Step 1 · Create &amp; fund a test account</h4><p>Friendbot gives your new account 10,000 test XLM — real transaction, no real money.</p></div>
+        <div class="m-stepcard"><h4>Step 2 · Send your first payment</h4><p>Build and submit a real payment operation on Stellar's test network.</p></div>
+        <div class="m-stepcard"><h4>Step 3 · See it on the explorer</h4><p>Open the transaction on Stellar's explorer and verify it yourself.</p></div>
+      </div>
+      <p class="statusline"><span class="tag real">Real</span> The lesson engine is live: Run buttons call Stellar testnet for real (build passed; live payment hash in README Evidence).</p>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" data-step="4">
+      <div class="stephead">
+        <div class="bignum">4</div>
+        <div>
+          <h2>Run — a real transaction, one click</h2>
+          <p class="instr">Each lesson step has a <b>Run</b> button that executes <b>for real</b> against Stellar's test network — no simulation. When it confirms, you get the actual transaction hash plus a link to the explorer so you can check it independently.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <div class="m-stepcard" style="margin-top:0">
+          <h4>Step 2 · Send your first payment</h4>
+          <p>Builds a payment operation and submits it to Horizon testnet.</p>
+          <span class="m-run">▶ Run</span><span class="m-code-toggle">Show me the code</span>
+          <div class="m-okbox">
+            <p><span class="ok">✓ Transaction confirmed</span> &nbsp;<span class="mono" style="color:var(--muted); font-size:11.5px">hash 4f9c…e21a (example)</span></p>
+            <div class="m-exlink">View on the Stellar explorer ↗ <span style="color:#6f78a3">(opens the real hash of your run)</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="statusline"><span class="tag real">Real</span> Run buttons are live; each Run executes a real testnet call (Friendbot funding + XLM payment) and renders the real hash and explorer link.</p>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step" data-step="5">
+      <div class="stephead">
+        <div class="bignum">5</div>
+        <div>
+          <h2>Show me the code</h2>
+          <p class="instr">Every step pairs its Run button with a <b>"Show me the code"</b> toggle. Read exactly what you're about to execute — that's the whole point: learn by doing, not by clicking blind.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <div class="m-stepcard" style="margin-top:0">
+          <h4>Step 2 · Send your first payment</h4>
+          <span class="m-run">▶ Run</span><span class="m-code-toggle" style="border-color:var(--accent)">Show me the code ▾</span>
+          <div class="m-pre"><span class="c">// what the Run button executes</span>
+<span class="k">const</span> server = <span class="k">new</span> Stellar.Horizon.Server(<span class="s">'https://horizon-testnet.stellar.org'</span>)
+<span class="k">const</span> tx = <span class="k">new</span> Stellar.TransactionBuilder(source, { fee, networkPassphrase })
+  .addOperation(Stellar.Operation.payment({ destination, amount: <span class="s">'25'</span> }))
+  .setTimeout(30).build()
+<span class="k">await</span> server.submitTransaction(tx)</div>
+        </div>
+      </div>
+      <p class="statusline"><span class="tag real">Real</span> Show-me-the-code panels are live; snippets match src/lesson/lesson1.js.</p>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="step" data-step="6">
+      <div class="stephead">
+        <div class="bignum">6</div>
+        <div>
+          <h2>Showcase — grab a snippet for your app</h2>
+          <p class="instr">Real Stellar tools and tutorials, each with a <b>"Use in your app"</b> snippet. Click <b>Copy</b>, paste it into your project — done. The button confirms with "Copied".</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <div class="m-card" style="max-width:520px">
+          <span class="m-pill">Tutorial</span>
+          <h3 style="font-size:15px; margin:2px 0 6px">BasicPay — the official tutorial app</h3>
+          <p>Stellar's official example-application tutorial: build a real payment app that runs on testnet, step by step.</p>
+          <div style="margin-top:8px; font-size:12.5px; color:var(--accent2)">developers.stellar.org ↗</div>
+          <div style="font-size:10.5px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin-top:10px">Use in your app</div>
+          <div class="m-copyline"><code>npm install @stellar/stellar-sdk</code><span class="m-copy">Copy</span></div>
+          <p style="margin-top:6px">The JavaScript SDK this tutorial builds with.</p>
+        </div>
+      </div>
+      <p class="statusline"><span class="tag real">Real — verified in code</span> 4 real entries (BasicPay, Varial/Freighter, Stellar Lab, Stellar Quest) with working links and clipboard copy + fallback. Posting your own build is Phase 2.</p>
+    </section>
+
+    <!-- STEP 7 -->
+    <section class="step" data-step="7">
+      <div class="stephead">
+        <div class="bignum">7</div>
+        <div>
+          <h2>Verified Handles — register your handle</h2>
+          <p class="instr">Stellar addresses are long, and scammers swap them. Here you claim a <b>unique username</b> bound to your G… address: tab <b>1 · Register</b>, type a username + your 56-character account ID, click <b>Register handle</b>.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <div class="m-tabs" style="margin-bottom:6px">
+          <span class="m-tab on">1 · Register</span><span class="m-tab">2 · Resolve</span>
+          <span class="m-tab">3 · Reverse verify</span><span class="m-tab">4 · One-time tag</span>
+        </div>
+        <span class="m-formlabel">Username</span>
+        <span class="m-input">satoshi2</span>
+        <span class="m-formlabel">Stellar account ID (56 characters, starts with G)</span>
+        <span class="m-input">GDQY7J4BPW3ENMVO2HUCIRS6FXTKQY5ZDHNWPBLVG2C3M4R5T6A7B2KE</span>
+        <div style="margin-top:12px"><span class="m-btn primary">Register handle</span></div>
+        <div class="m-okbox">
+          <p><span class="ok">Registered.</span> Your SEP-2-style address:</p>
+          <div class="m-copyline"><code>satoshi2*demo.stellarplaybook.dev</code><span class="m-copy">Copy</span></div>
+        </div>
+      </div>
+      <p class="statusline"><span class="tag demo">Demo — client-side, SEP-2-shaped</span> Saved in this browser only (localStorage), max 64 chars, no <b>*</b> / <b>&gt;</b> / spaces, one handle per address. Phase 2: a real federation server publishes the same mapping.</p>
+    </section>
+
+    <!-- STEP 8 -->
+    <section class="step" data-step="8">
+      <div class="stephead">
+        <div class="bignum">8</div>
+        <div>
+          <h2>Reverse verify — the anti-spoof check</h2>
+          <p class="instr">Before you send, paste <b>any</b> G… address in tab <b>3 · Reverse verify</b>. A registered address shows its verified handle. An unknown one triggers the warning — <b>treat it as anonymous and confirm with the receiver first</b>. This habit is what kills address-spoofing scams.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <span class="m-formlabel" style="margin-top:0">Stellar account ID</span>
+        <span class="m-input">GXK2MQZN4VRPT7WBHCJ5YGDLF3S6UE4AOMNQZTR5KVWX2CBY7DGMHJ3P</span>
+        <div style="margin-top:12px"><span class="m-btn primary">Verify address</span></div>
+        <div class="m-okbox">
+          <p><span class="ok">✓ Verified</span> &nbsp;This address belongs to <b>orbitaldev*demo.stellarplaybook.dev</b>.</p>
+        </div>
+        <div class="m-warnbox">
+          <p>⚠ No verified handle — this address is anonymous. Verify with the receiver before sending.</p>
+        </div>
+        <p class="m-lede" style="margin:10px 0 0">Try a demo address from the list at the bottom of the page, then paste a random one and watch the warning appear.</p>
+      </div>
+      <p class="statusline"><span class="tag demo">Demo — client-side</span> Checks this demo registry only; that's why the warning says to verify out-of-band. Phase 2: wallets run this same check against a live federation server.</p>
+    </section>
+
+    <!-- STEP 9 -->
+    <section class="step" data-step="9">
+      <div class="stephead">
+        <div class="bignum">9</div>
+        <div>
+          <h2>One-time tag — for shared addresses</h2>
+          <p class="instr">Paying an address many people share (an exchange, a shared account)? Tab <b>4 · One-time tag</b> mints a fresh, single-use tag plus a memo for that one payment. Copy both, attach the memo to the payment.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <span class="m-formlabel" style="margin-top:0">Handle</span>
+        <span class="m-input">stella</span>
+        <div style="margin-top:12px"><span class="m-btn primary">Generate one-time tag</span></div>
+        <div class="m-okbox">
+          <div class="m-copyline"><code>otp-k4m7qx.stella*demo.stellarplaybook.dev</code><span class="m-copy">Copy</span></div>
+          <div class="m-copyline"><code>T7QX4M2K</code><span class="m-copy">Copy</span><span style="font-size:11px; color:var(--muted)">memo (attach to the payment)</span></div>
+        </div>
+      </div>
+      <p class="statusline"><span class="tag demo">Demo — client-side</span> Works with the seeded handles (<b>stella</b>, <b>orbitaldev</b>) or one you registered. Real resolve-once-then-expire behaviour needs the Phase 2 federation server.</p>
+    </section>
+
+    <!-- STEP 10 -->
+    <section class="step" data-step="10">
+      <div class="stephead">
+        <div class="bignum">10</div>
+        <div>
+          <h2>Opportunities — and it's over to you</h2>
+          <p class="instr">The last tab lists <b>real</b> ways to get funded, learn and compete — grants, bounties, docs, hackathons. Every link was hand-verified the day it was listed. Then go back to Home and start Lesson 1.</p>
+        </div>
+      </div>
+      <div class="screen">
+        <span class="mocktag">Stylized mock-up · not a screenshot</span>
+        <div class="m-topbar" style="margin-bottom:12px">
+          <span class="m-brand">✦ Stellar Playbook</span>
+          <div class="m-tabs"><span class="m-tab">Learn</span><span class="m-tab">Showcase</span><span class="m-tab">Verified Handles</span><span class="m-tab on">Opportunities</span></div>
+        </div>
+        <div class="m-card" style="display:flex; align-items:center; gap:14px">
+          <div style="flex:1">
+            <span class="m-pill">Grant</span>
+            <h3 style="font-size:14.5px; margin:2px 0 4px">Stellar Community Fund (SCF)</h3>
+            <p>SDF-run awards program for teams building on Stellar.</p>
+          </div>
+          <span class="m-btn primary" style="margin:0">Apply</span>
+        </div>
+        <p class="m-lede" style="margin:12px 0 0">Also listed: Grants &amp; Funding hub · developer docs · Stellar Quest · Rise In · the DoraHacks Full Orbit hackathon this project is submitted to.</p>
+      </div>
+      <p class="statusline"><span class="tag real">Real — verified in code</span> 6 entries, all links curl-checked on 2026-12-29; dead links were excluded. Honest gaps (no accounts, DMs, backend, editable code) are Phase 2 — see docs/FEATURE-GUIDE.md.</p>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button class="navbtn" id="back" type="button">← Back</button>
+    <div class="dots" id="dots" role="tablist" aria-label="Tour steps"></div>
+    <button class="navbtn primary" id="next" type="button">Next →</button>
+  </div>
+  <p class="hint">Tip: ← and → arrow keys also navigate. This tour is a single offline file — no network, no tracking, nothing saved.</p>
+  <p class="foot">Feature details: docs/FEATURE-GUIDE.md · Built for Stellar Hacks: Full Orbit · 2026-12-29</p>
+</div>
+
+<script>
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var dotsBox = document.getElementById('dots');
+  var backBtn = document.getElementById('back');
+  var nextBtn = document.getElementById('next');
+  var current = 0;
+
+  // build one dot per step
+  steps.forEach(function (s, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Go to step ' + (i + 1));
+    d.addEventListener('click', function () { show(i); });
+    dotsBox.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+
+  function show(i) {
+    current = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach(function (s, j) { s.className = 'step' + (j === current ? ' active' : ''); });
+    dots.forEach(function (d, j) { d.className = 'dot' + (j === current ? ' on' : ''); });
+    backBtn.disabled = current === 0;
+    if (current === steps.length - 1) {
+      nextBtn.textContent = 'Start over ↺';
+    } else {
+      nextBtn.textContent = 'Next →';
+    }
+    var top = document.getElementById('stage');
+    if (top && top.scrollIntoView) { top.scrollIntoView({ block: 'nearest' }); }
+  }
+
+  backBtn.addEventListener('click', function () { show(current - 1); });
+  nextBtn.addEventListener('click', function () {
+    if (current === steps.length - 1) { show(0); } else { show(current + 1); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { show(current + 1); }
+    else if (e.key === 'ArrowLeft') { show(current - 1); }
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>

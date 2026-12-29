@@ -1,0 +1,29 @@
+# Stellar Playbook — testnet smoke test
+# UTC time : 2026-12-29T04:57:57.172Z
+# Node     : v24.18.0
+# Horizon  : https://horizon-testnet.stellar.org
+
+Account A public key: GCGNNIQDOOAC2L5HIRWLIDVPKAEUXJNWFCASIVSDWL6FKCKDJGF46JJS
+Account B public key: GCGGRT2YCAUYEH232L43PHBZTJKIEPKFL22ID7SUFSLR7PLY42EJBZG2
+
+(Secret keys used locally to sign; NOT printed — testnet-only anyway.)
+
+Funding account A via Friendbot…
+  A funded — friendbot HTTP 200, friendbot tx 2d62dbb2e65f17c89ad6aa2e9642e3846e3ea7b72863c27d137bc942221b8c5e
+Funding account B via Friendbot…
+  B funded — friendbot HTTP 200, friendbot tx cf155b67ac5972edba544f6d71a9d9661234dc189af511a1eafd52c3e8f309fa
+
+Building payment: 10 XLM from A to B…
+  submitted — tx hash: 315bf2ce98fc573c528bb8fdd935035242ebef6c593bbda0ce36aad27bdf8312
+  horizon says successful: true
+  ledger: 6499327
+
+Polling Horizon for the transaction record…
+  poll status: SUCCESS
+  created_at: 2026-12-29T04:58:16Z
+  operation_count: 1
+
+Checking explorer URL…
+  https://testnet.steexp.com/tx/315bf2ce98fc573c528bb8fdd935035242ebef6c593bbda0ce36aad27bdf8312 → HTTP 200
+
+# RESULT: SMOKE TEST PASSED — payment is on testnet.

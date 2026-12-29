@@ -2,12 +2,13 @@
   "session": 2,
   "phase": 1,
   "phase_count": 3,
-  "overall_pct": 8,
-  "phase1_done": 0,
-  "phase1_total": 12,
-  "tests_passed": 0,
+  "overall_pct": 47,
+  "phase1_done": 11,
+  "phase1_total": 13,
+  "tests_passed": 38,
   "bugs_open": 0,
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "next_task": "P1.T02",
+  "next_task": "P1.T11",
+  "blocked_on": ["human: GitHub account choice + push", "human: DoraHacks submit"],
   "status": "WORKING"
 }

@@ -1,0 +1,66 @@
+/* Lesson page layout only — colors/fonts/buttons/cards come from ../styles.css */
+
+.lesson { display: flex; flex-direction: column; gap: 18px; }
+.lesson-title { margin: 4px 0 0; font-size: 30px; }
+.lesson-summary { margin: 6px 0 0; max-width: 720px; }
+
+.lesson-warning {
+  background: rgba(255, 107, 129, 0.08);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.lesson-progress { padding: 14px 16px; }
+.lesson-progress-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 10px; font-size: 13px;
+}
+.lesson-bar {
+  height: 8px; border-radius: 999px; background: var(--bg2);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.lesson-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.4s ease;
+}
+
+.lesson-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.lesson-step { display: flex; flex-direction: column; gap: 10px; }
+.lesson-step.is-done { border-color: var(--ok); }
+
+.lesson-step-head { display: flex; align-items: center; gap: 10px; }
+.lesson-step-num {
+  flex: none; width: 30px; height: 30px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bg2); border: 1px solid var(--line);
+  font-weight: 700; font-size: 14px;
+}
+.lesson-step-title { margin: 0; font-size: 18px; flex: 1; }
+
+.lesson-explain { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 780px; }
+
+.lesson-run-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lesson-locked { font-size: 13px; }
+
+.lesson-status { margin: 0; font-size: 14px; }
+.lesson-error {
+  border: 1px solid var(--danger); border-radius: 10px;
+  background: rgba(255, 107, 129, 0.06);
+  padding: 10px 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.lesson-error p { margin: 0; font-size: 14px; }
+
+.lesson-results { display: flex; flex-direction: column; gap: 8px; }
+.lesson-results .ok { margin: 0; font-size: 14px; }
+.lesson-note { margin: 0; font-size: 13px; }
+.lesson-link { font-size: 14px; word-break: break-all; }
+
+.copy-label { flex: none; }
+.lesson-secret { color: var(--danger); }
+
+.btn-mini { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+
+.lesson-foot { font-size: 13px; }
