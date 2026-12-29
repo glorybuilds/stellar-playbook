@@ -1,9 +1,20 @@
 // Lesson 1 — "Your first Stellar payment".
 // Each step's `code` is the EXACT real logic the Run button executes in
 // stellar.js (minus app plumbing), so "Show me the code" never lies.
+// Each step's `run(ctx)` performs the real testnet work and returns a result
+// descriptor: { ok?, lines?: [{ label, value, secret? }], note?, link? }.
+
+import {
+  createKeypair,
+  fundWithFriendbot,
+  sendPayment,
+  checkExplorerUrl,
+  explorerTxUrl,
+} from './stellar.js'
 
 export const lesson = {
   id: 'lesson-1',
+  number: 1,
   title: 'Your first Stellar payment',
   summary:
     'Generate a keypair, fund it on the public test network, pay a second account 10 XLM for real, and verify it on the block explorer. Four steps, every one of them hits Stellar.',
@@ -21,6 +32,17 @@ export const steps = [
 const pair = Keypair.random()
 const publicKey = pair.publicKey() // G…  share freely
 const secret = pair.secret()       // S…  TESTNET-ONLY, never share on mainnet`,
+    run: async () => {
+      const kp = createKeypair()
+      return {
+        state: kp, // handed to steps 2 and 3 via prev('step-1')
+        lines: [
+          { label: 'Public key (G…)', value: kp.publicKey },
+          { label: 'Secret (S…)', value: kp.secret, secret: true },
+        ],
+        note: 'Generated in your browser. The secret signs your payment in step 3 and never leaves this page.',
+      }
+    },
   },
   {
     id: 'step-2',
@@ -36,6 +58,16 @@ if (res.status === 429) {
 }
 const body = await res.json()
 console.log(body.hash) // the funding transaction on testnet`,
+    run: async ({ prev }) => {
+      const { publicKey } = prev('step-1')
+      const r = await fundWithFriendbot(publicKey)
+      return {
+        ok: r.alreadyFunded
+          ? 'Account already existed on testnet.'
+          : 'Account created and funded with 10,000 XLM.',
+        lines: r.friendbotTx ? [{ label: 'Friendbot tx', value: r.friendbotTx }] : [],
+      }
+    },
   },
   {
     id: 'step-3',
@@ -64,6 +96,23 @@ const tx = new TransactionBuilder(source, {
 tx.sign(Keypair.fromSecret(secret)) // sign locally
 const submitted = await server.submitTransaction(tx)
 console.log(submitted.hash) // your real tx hash`,
+    run: async ({ prev }) => {
+      const { publicKey, secret } = prev('step-1')
+      // A payment needs an existing destination, so we create + fund a
+      // recipient account first (a second real Friendbot transaction).
+      const recipient = createKeypair()
+      await fundWithFriendbot(recipient.publicKey)
+      const payment = await sendPayment(secret, recipient.publicKey, '10')
+      return {
+        state: { hash: payment.hash }, // handed to step 4 via prev('step-3')
+        ok: 'Payment submitted and accepted by the network.',
+        lines: [
+          { label: 'Recipient (G…)', value: recipient.publicKey },
+          { label: 'Tx hash', value: payment.hash },
+        ],
+        note: payment.ledger ? `Settled in testnet ledger ${payment.ledger}.` : undefined,
+      }
+    },
   },
   {
     id: 'step-4',
@@ -75,5 +124,17 @@ const url = \`https://testnet.steexp.com/tx/\${txHash}\`
 
 // You should see on the page:
 //   status: success · 1 operation · payment of 10.0000000 XLM`,
+    run: async ({ prev }) => {
+      const { hash } = prev('step-3')
+      const url = explorerTxUrl(hash)
+      const explorerStatus = await checkExplorerUrl(url)
+      return {
+        ok: `Explorer responded: ${explorerStatus}`,
+        link: { href: url, label: 'Open your transaction on testnet.steexp.com' },
+        lines: [{ label: 'Explorer URL', value: url }],
+      }
+    },
   },
 ]
+
+export const lesson1 = { ...lesson, steps }

@@ -1,8 +1,12 @@
-import React, { useState } from 'react'
-import LessonPage from './lesson/LessonPage.jsx'
-import HandleDemo from './handles/HandleDemo.jsx'
+import React, { lazy, Suspense, useState } from 'react'
 import Showcase from './pages/Showcase.jsx'
 import Opportunities from './pages/Opportunities.jsx'
+
+// The Learn and Verified Handles tabs pull in @stellar/stellar-sdk, which is
+// large. Load them on demand so the landing page opens fast; each tab shows a
+// short fallback while its code chunk downloads.
+const LessonPage = lazy(() => import('./lesson/LessonPage.jsx'))
+const HandleDemo = lazy(() => import('./handles/HandleDemo.jsx'))
 
 const TABS = [
   { id: 'learn', label: 'Learn' },
@@ -19,8 +23,8 @@ function Home({ go }) {
       </h1>
       <p className="lede">
         Not a course you read — a class you <em>do</em>. Every step explains the code, then runs it
-        for real on Stellar&apos;s test network with one click. Finish with a working app, show it
-        off, and prove who you pay with verified handles.
+        for real on Stellar&apos;s test network with one click. Learn by doing, see what others
+        built, and prove who you pay with verified handles.
       </p>
       <div className="hero-actions">
         <button className="btn btn-primary" onClick={() => go('learn')}>
@@ -33,19 +37,19 @@ function Home({ go }) {
       <div className="grid grid-4">
         <div className="card">
           <h3>📚 Learn</h3>
-          <p>Interactive builds: click Run, a real transaction hits Stellar testnet. Show-me-the-code on every step.</p>
+          <p>Three interactive lessons: click Run and a real transaction hits Stellar testnet. Show-me-the-code on every step.</p>
         </div>
         <div className="card">
           <h3>🛠️ Showcase</h3>
-          <p>Builders post what they made. Grab a snippet and plug it into your own app.</p>
+          <p>Real Stellar projects and tools, each with a snippet you can copy straight into your own build.</p>
         </div>
         <div className="card">
           <h3>🛡️ Verified Handles</h3>
-          <p>One unique username per person, bound to a Stellar address — built on Stellar&apos;s own SEP-2 federation standard. Stop address spoofing.</p>
+          <p>One unique username per person, bound to a Stellar address — a client-side demo of Stellar&apos;s SEP-2 federation flow. Stop address spoofing.</p>
         </div>
         <div className="card">
           <h3>🚀 Grow</h3>
-          <p>Grants, bounties, jobs and campaigns — your next step in the Stellar economy.</p>
+          <p>Grants, hackathons and programs in the Stellar ecosystem — verified links to your next step.</p>
         </div>
       </div>
     </section>
@@ -74,14 +78,16 @@ export default function App() {
         </nav>
       </header>
       <main className="main">
-        {tab === 'home' && <Home go={go} />}
-        {tab === 'learn' && <LessonPage />}
-        {tab === 'showcase' && <Showcase />}
-        {tab === 'handles' && <HandleDemo />}
-        {tab === 'opportunities' && <Opportunities />}
+        <Suspense fallback={<p className="muted">Loading…</p>}>
+          {tab === 'home' && <Home go={go} />}
+          {tab === 'learn' && <LessonPage />}
+          {tab === 'showcase' && <Showcase />}
+          {tab === 'handles' && <HandleDemo />}
+          {tab === 'opportunities' && <Opportunities />}
+        </Suspense>
       </main>
       <footer className="footer">
-        Built for the Stellar community · runs on Stellar testnet · handles follow the SEP-2 federation standard ·
+        Built for the Stellar community · lessons run live on Stellar testnet · Verified Handles is a client-side, SEP-2-shaped demo ·
         {' '}<a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md" target="_blank" rel="noreferrer">SEP-2 spec</a>
       </footer>
     </div>

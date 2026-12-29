@@ -12,31 +12,40 @@
 // here intentionally mirror the SEP-2 federation response fields
 // (account_id, memo, memo_type) so that swap is small.
 
+import { StrKey } from '@stellar/stellar-sdk'
+
 // The demo domain this "registry" serves. Phase 2: your real domain + server.
 export const DOMAIN = 'demo.stellarplaybook.dev'
 
 // Stellar account IDs: 56 chars, capital G then the base32 alphabet (A–Z, 2–7).
 export const ADDRESS_RE = /^G[A-Z2-7]{55}$/
 
+// Full validity check: right shape AND a correct StrKey CRC16 checksum.
+// A regex alone would accept typo'd addresses with one wrong character —
+// exactly the kind of mistake an anti-spoof tool must catch.
+export function isValidAddress(value) {
+  return typeof value === 'string' && ADDRESS_RE.test(value) && StrKey.isValidEd25519PublicKey(value)
+}
+
 // Memo strings use the base32 alphabet (same family as Stellar addresses).
 export const MEMO_CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
 // One-time tag suffix: lowercase, lookalike chars (l, 1, o, 0) removed.
 export const TAG_SUFFIX_CHARSET = 'abcdefghjkmnpqrstuvwxyz23456789'
 
-// Seeded demo users. The G… keys below are syntactically valid but RANDOM —
-// they are not real accounts, hold no XLM, and exist only so judges can try
-// resolve / reverse-verify immediately. The UI labels them
-// "Demo users — not real accounts".
+// Seeded demo users. The G… keys below are checksum-valid Stellar public keys
+// generated for this demo (their secret keys were discarded) — they are not
+// funded accounts, hold no XLM, and exist only so you can try resolve /
+// reverse-verify immediately. The UI labels them "Demo users — not real accounts".
 export const SEED_USERS = [
   {
     handle: 'stella',
-    accountId: 'GDQY7J4BPW3ENMVO2HUCIRS6FXTKQY5ZDHNWPBLVG2C3M4R5T6A7B2KE',
+    accountId: 'GCEXPUUKTW2MPNQLAK2WITHWSRQTIC7PKKVZHDRH6ODLZCDMZ75WOZKX',
     createdAt: 0,
     source: 'seed',
   },
   {
     handle: 'orbitaldev',
-    accountId: 'GXK2MQZN4VRPT7WBHCJ5YGDLF3S6UE4AOMNQZTR5KVWX2CBY7DGMHJ3P',
+    accountId: 'GCBTK73THEBX5LNNSO4WM5ITJFTXGCN6UIY7BUBV6UX2OJL2KG5U7OV2',
     createdAt: 0,
     source: 'seed',
   },
@@ -68,7 +77,7 @@ export function loadUserEntries() {
     for (const e of parsed) {
       if (!e || typeof e !== 'object') continue
       if (typeof e.handle !== 'string' || !e.handle) continue
-      if (typeof e.accountId !== 'string' || !ADDRESS_RE.test(e.accountId)) continue
+      if (!isValidAddress(e.accountId)) continue
       if (seen.has(e.handle)) continue
       seen.add(e.handle)
       out.push({ handle: e.handle, accountId: e.accountId, createdAt: e.createdAt, source: 'local' })
@@ -115,6 +124,12 @@ export function validateAccountId(raw) {
   const value = String(raw ?? '').trim().toUpperCase()
   if (!ADDRESS_RE.test(value)) {
     return { ok: false, error: 'Stellar account IDs are 56 characters starting with "G" (uppercase A–Z and 2–7 only).' }
+  }
+  if (!StrKey.isValidEd25519PublicKey(value)) {
+    return {
+      ok: false,
+      error: 'That address fails Stellar\'s built-in checksum — one or more characters are wrong or swapped. Copy it again from the wallet; a typo\'d address can never be a real account.',
+    }
   }
   return { ok: true, value }
 }

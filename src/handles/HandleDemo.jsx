@@ -4,6 +4,7 @@
 // address → handle (the anti-spoof core), and a one-time payment tag.
 import React, { useEffect, useState } from 'react'
 import './handles.css'
+import { copyText } from '../utils/clipboard.js'
 import {
   DOMAIN,
   generateOneTimeTag,
@@ -30,21 +31,7 @@ function CopyLine({ label, value }) {
   }, [copied])
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value)
-    } catch {
-      // Clipboard API unavailable (e.g. insecure context) — select-and-copy fallback.
-      const ta = document.createElement('textarea')
-      ta.value = value
-      document.body.appendChild(ta)
-      ta.select()
-      try {
-        document.execCommand('copy')
-      } catch {
-        /* nothing more we can do — the text is selectable */
-      }
-      ta.remove()
-    }
+    await copyText(value)
     setCopied(true)
   }
 
@@ -370,7 +357,8 @@ export default function HandleDemo() {
         <h3>Demo users — not real accounts</h3>
         <p>
           Seeded so you can try resolve and reverse-verify immediately. The G… keys are
-          syntactically valid but random: they hold nothing and exist only in this demo.
+          checksum-valid Stellar public keys generated for this demo (their secret keys were
+          discarded): they are not funded accounts, hold nothing, and exist only here.
         </p>
         <div className="hd-list">
           {entries.map((e) => (

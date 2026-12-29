@@ -1,0 +1,34 @@
+# Stellar Playbook — Lesson 2 smoke test (Issue your own Stellar asset)
+# UTC time : 2026-12-29T11:23:35.754Z
+# Node     : v24.18.0
+# Code path: src/lesson/stellar.js (the same functions the browser lesson runs)
+
+Step 1 — keypairs
+  issuer public:      GDUKG34HODKELRPTV4WU3UXI4XSXVHS7BAFEWHU3IGCBUIB65GV5U3NW
+  distributor public: GCM44ELZUK7AWMSXZ6AVIVQI5BUCQCGP7HBF6AJ3DI5CNXD5RODR5IUX
+  (secret keys used locally to sign; NOT printed — testnet-only anyway)
+
+Step 2 — Friendbot funding
+  issuer funded — friendbot tx 92e8d31b4f7e406ebc462364ce050e291195fa56af6e66e366305ffdacf16575
+  distributor funded — friendbot tx 2789e38dedebca1bfb244e7061a0cea98482dd5dddf891e369086b7d4721c8ca
+
+Step 3 — trustline PLAY:issuer (changeTrust, signed by distributor)
+  tx hash: 0d37651e43cf4bd4bcab2096e89682f29c20222b4f884c695bb9c184097686e3
+  ledger:  6503955
+  asset:   PLAY:GDUKG34HODKELRPTV4WU3UXI4XSXVHS7BAFEWHU3IGCBUIB65GV5U3NW
+
+Step 4 — issue 1000 PLAY (payment from issuer to distributor)
+  tx hash: 9d9ff0fc16c367e137e27540ba45d3f56c3fe3e635ce741153c83e7279ca4e2d
+  ledger:  6503956
+
+Step 5 — balance read from Horizon
+  balance: 1000.0000000 PLAY
+  limit:   922337203685.4775807
+  issuer:  GDUKG34HODKELRPTV4WU3UXI4XSXVHS7BAFEWHU3IGCBUIB65GV5U3NW
+  explorer: https://testnet.steexp.com/account/GCM44ELZUK7AWMSXZ6AVIVQI5BUCQCGP7HBF6AJ3DI5CNXD5RODR5IUX
+
+Independent check — raw Horizon GET /accounts/:id
+  HTTP 200
+  asset balance: 1000.0000000 PLAY
+
+# RESULT: LESSON 2 SMOKE TEST PASSED — 1000.0000000 PLAY issued and verified on testnet.

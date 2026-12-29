@@ -7,6 +7,7 @@
 // registrations made in this file never leak into other test files.
 
 import { describe, it, expect } from 'vitest'
+import { Keypair, StrKey } from '@stellar/stellar-sdk'
 import {
   ADDRESS_RE,
   DOMAIN,
@@ -15,6 +16,7 @@ import {
   TAG_SUFFIX_CHARSET,
   generateOneTimeTag,
   getAllEntries,
+  isValidAddress,
   normalizeHandle,
   register,
   resolveHandle,
@@ -25,20 +27,15 @@ import {
 const STELLA = SEED_USERS.find((u) => u.handle === 'stella')
 const ORBITAL = SEED_USERS.find((u) => u.handle === 'orbitaldev')
 
-// Deterministic, always-valid, never-colliding fixture addresses.
-// A base-6 counter mapped onto the base32 digits 2-7 keeps every generated
-// address inside ADDRESS_RE and unique for the whole file (seeds all contain
-// letters outside "A" and outside 2-7, so they can never collide either).
-let addrCounter = 0
+// Real, checksum-valid Stellar public keys for tests. Keypair.random() gives
+// a fresh unique G… address every call (secret discarded — never needed).
 function freshAddress() {
-  addrCounter += 1
-  const suffix = addrCounter
-    .toString(6)
-    .split('')
-    .map((d) => '234567'[Number(d)])
-    .join('')
-  return 'G' + 'A'.repeat(55 - suffix.length) + suffix
+  return Keypair.random().publicKey()
 }
+
+// A string that matches the 56-char G… shape but has an invalid StrKey
+// checksum (all-A suffix does not checksum). Used to prove the checksum guard.
+const BAD_CHECKSUM = 'G' + 'A'.repeat(55)
 
 describe('normalizeHandle', () => {
   it('rejects empty input', () => {
@@ -97,22 +94,36 @@ describe('validateAccountId', () => {
     }
   })
 
-  it('accepts both seeded demo accountIds as valid fixtures', () => {
+  it('accepts both seeded demo accountIds — and both pass real StrKey validation', () => {
     expect(STELLA.accountId).toMatch(ADDRESS_RE)
     expect(ORBITAL.accountId).toMatch(ADDRESS_RE)
+    expect(StrKey.isValidEd25519PublicKey(STELLA.accountId)).toBe(true)
+    expect(StrKey.isValidEd25519PublicKey(ORBITAL.accountId)).toBe(true)
     expect(validateAccountId(STELLA.accountId)).toEqual({ ok: true, value: STELLA.accountId })
     expect(validateAccountId(ORBITAL.accountId)).toEqual({ ok: true, value: ORBITAL.accountId })
   })
 
-  it('accepts a 56-char address whose only flaw is a lowercase "g", returning canonical uppercase', () => {
-    // Lead spec expected strict rejection of a lowercase "g" prefix; the code
-    // deliberately trims + uppercases BEFORE testing (same normalization
-    // philosophy as normalizeHandle). The canonical uppercase form is what is
-    // returned (and later stored/compared), so no lowercase value can leak in.
-    // Flagged in the test report for the lead to confirm intent.
-    const res = validateAccountId('g' + 'a'.repeat(55))
-    expect(res.ok).toBe(true)
-    expect(res.value).toBe('G' + 'A'.repeat(55))
+  it('rejects a 56-char address with the right shape but an invalid StrKey checksum', () => {
+    expect(ADDRESS_RE.test(BAD_CHECKSUM)).toBe(true) // shape passes the regex…
+    expect(isValidAddress(BAD_CHECKSUM)).toBe(false) // …but the checksum rejects it
+    const res = validateAccountId(BAD_CHECKSUM)
+    expect(res.ok).toBe(false)
+    expect(res.error).toContain('checksum')
+  })
+
+  it('rejects a real address with one character swapped (typo / clipboard hijack case)', () => {
+    const good = freshAddress()
+    const last = good.at(-1)
+    const swapped = good.slice(0, -1) + (last === 'A' ? 'B' : 'A')
+    expect(ADDRESS_RE.test(swapped)).toBe(true)
+    expect(validateAccountId(swapped).ok).toBe(false)
+  })
+
+  it('accepts a real address typed in lowercase, returning the canonical uppercase form', () => {
+    const good = freshAddress()
+    const res = validateAccountId(good.toLowerCase())
+    expect(res).toEqual({ ok: true, value: good })
+    expect(validateAccountId(`  ${good}  `)).toEqual({ ok: true, value: good })
   })
 })
 
@@ -172,6 +183,13 @@ describe('register', () => {
     expect(register('okname', 'tooshort').error).toContain('56')
     expect(register('', freshAddress()).error).toContain('Enter a username.')
   })
+
+  it('refuses to register a checksum-invalid address instead of showing it as verified', () => {
+    const res = register('typoea', BAD_CHECKSUM)
+    expect(res.ok).toBe(false)
+    expect(res.error).toContain('checksum')
+    expect(getAllEntries().some((e) => e.handle === 'typoea')).toBe(false)
+  })
 })
 
 describe('resolveHandle', () => {
@@ -222,7 +240,7 @@ describe('resolveHandle', () => {
 
 describe('reverseLookup', () => {
   it('flags malformed input as { found: false, reason: "malformed" }', () => {
-    for (const bad of ['not-an-address', 'G' + 'A'.repeat(54), 'gshort', '']) {
+    for (const bad of ['not-an-address', 'G' + 'A'.repeat(54), 'gshort', '', BAD_CHECKSUM]) {
       const res = reverseLookup(bad)
       expect(res.found, JSON.stringify(bad)).toBe(false)
       expect(res.reason).toBe('malformed')

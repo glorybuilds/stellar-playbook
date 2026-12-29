@@ -1,25 +1,27 @@
-import React, { useMemo, useState } from 'react'
-import { lesson, steps } from './lesson1.js'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { LESSONS } from './lessons.js'
 import {
-  createKeypair,
-  fundWithFriendbot,
-  sendPayment,
-  checkExplorerUrl,
-  explorerTxUrl,
-} from './stellar.js'
+  completedLessonCount,
+  isLessonCompleted,
+  loadProgress,
+  markLessonCompleted,
+} from './progress.js'
+import { copyText } from '../utils/clipboard.js'
 import './lesson.css'
 
 // A value + copy button. "Copied ✓" feedback for ~1.6s.
 function CopyLine({ label, value, secret = false }) {
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return undefined
+    const t = window.setTimeout(() => setCopied(false), 1600)
+    return () => window.clearTimeout(t)
+  }, [copied])
+
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value)
-    } catch {
-      // Clipboard may be blocked (http/permissions) — still show the value.
-    }
+    await copyText(value)
     setCopied(true)
-    setTimeout(() => setCopied(false), 1600)
   }
   return (
     <div className="copyline">
@@ -32,7 +34,7 @@ function CopyLine({ label, value, secret = false }) {
   )
 }
 
-function StepStatus({ status, data, error, onRetry }) {
+function StepStatus({ status, error, onRetry }) {
   if (status === 'running') {
     return <p className="lesson-status muted">⏳ Running for real on Stellar testnet…</p>
   }
@@ -51,67 +53,113 @@ function StepStatus({ status, data, error, onRetry }) {
   return null
 }
 
-export default function LessonPage() {
+// Renders the plain-data result descriptor a step's run() returns.
+function StepResult({ result }) {
+  return (
+    <div className="lesson-results">
+      {result.ok && <p className="ok">✓ {result.ok}</p>}
+      {(result.lines ?? []).map((line, i) => (
+        <CopyLine key={`${line.label}-${i}`} label={line.label} value={line.value} secret={line.secret} />
+      ))}
+      {result.note && <p className="muted lesson-note">{result.note}</p>}
+      {result.link && (
+        <a href={result.link.href} target="_blank" rel="noreferrer" className="lesson-link">
+          {result.link.label} ↗
+        </a>
+      )}
+    </div>
+  )
+}
+
+function LessonRunner({ lesson, onCompleted }) {
+  const { steps } = lesson
   // per-step state: { status: idle|running|done|error, data, error }
   const [state, setState] = useState({})
   const [openCode, setOpenCode] = useState({})
+  // editable per-step inputs, e.g. { 'step-3': { amount: '25', memo: '…' } }
+  const [inputs, setInputs] = useState({})
+  // Mirror of state that async run() functions can read for the latest results.
+  const stateRef = useRef(state)
+  useEffect(() => {
+    stateRef.current = state
+  }, [state])
 
   const stepState = (id) => state[id] ?? { status: 'idle' }
   const doneCount = useMemo(
     () => steps.filter((s) => stepState(s.id).status === 'done').length,
-    [state],
+    [state, steps],
   )
+  const complete = steps.length > 0 && doneCount === steps.length
+
+  useEffect(() => {
+    if (!complete) return
+    markLessonCompleted(lesson.id)
+    if (onCompleted) onCompleted()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [complete, lesson.id])
+
   const canRun = (index) =>
     index === 0 || stepState(steps[index - 1].id).status === 'done'
 
-  const setStep = (id, patch) =>
-    setState((prev) => ({ ...prev, [id]: { ...stepState(id), ...patch } }))
-
-  const runStep = {
-    'step-1': async () => {
-      const kp = createKeypair()
-      return kp
-    },
-    'step-2': async () => {
-      const { publicKey } = stepState('step-1').data
-      return fundWithFriendbot(publicKey)
-    },
-    'step-3': async () => {
-      const { publicKey, secret } = stepState('step-1').data
-      // Mirror the smoke test: a payment needs an existing destination,
-      // so we create + fund a recipient account first (both real txs).
-      const recipient = createKeypair()
-      await fundWithFriendbot(recipient.publicKey)
-      const payment = await sendPayment(secret, recipient.publicKey, '10')
-      return { ...payment, recipientPublicKey: recipient.publicKey }
-    },
-    'step-4': async () => {
-      const { hash } = stepState('step-3').data
-      const url = explorerTxUrl(hash)
-      const explorerStatus = await checkExplorerUrl(url)
-      return { url, explorerStatus }
-    },
+  // Current values of a step's editable inputs (defaults filled in).
+  const valuesFor = (step) => {
+    const out = {}
+    for (const inp of step.inputs ?? []) {
+      out[inp.id] = inputs[step.id]?.[inp.id] ?? inp.defaultValue ?? ''
+    }
+    return out
   }
+
+  const setInput = (stepId, inputId, value) =>
+    setInputs((prev) => ({ ...prev, [stepId]: { ...(prev[stepId] ?? {}), [inputId]: value } }))
 
   const onRun = async (index) => {
     const step = steps[index]
-    setStep(step.id, { status: 'running', error: undefined })
+    // Re-running a step invalidates every step after it: a fresh keypair in
+    // step 1, for example, means later results belong to the old account and
+    // must be produced again.
+    setState((prev) => {
+      const next = {
+        ...prev,
+        [step.id]: { ...(prev[step.id] ?? {}), status: 'running', error: undefined },
+      }
+      for (const later of steps.slice(index + 1)) delete next[later.id]
+      return next
+    })
     try {
-      const data = await runStep[step.id]()
-      setStep(step.id, { status: 'done', data })
+      const result = await step.run({
+        // `prev` returns the raw `state` a previous step chose to hand on
+        // (e.g. the keypairs from step 1); `view` is what the UI renders.
+        prev: (id) => stateRef.current[id]?.data,
+        inputs: valuesFor(step),
+      })
+      setState((prev) => ({
+        ...prev,
+        [step.id]: { status: 'done', data: result?.state, view: result ?? {} },
+      }))
     } catch (e) {
       // Real errors only — the UI never fakes success.
-      setStep(step.id, { status: 'error', error: e ?? new Error('Unknown error') })
+      setState((prev) => ({
+        ...prev,
+        [step.id]: { status: 'error', error: e ?? new Error('Unknown error') },
+      }))
     }
   }
 
-  const toggleCode = (id) =>
-    setOpenCode((prev) => ({ ...prev, [id]: !prev[id] }))
+  const toggleCode = (id) => setOpenCode((prev) => ({ ...prev, [id]: !prev[id] }))
+
+  const reset = () => {
+    setState({})
+    setOpenCode({})
+    setInputs({})
+  }
 
   return (
-    <section className="lesson">
+    <div className="lesson-runner">
       <div className="lesson-head">
-        <h1 className="lesson-title">{lesson.title}</h1>
+        <h2 className="lesson-title">
+          <span className="pill">Lesson {lesson.number}</span> {lesson.title}
+        </h2>
         <p className="muted lesson-summary">{lesson.summary}</p>
       </div>
 
@@ -121,6 +169,13 @@ export default function LessonPage() {
         mainnet keys move real money.
       </div>
 
+      {complete && (
+        <div className="lesson-complete" role="status">
+          🎉 <strong>Lesson complete — every step just ran for real on Stellar testnet.</strong>{' '}
+          Progress is saved in this browser.
+        </div>
+      )}
+
       <div className="lesson-progress card">
         <div className="lesson-progress-row">
           <span className="pill">
@@ -129,6 +184,14 @@ export default function LessonPage() {
           <span className="muted">
             {doneCount}/{steps.length} steps done · every run is a real testnet call
           </span>
+          <button
+            type="button"
+            className="btn btn-mini lesson-reset"
+            onClick={reset}
+            disabled={Object.keys(state).length === 0}
+          >
+            Start over
+          </button>
         </div>
         <div className="lesson-bar">
           <div
@@ -148,7 +211,7 @@ export default function LessonPage() {
                 <span className={`lesson-step-num ${st.status === 'done' ? 'ok' : ''}`}>
                   {st.status === 'done' ? '✓' : index + 1}
                 </span>
-                <h2 className="lesson-step-title">{step.title}</h2>
+                <h3 className="lesson-step-title">{step.title}</h3>
                 <button
                   className="btn btn-mini"
                   onClick={() => toggleCode(step.id)}
@@ -161,6 +224,26 @@ export default function LessonPage() {
               <p className="lesson-explain">{step.explain}</p>
 
               {openCode[step.id] && <pre>{step.code}</pre>}
+
+              {step.inputs?.length > 0 && (
+                <div className="lesson-inputs">
+                  {step.inputs.map((inp) => (
+                    <label key={inp.id} className="lesson-input-label">
+                      {inp.label}
+                      <input
+                        className="lesson-input"
+                        value={valuesFor(step)[inp.id]}
+                        onChange={(e) => setInput(step.id, inp.id, e.target.value)}
+                        placeholder={inp.placeholder}
+                        inputMode={inp.inputMode}
+                        maxLength={inp.maxLength}
+                        autoComplete="off"
+                        spellCheck="false"
+                      />
+                    </label>
+                  ))}
+                </div>
+              )}
 
               <div className="lesson-run-row">
                 <button
@@ -179,58 +262,9 @@ export default function LessonPage() {
                 )}
               </div>
 
-              <StepStatus
-                status={st.status}
-                error={st.error}
-                onRetry={() => onRun(index)}
-              />
+              <StepStatus status={st.status} error={st.error} onRetry={() => onRun(index)} />
 
-              {st.status === 'done' && step.id === 'step-1' && (
-                <div className="lesson-results">
-                  <CopyLine label="Public key (G…)" value={st.data.publicKey} />
-                  <CopyLine label="Secret (S…)" value={st.data.secret} secret />
-                  <p className="muted lesson-note">
-                    Generated in your browser. The secret signs your payment in step 3 and never
-                    leaves this page.
-                  </p>
-                </div>
-              )}
-
-              {st.status === 'done' && step.id === 'step-2' && (
-                <div className="lesson-results">
-                  <p className="ok">
-                    ✓ {st.data.alreadyFunded
-                      ? 'Account already existed on testnet.'
-                      : 'Account created and funded with 10,000 XLM.'}
-                  </p>
-                  {st.data.friendbotTx && (
-                    <CopyLine label="Friendbot tx" value={st.data.friendbotTx} />
-                  )}
-                </div>
-              )}
-
-              {st.status === 'done' && step.id === 'step-3' && (
-                <div className="lesson-results">
-                  <p className="ok">✓ Payment submitted and accepted by the network.</p>
-                  <CopyLine label="Recipient (G…)" value={st.data.recipientPublicKey} />
-                  <CopyLine label="Tx hash" value={st.data.hash} />
-                  {st.data.ledger && (
-                    <p className="muted lesson-note">Settled in testnet ledger {st.data.ledger}.</p>
-                  )}
-                </div>
-              )}
-
-              {st.status === 'done' && step.id === 'step-4' && (
-                <div className="lesson-results">
-                  <p className="ok">
-                    ✓ Explorer responded: {st.data.explorerStatus}
-                  </p>
-                  <a href={st.data.url} target="_blank" rel="noreferrer" className="lesson-link">
-                    Open your transaction on testnet.steexp.com ↗
-                  </a>
-                  <CopyLine label="Explorer URL" value={st.data.url} />
-                </div>
-              )}
+              {st.status === 'done' && st.view && <StepResult result={st.view} />}
             </li>
           )
         })}
@@ -238,9 +272,65 @@ export default function LessonPage() {
 
       <p className="muted lesson-foot">
         Lesson runs 100% in your browser against Stellar&apos;s public testnet — no API keys, no
-        backend. Re-run it as many times as you like; every run creates fresh accounts and a new
-        transaction you can verify on the explorer.
+        backend. Re-run it as many times as you like; every run creates fresh accounts and new
+        transactions you can verify on the explorer.
       </p>
+    </div>
+  )
+}
+
+export default function LessonPage() {
+  const [activeId, setActiveId] = useState(LESSONS[0].id)
+  const [progress, setProgress] = useState({})
+
+  useEffect(() => {
+    setProgress(loadProgress())
+  }, [])
+
+  const activeLesson = LESSONS.find((l) => l.id === activeId) ?? LESSONS[0]
+  const doneLessons = completedLessonCount(progress)
+
+  return (
+    <section className="lesson">
+      <div className="lesson-head">
+        <h1 className="lesson-title">Learn Stellar by building</h1>
+        <p className="muted lesson-summary">
+          Real classes, not slideshows. Pick a lesson — every Run button sends a real transaction
+          to Stellar&apos;s public testnet, and every step shows the exact code it runs.
+        </p>
+      </div>
+
+      <div className="lesson-picker" role="tablist" aria-label="Lessons">
+        {LESSONS.map((l) => {
+          const done = isLessonCompleted(progress, l.id)
+          const active = l.id === activeLesson.id
+          return (
+            <button
+              key={l.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={`lesson-pick card${active ? ' active' : ''}`}
+              onClick={() => setActiveId(l.id)}
+            >
+              <span className="pill">Lesson {l.number}</span>
+              <strong>{l.title}</strong>
+              <span className={`lesson-pick-status${done ? ' done' : ''}`}>
+                {done ? '✓ Completed' : `${l.steps.length} steps`}
+              </span>
+            </button>
+          )
+        })}
+        <div className="lesson-picker-count muted">
+          {doneLessons}/{LESSONS.length} lessons completed in this browser
+        </div>
+      </div>
+
+      <LessonRunner
+        key={activeLesson.id}
+        lesson={activeLesson}
+        onCompleted={() => setProgress(loadProgress())}
+      />
     </section>
   )
 }

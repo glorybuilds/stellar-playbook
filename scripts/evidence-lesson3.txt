@@ -1,0 +1,32 @@
+# Stellar Playbook — Lesson 3 smoke test (Pay with a memo)
+# UTC time : 2026-12-29T11:26:32.384Z
+# Node     : v24.18.0
+# Code path: src/lesson/stellar.js (the same functions the browser lesson runs)
+
+Step 1 — keypairs
+  sender public:    GDSQU5S2B6E4OW24UT2ZAHUJNIPKHE3CYZA6QF6QKENDC2QFIX2PGLC5
+  recipient public: GD4O4QZ4U7UK4TGNE5WPJFYHHSPM5O6BWTTNNXDCXMY7QRVFMOLVXXZO
+  (secret keys used locally to sign; NOT printed — testnet-only anyway)
+
+Step 2 — Friendbot funding
+  sender funded — friendbot tx 0746b82056276e9a27c811b06e4f2aec256c0770d11dbeb5736fd4b5df3437c3
+  recipient funded — friendbot tx 07310c47c8e71dc0be930617061f0a34ce6e217dbea0edc9a5bfb2ce507ca686
+
+Step 3 — payment of 25 XLM with memo "invoice-2026-001"
+  tx hash: 9d801bd2e81460ad08d7eeddf653a2fd30a4d3bb5b174a2727deb8cac129aa11
+  ledger:  6503989
+  explorer: https://testnet.steexp.com/tx/9d801bd2e81460ad08d7eeddf653a2fd30a4d3bb5b174a2727deb8cac129aa11
+
+Step 4 — memo read back from Horizon (app helper)
+  memo:      "invoice-2026-001"
+  memo_type: text
+  ledger:    6503989
+  created:   2026-12-29T11:26:46Z
+
+Independent check — raw Horizon GET /transactions/:hash
+  HTTP 200
+  successful: true
+  memo:       "invoice-2026-001" (memo_type: text)
+  operations: 1
+
+# RESULT: LESSON 3 SMOKE TEST PASSED — memo "invoice-2026-001" is sealed in a settled testnet transaction.

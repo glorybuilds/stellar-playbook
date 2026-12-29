@@ -1,0 +1,142 @@
+// Static checks on the lesson content + progress helpers.
+// Network calls live in stellar.js and are exercised for real by
+// scripts/testnet-smoke.mjs and scripts/lesson2-smoke.mjs; here we make sure
+// every step is well-formed and every "Show me the code" panel actually shows
+// the SDK calls that step performs.
+
+import { describe, it, expect } from 'vitest'
+import { LESSONS } from '../src/lesson/lessons.js'
+import { lesson1 } from '../src/lesson/lesson1.js'
+import { lesson2, ASSET_CODE } from '../src/lesson/lesson2.js'
+import { lesson3 } from '../src/lesson/lesson3.js'
+import {
+  clearAllProgress,
+  completedLessonCount,
+  isLessonCompleted,
+  loadProgress,
+} from '../src/lesson/progress.js'
+
+describe('lessons structure', () => {
+  it('ships three lessons numbered 1, 2 and 3 with unique ids', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual(['lesson-1', 'lesson-2', 'lesson-3'])
+    expect(LESSONS.map((l) => l.number)).toEqual([1, 2, 3])
+    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(LESSONS.length)
+  })
+
+  it('every lesson has a title, summary and at least four runnable steps', () => {
+    for (const lesson of LESSONS) {
+      expect(lesson.title.trim().length).toBeGreaterThan(0)
+      expect(lesson.summary.trim().length).toBeGreaterThan(0)
+      expect(lesson.steps.length).toBeGreaterThanOrEqual(4)
+    }
+  })
+
+  it('every step has id, title, explain, a real code snippet and a run function', () => {
+    for (const lesson of LESSONS) {
+      const ids = new Set()
+      for (const step of lesson.steps) {
+        expect(step.id, `${lesson.id} step id`).toBeTypeOf('string')
+        expect(ids.has(step.id), `${lesson.id} duplicate step id ${step.id}`).toBe(false)
+        ids.add(step.id)
+        expect(step.title.trim().length).toBeGreaterThan(0)
+        expect(step.explain.trim().length).toBeGreaterThan(40)
+        expect(step.code.trim().length).toBeGreaterThan(40)
+        expect(typeof step.run).toBe('function')
+      }
+    }
+  })
+
+  it('step ids are unique across lessons too', () => {
+    const all = LESSONS.flatMap((l) => l.steps.map((s) => `${l.id}/${s.id}`))
+    expect(new Set(all).size).toBe(all.length)
+  })
+})
+
+describe('Lesson 1 code panels match what the step runs', () => {
+  const byId = (id) => lesson1.steps.find((s) => s.id === id)
+
+  it('has the four payment steps in order', () => {
+    expect(lesson1.steps.map((s) => s.id)).toEqual(['step-1', 'step-2', 'step-3', 'step-4'])
+  })
+
+  it('shows Keypair.random in step 1, Friendbot in step 2, payment + sign in step 3, explorer in step 4', () => {
+    expect(byId('step-1').code).toContain('Keypair.random()')
+    expect(byId('step-2').code).toContain('friendbot.stellar.org')
+    expect(byId('step-3').code).toContain('Operation.payment')
+    expect(byId('step-3').code).toContain('tx.sign(')
+    expect(byId('step-3').code).toContain('server.submitTransaction(tx)')
+    expect(byId('step-4').code).toContain('testnet.steexp.com/tx/')
+  })
+})
+
+describe('Lesson 2 — issue your own asset', () => {
+  const byId = (id) => lesson2.steps.find((s) => s.id === id)
+
+  it('has five steps covering both accounts, funding, trustline, issuance, balance', () => {
+    expect(lesson2.steps).toHaveLength(5)
+    expect(lesson2.steps.map((s) => s.id)).toEqual([
+      'step-1',
+      'step-2',
+      'step-3',
+      'step-4',
+      'step-5',
+    ])
+  })
+
+  it('uses a valid 4-character asset code', () => {
+    expect(ASSET_CODE).toBe('PLAY')
+    expect(ASSET_CODE).toMatch(/^[A-Za-z0-9]{4,12}$/)
+  })
+
+  it('shows two keypairs, two Friendbot funds, changeTrust, an issuance payment and a balance read', () => {
+    expect(byId('step-1').code).toContain('Keypair.random()')
+    expect(byId('step-1').code.match(/Keypair\.random\(\)/g)).toHaveLength(2)
+    expect(byId('step-2').code).toContain('friendbot.stellar.org')
+    expect(byId('step-2').code.match(/await fund\(/g)).toHaveLength(2)
+    expect(byId('step-3').code).toContain('Operation.changeTrust')
+    expect(byId('step-3').code).toContain(`new Asset('${ASSET_CODE}'`)
+    expect(byId('step-4').code).toContain('Operation.payment')
+    expect(byId('step-4').code).toContain("amount: '1000'")
+    expect(byId('step-5').code).toContain('server.loadAccount')
+    expect(byId('step-5').code).toContain('account.balances.find')
+  })
+})
+
+describe('Lesson 3 — pay with a memo', () => {
+  const byId = (id) => lesson3.steps.find((s) => s.id === id)
+
+  it('has four steps, with editable amount + memo inputs only on step 3', () => {
+    expect(lesson3.steps).toHaveLength(4)
+    expect(byId('step-3').inputs.map((i) => i.id)).toEqual(['amount', 'memo'])
+    expect(byId('step-3').inputs[0].defaultValue).toBe('25')
+    expect(byId('step-3').inputs[1].defaultValue).toBe('invoice-2026-001')
+    expect(byId('step-3').inputs[1].maxLength).toBe(28) // Stellar text memo limit
+    expect(byId('step-1').inputs).toBeUndefined()
+  })
+
+  it('shows Memo.text + addMemo in step 3 and the Horizon memo read in step 4', () => {
+    expect(byId('step-3').code).toContain('Memo.text(memo)')
+    expect(byId('step-3').code).toContain('.addMemo(')
+    expect(byId('step-3').code).toContain('Operation.payment')
+    expect(byId('step-4').code).toContain('server')
+    expect(byId('step-4').code).toContain('.transaction(txHash)')
+    expect(byId('step-4').code).toContain('record.memo')
+  })
+})
+
+describe('lesson progress helpers', () => {
+  it('isLessonCompleted / completedLessonCount read a progress map', () => {
+    const progress = { 'lesson-1': { completed: true, at: 1 }, 'lesson-2': { completed: false } }
+    expect(isLessonCompleted(progress, 'lesson-1')).toBe(true)
+    expect(isLessonCompleted(progress, 'lesson-2')).toBe(false)
+    expect(isLessonCompleted(progress, 'lesson-3')).toBe(false)
+    expect(isLessonCompleted(null, 'lesson-1')).toBe(false)
+    expect(completedLessonCount(progress)).toBe(1)
+    expect(completedLessonCount({})).toBe(0)
+  })
+
+  it('loadProgress returns an empty object when localStorage is unavailable (node)', () => {
+    expect(loadProgress()).toEqual({})
+    expect(() => clearAllProgress()).not.toThrow()
+  })
+})

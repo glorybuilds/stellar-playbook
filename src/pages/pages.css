@@ -14,6 +14,22 @@
 .showcase-link { font-size: 13.5px; align-self: flex-start; }
 .snippet-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; }
 .card .snippet-note { margin: 0; font-size: 12px; }
+.showcase-foot .copyline {
+  /* Stack: Copy button top-right, snippet full width underneath, so code
+     never gets squeezed into a narrow column beside the button. */
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 8px;
+}
+.showcase-foot .btn-copy { align-self: flex-end; }
+.showcase-foot .copyline code.snippet-code {
+  flex: none;
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: visible;
+  line-height: 1.5;
+}
 .btn-copy {
   padding: 5px 12px;
   font-size: 12.5px;

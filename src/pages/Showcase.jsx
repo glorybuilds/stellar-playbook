@@ -77,7 +77,7 @@ export default function Showcase() {
               </a>
               <span className="muted snippet-label">Use in your app</span>
               <div className="copyline">
-                <code>{entry.snippet}</code>
+                <code className="snippet-code">{entry.snippet}</code>
                 <CopySnippet text={entry.snippet} />
               </div>
               <p className="muted snippet-note">{entry.snippetNote}</p>
