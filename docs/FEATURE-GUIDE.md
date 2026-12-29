@@ -157,7 +157,7 @@ Step 4 reads back the memo actually sent in step 3 (including your edit). Changi
 - Snippets are real code or commands from each project's own documentation (npm installs, `requestAccess()` wallet flow, Horizon balance and payment code, a SEP-0002 federation `curl`, Stellar CLI contract commands). Multi-line snippets wrap inside the card.
 - The button is the shared component `src/components/CopyButton.jsx` (used by Showcase and Marketplace) on top of the clipboard helper `src/utils/clipboard.js`: Clipboard API with a hidden-textarea fallback for browsers or contexts that block it, returning `true`/`false` so callers can show the real result.
 - **Link verification:** all 8 URLs were checked with curl on 2026-12-29. The full log — status codes, redirects, npm package checks and excluded dead links — lives in the comment at the top of `src/pages/seed.js`. One link (`www.freighter.app`) returns 301 to `varialwallet.com`, which returns 200; browsers follow it automatically.
-- In the tab's data, no URL appears twice and no URL is shared with Opportunities (enforced by `tests/seed-data.test.mjs`).
+- In the tab's data, no URL appears twice and no URL is shared with Opportunities (enforced by `tests/seed-data.test.js`).
 
 ---
 
@@ -195,7 +195,7 @@ Step 4 reads back the memo actually sent in step 3 (including your edit). Changi
 - Listings are **free**: no payment, no sign-up, no paid placement. Listings are curated by hand and nothing is published automatically. The page footer says: "Want a project listed here? Listings are free — open an issue at github.com/glorybuilds/stellar-playbook/issues ↗ with a link to the public repo."
 - **Fact checking (2026-12-29, ~12:15–12:25 UTC):** each fact was checked against the project's own GitHub repository (GitHub API 200 for all six, default branch `main`), its README (or `SUBMISSION.md` + `MAP.md` for Guardrail and Telegram Stellar Pay), and `package.json`. Hosted pages were probed: Proofgate's dashboard returns 200; the `eleven-smg.github.io` pages returned 404 at check time, so those listings say there was no hosted demo linked. The full log is the comment at the top of `src/pages/marketplace.js`; the date shown on the page is `MARKETPLACE_CHECKED`.
 - **Not an endorsement or audit:** listings describe third-party sibling projects and quote their own docs and status; external repos and links can change after 2026-12-29.
-- **Tests:** `tests/marketplace.test.mjs` (9 tests) checks the six listings exist exactly once, every field is non-empty, every listing is `Free`, links are https-only GitHub repos/issues, quick starts are commands and contain no placeholder text, the check date is present, the tab is registered, every card label is rendered, and Showcase/Marketplace reuse `CopyButton` instead of duplicating clipboard code.
+- **Tests:** `tests/marketplace.test.js` (9 tests) checks the six listings exist exactly once, every field is non-empty, every listing is `Free`, links are https-only GitHub repos/issues, quick starts are commands and contain no placeholder text, the check date is present, the tab is registered, every card label is rendered, and Showcase/Marketplace reuse `CopyButton` instead of duplicating clipboard code.
 - **Not built in Marketplace (Phase 1):** no accounts, payments, checkout, submissions form, search, or database. No paid/escrowed transactions (that is Phase 3). No live data fetching from the listed repos.
 
 ---
