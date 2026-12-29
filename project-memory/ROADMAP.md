@@ -1,14 +1,15 @@
 # Roadmap — Constella / Stellar Commons
 
+> Snapshot: 2026-12-29 17:15 UTC · HEAD `fd63c7f` (= `origin/main`) · live <https://glorybuilds.github.io/stellar-playbook/> (Pages run 52568021498, success, commit `fd63c7f`) · tests **114/114 in 8 files** · Phase 1: 14/15 DONE (P1.T12 DoraHacks submission in progress).
 
 ## Product sections (master scope 2026-12-29 11:45 UTC)
 
-1. **Stellar Playbook (Learn)** - Section 1, shipped MVP today (3 real-testnet lessons). Future: community-dropped lessons + classes.
-2. **Build on Stellar (Build)** - Phase 2: projects public/private, issues, guides, bounties (paid) or help/collaboration/contribution asks, apply to bounties, open classes/training, hiring, ranking.
-3. **Marketplace (Show & Integrate)** - Phase 1 addition (P1.T14) + Phase 2: listings with what it is / how I built it / how to integrate / where to reach out; free, paid, or collaborate. Seed (free): TrustLayer, Guardrail, PayPerPage, Telegram Stellar Pay (OrbitPay), Proof of Impact, Proofgate.
-4. **Verified Handles (Identity)** - demo shipped; Phase 2-3: real SEP-2 federation + stellar.toml, reverse records, one-time tags, changeable wallet ID, expiry/reserved names, paste-guard, records, QR.
+1. **Stellar Playbook (Learn)** - Section 1, shipped Phase 1 MVP (3 real-testnet lessons). Future (Phase 2): community-dropped lessons + classes.
+2. **Build on Stellar (Build)** - Phase 2: projects public/private, issues, guides, bounties (paid) or help/collaboration/contribution asks, apply to bounties, open classes/training, hiring, ranking. **NOT SHIPPED.**
+3. **Marketplace (Show & Integrate)** - Phase 1 shipped a **free, static** Marketplace with six sibling listings (P1.T14, commit `b67b5a9`): TrustLayer, Guardrail, PayPerPage, Telegram Stellar Pay (OrbitPay), Proof of Impact, Proofgate. Phase 2/3: paid or collaborate listings, payments/escrow, submissions flow, accounts.
+4. **Verified Handles (Identity)** - Phase 1 demo shipped (client-side, SEP-2-shaped, StrKey checksum validation); Phase 2-3: real SEP-2 federation server + `stellar.toml` + wallet ownership proof, reverse records, one-time tags with server-side expiry, reserved names, records, QR, paste-guard.
 5. **Opportunities (Grow)** - 8 live links shipped; Phase 2: type filters, deadlines, alerts.
-6. Proposed (pending user sign-off): Classes & Events, People/Talent, Groups (Connect), Funding & Requests, Showcase/Campaigns.
+6. Proposed (pending user sign-off, all Phase 2/3): Classes & Events, People/Talent, Groups (Connect), Funding & Requests, Showcase/Campaigns.
 
 Research references and feature ideas: `C:\Users\Devine\full-orbit\CONSTELLA_SCOPE.md`.
 
@@ -19,35 +20,49 @@ Exit criteria: all Phase-1 checklist items DONE with evidence; repo public; Dora
 
 Steps: scaffold → lesson engine + Lesson 1 → handle demo → showcase → opportunities → app shell/nav → build+smoke test → README → docs/FEATURE-GUIDE.md + docs/tour/onboarding.html → git commit → push → submit.
 
-**Shipped scope (live build 672b2d8 + post-judge-#3 fixes verified 2026-12-29 12:00–12:09 UTC, commit pending at time of writing):**
-- Learn: 3 real-testnet lessons (Lesson 1 first payment 4 steps; Lesson 2 issue your own asset 5 steps; Lesson 3 pay with a memo 4 steps with editable amount/memo), one generalized runner, re-run invalidation plus run-token guard (`runnerState.js`), Lesson 3 validators (`validate.js`), `localStorage` completion marks (`stellarplaybook.progress.v1`), "Show me the code" on every step (core code trimmed of UI plumbing).
-- Showcase: 8 curl-verified entries with real copyable snippets (shared clipboard helper, honest Copy/Copied/Copy failed states); Opportunities: 8 curl-verified, deduped links. Verification log at the top of `src/pages/seed.js`.
-- Verified Handles: client-side, SEP-2-shaped demo registry with four modes (register / resolve / reverse verify / one-time tag), full StrKey checksum validation, checksum-valid demo seed keys whose secrets were discarded; result box states plainly that mappings are self-declared in this browser and ownership is not proven until Phase 2 (no wallet signature checked).
-- Honest copy + labels throughout; lazy-loaded Learn/Handles chunks (index ~185 kB / ~60 kB gzip; SDK chunk ~941 kB on demand); a11y: tab roles + arrow keys, aria-live copy announcements, h1 per page, focus-visible.
-- Tests: 74/74 vitest in 5 files (handles 29, lessons 13, seed data 12, validators + runner state 10, network helpers 10). Smoke scripts with real testnet evidence: `scripts/evidence*.txt`.
-- Docs: README with real screenshots (`docs/screenshots/`), `docs/FEATURE-GUIDE.md` re-synced to the shipped UI, `docs/tour/onboarding.html` rebuilt from this build (733,785 bytes, 7 slides, 24 callouts).
+**Shipped scope (live build `fd63c7f`, Pages run 52568021498 success; bundle `index-BFZkLT1z.js` 199.36 kB / 65.05 kB gzip + `index-C_7dRMV1.css` 4.97 kB, lazy LessonPage 28.31 kB, HandleDemo 14.18 kB, stellar-sdk.min 941.39 kB):**
+- **Home + app shell:** 5 tabs (Learn, Showcase, Marketplace, Verified Handles, Opportunities), brand button returns Home; ARIA tabs + arrow keys, `aria-current`, `h1` per page, `aria-live` copy feedback, `:focus-visible`, inline SVG favicon.
+- **Learn — Stellar Playbook:** 3 real-testnet lessons (Lesson 1 first payment 4 steps; Lesson 2 issue your own asset 5 steps; Lesson 3 pay with a memo 4 steps with editable amount/memo), one generalized runner, re-run invalidation plus run-token guard (`runnerState.js`), Lesson 3 validators (`validate.js`), `localStorage` completion marks (`stellarplaybook.progress.v1`), "Show me the code" on every step (core code, read-only). Honest step labels: local keygen vs live testnet transaction vs network read.
+- **Showcase:** 8 curl-verified entries with real copyable snippets (shared `CopyButton` + honest Copy/Copied/Copy failed states); **Opportunities:** 8 curl-verified, deduped links. Verification log at the top of `src/pages/seed.js`.
+- **Marketplace (P1.T14, committed `b67b5a9`, live-verified):** 6 free sibling builds (TrustLayer, Guardrail, PayPerPage, Telegram Stellar Pay (OrbitPay), Proof of Impact, Proofgate), each with category/Free/by pills, What it is, How it was built, How to integrate, Where to reach out, **Honest status** block, copyable quick-start command, repo/issues links (+ Proofgate live dashboard). Facts checked 2026-12-29 against each project's own repo/docs; not an audit; no payments/accounts/submission form.
+- **Verified Handles:** client-side, SEP-2-shaped demo registry with four modes (register / resolve / reverse verify / one-time tag), full StrKey checksum validation, checksum-valid demo seed keys whose secrets were discarded; result box states plainly that mappings are self-declared in this browser and ownership is not proven until Phase 2 (no wallet signature checked).
+- **Rename (P1.T15, committed `b67b5a9`, live-verified):** product is **Constella / Stellar Commons** across UI, README, docs, tour, metadata (`package.json` name `constella-stellar-commons`, title "Constella / Stellar Commons - Learn Stellar by building", LICENSE "Constella / Stellar Commons contributors"); "Stellar Playbook" is only the Learn section; folder/repo slug stays `stellar-playbook` so the live URL keeps working.
+- **Tests:** **114/114 vitest in 8 files** (`npx vitest run`, 16:47:39 UTC; confirmation 17:12:59 UTC): constella 15, constella-flows 16, handles-registry 29, marketplace 9, unit-state 10, lessons 13, seed-data 12, stellar-helpers 10. Test files renamed `tests/*.test.mjs` → `tests/*.test.js` and 2 new files added in `fd63c7f`. CI: `.github/workflows/test.yml`; Tests run 52568021587 completed/success on `fd63c7f`.
+- **Docs:** README with real screenshots (`docs/screenshots/`, batch 2 recaptured ~12:23 UTC) and evidence table (7 runs, 12 distinct full hashes); `docs/FEATURE-GUIDE.md` written from the shipped build; `docs/tour/onboarding.html` rebuilt from the Marketplace build (1,287,162 bytes, 9 slides, 32 callouts, 9 embedded data-URI screenshots, 0 external refs, no side effects); `DONE.md`, `SUBMISSION.md`, `project-memory/STATE.json`, `project-memory/QUEUE.md` written 16:50–17:15 UTC. README/FEATURE-GUIDE at `fd63c7f` still state 83 tests in 6 files — sync to 114/8 pending lead.
+- **Demo video:** `demo-video.mp4` recorded from the live site — H.264 1920×1080 + AAC, 163.21 s, 6,565,602 bytes (6.6 MB), 30 fps, 19 scenes, narrated (Windows SAPI Zira) per recording worker; storyboard `docs/demo/storyboard.json`. Untracked at 17:13 UTC; frame verification / tx hash (`docs/demo/README.md`) pending video worker; **no public URL / upload yet**.
+- **Submission:** DoraHacks registration DONE (per lead); **BUIDL submission IN PROGRESS / PENDING** — no `docs/submission/dorahacks-submission.json`, no submission URL at 17:13 UTC.
+- **Not committed yet at 17:13 UTC:** `DONE.md`, `SUBMISSION.md`, `demo-video.mp4`, `docs/demo/`, `docs/screenshots/live-verify-*.png`, refreshed `project-memory/` — lead's final commit pending.
 
-**Post-judge hardening track (H1–H11, from blind judge #2 = 73/100):** H1–H11 DONE. Blind judge #3 (fresh independent subagent) returned **81/100 SHIP** (working 28/30, innovation 18/25, market fit 19/25, code quality 16/20); its 9 defects are fixed in J1–J9 (see `CHECKLIST.md`) and this batch is the final Phase-1 docs/code sync.
+**Post-judge hardening track (H1–H11, from blind judge #2 = 73/100):** H1–H11 DONE. Blind judge #3 (fresh independent subagent) returned **81/100 SHIP** (working 28/30, innovation 18/25, market fit 19/25, code quality 16/20); its 9 defects were fixed in J1–J9 (see `CHECKLIST.md`, commit `eed9e84`).
 
 **Known defects fixed during hardening:**
 - Lesson runner passed display descriptor instead of `state` to dependent steps (found in browser test of Lesson 2 step 2) — fixed, all three lessons carry `state` explicitly.
 - Lesson 3 step 4 read `inputs.memo` from a step with no inputs (found in browser test) — fixed by carrying `memo` in step 3's state.
 - Showcase snippets squeezed into a narrow column beside the Copy button at 800 px viewport — fixed (button stacked on top, code full width).
 - `record.ledger` is a method in Horizon JS SDK; ledger height is `record.ledger_attr` — fixed in `fetchTransactionMemo`.
-- Judge #3 findings fixed 12:00 UTC: overclaim "every run is a real testnet call" (copy rewritten to local keygen vs live calls); stale in-flight step result could resurrect state after a re-run (run-token guard + tests); Handles "✓ Verified / belongs to" implied ownership proof (reworded to "Has a handle (demo)" + self-declared disclaimer); Showcase duplicate clipboard + unconditional "Copied" (shared helper, honest failure state); README/guide smoke-script + timestamp + "exact code" inaccuracies; missing page `h1`s, tab ARIA/keyboard, aria-live copy feedback, focus-visible; tests were static-only (20 new behaviour tests).
+- Judge #3 findings fixed 12:00 UTC (eed9e84): overclaim "every run is a real testnet call"; stale in-flight step result resurrecting state (run-token guard + tests); Handles "✓ Verified / belongs to" implied ownership proof; Showcase duplicate clipboard + unconditional "Copied"; README/guide smoke-script + timestamp + "exact code" inaccuracies; missing page `h1`s, tab ARIA/keyboard, aria-live copy feedback, focus-visible; static-only tests (20 new behaviour tests).
 - Home Learn card said "Two interactive lessons" after Lesson 3 shipped — fixed to "Three".
 - Favicon 404 on live site — fixed with an inline SVG data-URI icon.
 
-## Phase 2 — Next event build-out — goal: real network features
-- Backend (Supabase or Soroban contract) for handles: real SEP-2 federation server (FEDERATION_SERVER + stellar.toml), on-chain handle registry, real one-time tag expiry
-- Accounts via wallet sign-in (Varial/Freighter, formerly Freighter), real DMs, payment requests (FIO-style)
-- Editable in-browser code mode in lessons; Lesson 4 (Soroban hello world); wallet integrations; paste-guard browser extension; demo video + pitch deck
+## Phase 2 — Next event build-out — goal: real network features — NOT SHIPPED
+- Backend (Supabase or Soroban contract) for handles: real SEP-2 federation server (FEDERATION_SERVER + stellar.toml), on-chain handle registry, real one-time tag expiry, wallet ownership proof (signature check)
+- Accounts via wallet sign-in (Varial/Freighter, formerly Freighter), real DMs/groups, payment requests (FIO-style)
+- Full **Build on Stellar** workspace: project pages (public/private), issues, guides, bounties (paid) and help/collaboration asks, applications, contributor profiles, builder ranking
+- Community-taught classes/events (Playbook drops, live classes, RSVP, replays)
+- Editable in-browser code mode in lessons; Lesson 4 (Soroban hello world) and a deployed contract of our own
+- Paid / escrowed Marketplace listings and submissions flow (Phase 2–3); marketplace payments (x402 / Stellar patterns, escrow release)
+- Wallet integrations; paste-guard browser extension; demo video + pitch deck follow-ups (public video upload, README video section)
 - Submit-your-build via GitHub PR
 
-## Phase 3 — The full facility — goal: adoption engine
+## Phase 3 — The full facility — goal: adoption engine — NOT SHIPPED
 - One-time tags on-chain (ephemeral federation records / memo strategy), Telegram mini-app wallet embed, reverse records
-- Component marketplace with Stellar-powered payments/escrow
+- Component marketplace with Stellar-powered payments/escrow fully live
 - Build-on-platform full workspace (B11): public/private projects, issues, bounty application + Stellar bounty payments, builder ranking
 - Campaigns: ambassador challenges, share-your-build, rewards; moderation, reputation, multi-language
 
-(Steps for Phases 2–3 get expanded into CHECKLIST items when Phase 1 ships.)
+## Immediate next steps (queue — full list in `project-memory/QUEUE.md`)
+1. **P1.T12:** agent submits the DoraHacks BUIDL from `SUBMISSION.md`; save proof to `docs/submission/dorahacks-submission.json`; record URL/BUIDL ID in `DONE.md`, `SUBMISSION.md`, `STATE.json`, `STATUS.json`, `CHECKLIST.md` → DONE.
+2. Lead commits + pushes the untracked evidence batch; syncs README/FEATURE-GUIDE test counts to 114/8 and the demo-video section; re-checks Pages + CI on the new commit.
+3. Video worker: frame verification, `docs/demo/README.md` (tx hash shown), public upload URL if required by the form.
+
+(Steps for Phases 2–3 get expanded into CHECKLIST items when Phase 2 starts.)

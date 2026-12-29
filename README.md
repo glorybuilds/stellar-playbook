@@ -4,6 +4,8 @@
 
 **Live demo (Section 1 MVP):** <https://glorybuilds.github.io/stellar-playbook/> - **Source:** <https://github.com/glorybuilds/stellar-playbook>
 
+**Demo video:** [`demo-video.mp4`](demo-video.mp4) (also hosted at <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4>) - **Completion evidence:** [`DONE.md`](DONE.md) - **Submission record:** [`SUBMISSION.md`](SUBMISSION.md)
+
 **Constella / Stellar Commons** is one platform whose purpose is to promote building on Stellar. This repository holds the Phase-1 MVP: **Stellar Playbook**, the learning section - an interactive Stellar class where every step explains the code, then generates keys locally or makes a real call to Stellar's testnet. Three lessons - your first payment, issuing your own asset, and paying with a memo - run real transactions and network reads with one click and give you explorer links you can verify yourself. Around them sit a Showcase of real Stellar projects with copyable snippets, a free Marketplace of six sibling hackathon builds (what each one is, how it was built, how to integrate it and where to reach out, each with an honest status note), an Opportunities board of live grants and programs (the Grow section), and Verified Handles: a client-side, SEP-2-shaped demo of a payment-handle and address-spoofing check.
 
 <p>
@@ -11,7 +13,7 @@
   <img src="docs/screenshots/lesson1-payment.jpg" alt="Lesson 1 step 3 — a real 10 XLM testnet payment" width="49%">
 </p>
 
-More screenshots (all captured from the production build on 2026-12-29) are in [`docs/screenshots/`](docs/screenshots/) and in the 9-step guided tour: open [`docs/tour/onboarding.html`](docs/tour/onboarding.html) by double-clicking it.
+More screenshots (all captured from the production build on 2026-12-29) are in [`docs/screenshots/`](docs/screenshots/) and in the 9-step guided tour: open [`docs/tour/onboarding.html`](docs/tour/onboarding.html) by double-clicking it. The recorded demo video is described under [Demo video](#demo-video).
 
 The full platform scope - Stellar Playbook (Learn), Build on Stellar, Marketplace, Verified Handles, Opportunities, plus proposed sections - is in [`project-memory/VISION.md`](project-memory/VISION.md) and `C:\Users\Devine\full-orbit\CONSTELLA_SCOPE.md`.
 
@@ -20,14 +22,24 @@ The full platform scope - Stellar Playbook (Learn), Build on Stellar, Marketplac
 ```bash
 npm install
 npm run dev      # open the URL Vite prints (default http://localhost:5173)
-npm test         # vitest suite — 83 tests (handle registry, lessons, validators, runner state, network helpers, seed data, Marketplace)
+npm test         # vitest suite — 114 tests in 8 files (handle registry, lessons, validators, runner state, network helpers, seed data, Marketplace, Constella core + flows)
 npm run build    # production bundle in dist/
 npm run preview  # serve the production build locally
 ```
 
 Requirements: **Node 18+**, no API keys, no database. The app runs entirely in your browser and talks to Stellar's public testnet directly (Friendbot for funding, Horizon testnet for queries and transaction submission). Nothing to sign up for, nothing to configure.
 
-You can also open the deployed site: **<https://glorybuilds.github.io/stellar-playbook/>** (GitHub Pages, built from `main` by `.github/workflows/pages.yml`).
+You can also open the deployed site: **<https://glorybuilds.github.io/stellar-playbook/>** (GitHub Pages, built from `main` by `.github/workflows/pages.yml`). Continuous integration runs `npm test` and `npm run build` on every push (`.github/workflows/test.yml`).
+
+## Demo video
+
+[`demo-video.mp4`](demo-video.mp4) is a real screen recording of the **live site** (<https://glorybuilds.github.io/stellar-playbook/>) made with the `demo-video` skill (Playwright-driven Chrome + ffmpeg): **1920×1080, 30 fps, H.264 + AAC, 163.2 s, 19 scenes, 6.6 MB**, every scene narrated with the free Windows SAPI voice (Zira), with a red box + arrow drawn on the control used in each interactive step and a caption burned in at the bottom. Nothing in it is mocked: the Lesson 1 run inside the video performs a real testnet Friendbot funding, a real 10 XLM testnet payment and a real explorer check, and the transaction hash shown on screen is that run's real hash.
+
+What the video covers, in order: Home → Marketplace (six free sibling listings, their four parts and honest status) → Showcase (eight real testnet projects) → Verified Handles (resolve `stella` to a full Stellar address) → Opportunities (eight funding/learning routes) → Learn (Lesson 1: keypair, Friendbot, 10 XLM payment, Show me the code, explorer check, Lesson complete) → back to Home.
+
+- Storyboard and recording notes: [`docs/demo/storyboard.json`](docs/demo/storyboard.json) and [`docs/demo/README.md`](docs/demo/README.md)
+- Poster frame: [`docs/demo/poster.jpg`](docs/demo/poster.jpg)
+- Hosted copy (GitHub Pages): <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4>
 
 ## What's real vs. demo
 
@@ -78,8 +90,8 @@ The anti-spoofing half is **reverse verification**: paste any `G…` address and
 
 Details and step-by-step status live in [`project-memory/ROADMAP.md`](project-memory/ROADMAP.md).
 
-- **Phase 1 — this submission:** the working MVP in this repo (3 lessons with real testnet transactions, Showcase, free Marketplace with six sibling listings, Opportunities, Verified Handles demo, live site).
-- **Phase 2:** accounts via wallet sign-in, real DMs, a real SEP-2 federation server with an on-chain handle registry, editable in-browser code mode, Soroban smart-contract lesson, demo video.
+- **Phase 1 — this submission:** the working MVP in this repo (3 lessons with real testnet transactions, Showcase, free Marketplace with six sibling listings, Opportunities, Verified Handles demo, live site, recorded demo video, guided tour, 114-test suite).
+- **Phase 2:** accounts via wallet sign-in, real DMs, a real SEP-2 federation server with an on-chain handle registry, editable in-browser code mode, Soroban smart-contract lesson.
 - **Phase 3:** paid component marketplace with Stellar-powered payments and escrow (the Phase 1 Marketplace is a free, static listing), share-your-build campaigns, wallet integrations, builder ranking, project workspace (B11).
 
 ## Repo map
@@ -88,10 +100,13 @@ Details and step-by-step status live in [`project-memory/ROADMAP.md`](project-me
 - `src/handles/` — Verified Handles demo: client-side registry with StrKey validation (`registry.js`) plus register, resolve, reverse-verify and one-time-tag UI (`HandleDemo.jsx`).
 - `src/pages/` — Showcase, Marketplace and Opportunities pages; the seeded/verified data and the full link-verification logs live in `src/pages/seed.js` (Showcase, Opportunities) and `src/pages/marketplace.js` (six Marketplace listings, checked 2026-12-29).
 - `src/components/CopyButton.jsx` — one Copy button component (Clipboard API + textarea fallback, honest Copy/Copied/Copy failed state, aria-live) used by Showcase and Marketplace; `src/utils/clipboard.js` is the shared helper underneath, shared by every Copy button.
-- `tests/` — vitest suite (83 tests in 6 files). Run `npm test`. Covers the handle registry (including StrKey checksum rejection), lesson structure and code panels, lesson progress helpers, Lesson 3 amount/memo validators, the runner's step-invalidation and stale-result guard, the Friendbot/explorer helpers against a mocked `fetch` (429, already-funded, HTTP error, offline), seed-data integrity, and the Marketplace data (six listings, required parts, https links, honest-status notes) plus the shared Copy button contract.
+- `tests/` — vitest suite (**114 tests in 8 files**; all `tests/*.test.js`). Run `npm test`. Covers the handle registry (including StrKey checksum rejection), lesson structure and code panels, lesson progress helpers, Lesson 3 amount/memo validators, the runner's step-invalidation and stale-result guard, the Friendbot/explorer helpers against a mocked `fetch` (429, already-funded, HTTP error, offline), seed-data integrity, the Marketplace data (six listings, required parts, https links, honest-status notes) plus the shared Copy button contract, and the Constella core/flows checks (package identity, five tabs, three lessons, explorer URLs, registry round trip, one-time tag format, stale-run guard, docs presence).
 - `scripts/` — `testnet-smoke.mjs`, `lesson2-smoke.mjs`, `lesson3-smoke.mjs` and their evidence logs (`evidence*.txt`).
-- `docs/` — feature guide (`docs/FEATURE-GUIDE.md`), screenshots (`docs/screenshots/`) and a self-contained 9-step guided tour with real screenshots (`docs/tour/onboarding.html`).
-- `project-memory/` — vision, decisions, checklist, roadmap, backlog, audit: the project's single source of truth.
+- `docs/` — feature guide (`docs/FEATURE-GUIDE.md`), screenshots (`docs/screenshots/`), a self-contained 9-step guided tour with real screenshots (`docs/tour/onboarding.html`), and demo-video assets (`docs/demo/` — storyboard, poster, recording notes).
+- `demo-video.mp4` — the recorded, narrated demo of the live site (also served from `public/demo-video.mp4` on GitHub Pages).
+- `DONE.md`, `SUBMISSION.md` — the verified completion record and the DoraHacks submission record.
+- `project-memory/` — vision, decisions, checklist, roadmap, backlog, audit: the project's single source of truth (plus `STATUS.json`, `STATE.json`, `QUEUE.md`).
+- `.github/workflows/` — `pages.yml` (deploy `dist/` to GitHub Pages) and `test.yml` (CI: `npm ci`, `npm test`, `npm run build`).
 
 ## License
 

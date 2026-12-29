@@ -5,7 +5,9 @@
 - **Live app:** <https://glorybuilds.github.io/stellar-playbook/>
 - **Source:** <https://github.com/glorybuilds/stellar-playbook>
 - **Guided tour (self-contained, real screenshots):** [`docs/tour/onboarding.html`](tour/onboarding.html) — double-click to open, use ← / → or the buttons.
-- **Verified:** every feature below was checked in a real browser against the production build (`vite preview` of `npm run build`) on 2026-12-29 (the Marketplace build was checked at ~12:23 UTC and again on the live site), with zero console errors. Unit tests: `npm test` → 83 tests in 6 files.
+- **Demo video:** [`demo-video.mp4`](../demo-video.mp4) (hosted copy: <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4>) — 1920×1080, 30 fps, H.264 + AAC, 163.2 s, 19 scenes, narrated (Windows SAPI Zira), recorded against the live site with the `demo-video` skill; storyboard in [`docs/demo/storyboard.json`](demo/storyboard.json), notes in [`docs/demo/README.md`](demo/README.md). See §11.
+- **Completion record:** [`DONE.md`](../DONE.md) and [`SUBMISSION.md`](../SUBMISSION.md) (repo root).
+- **Verified:** every feature below was checked in a real browser against the production build (`vite preview` of `npm run build`) and against the live GitHub Pages site on 2026-12-29, with zero console errors. Unit tests: `npm test` → **114 tests in 8 files** (`tests/*.test.js`).
 
 This guide is written from the shipped build, not from the plan. Where something is a demo or not built yet, it says so.
 
@@ -280,14 +282,14 @@ Copy buttons inside the handle demo read **Copied!** for ~1.6 s on success or **
 ```bash
 npm install
 npm run dev      # development server, default http://localhost:5173
-npm test         # vitest: 83 tests in 6 files (handle registry, lessons, seed data, validators + runner state, network helpers, Marketplace)
+npm test         # vitest: 114 tests in 8 files (handle registry, lessons, seed data, validators + runner state, network helpers, Marketplace, Constella core + flows)
 npm run build    # production bundle in dist/
 npm run preview  # serve the production build locally
 ```
 
 - **Requirements:** Node 18+ and a browser. No API keys, no database, no server code.
 - **Network:** lessons talk directly to Stellar testnet: Friendbot (`friendbot.stellar.org`) and Horizon (`horizon-testnet.stellar.org`). Showcase, Marketplace, Opportunities and the local parts of Verified Handles work offline.
-- **Tests cover:** handle registry rules and StrKey checksum rejection; lesson structure, input definitions and code-panel content for all three lessons; lesson progress helpers; Lesson 3 amount/memo validators (`src/lesson/validate.js`); the runner's step-invalidation and stale-result guard (`src/lesson/runnerState.js`); the Friendbot and explorer helpers against a mocked `fetch` (success, already-funded in both error shapes, 429 rate limit, 500, non-JSON reply, offline); seed-data integrity (counts ≥ 8, non-empty fields, https-only, no duplicate IDs or URLs, no Showcase↔Opportunities URL overlap, snippets are code not bare URLs); Marketplace data and wiring (6 listings, four parts + honest status + quick start, free, https-only, tab registered, shared CopyButton).
+- **Tests cover:** handle registry rules and StrKey checksum rejection; lesson structure, input definitions and code-panel content for all three lessons; lesson progress helpers; Lesson 3 amount/memo validators (`src/lesson/validate.js`); the runner's step-invalidation and stale-result guard (`src/lesson/runnerState.js`); the Friendbot and explorer helpers against a mocked `fetch` (success, already-funded in both error shapes, 429 rate limit, 500, non-JSON reply, offline); seed-data integrity (counts ≥ 8, non-empty fields, https-only, no duplicate IDs or URLs, no Showcase↔Opportunities URL overlap, snippets are code not bare URLs); Marketplace data and wiring (6 listings, four parts + honest status + quick start, free, https-only, tab registered, shared CopyButton); and Constella core/flows (package identity, page title, five tabs + brand-to-Home wiring, three lessons and their step contracts, explorer URLs, registry register → resolve → reverse round trip, one-time tag format, stale-run guard, docs presence). CI: `.github/workflows/test.yml` runs `npm ci`, `npm test`, `npm run build` on every push/PR.
 - **Smoke scripts (optional, real testnet):**
   - `node scripts/testnet-smoke.mjs` — Lesson 1 path; log in `scripts/evidence.txt`. This script predates the shared helpers and calls `@stellar/stellar-sdk` directly.
   - `node scripts/lesson2-smoke.mjs` — Lesson 2 path (trustline + issuance + balance); log in `scripts/evidence-lesson2.txt`. Imports and calls the same `src/lesson/stellar.js` helpers the browser lesson uses.
@@ -308,7 +310,7 @@ npm run preview  # serve the production build locally
 | One-time tag expiry | **Not built** — tag and memo are generated locally; server-side single-use expiry is Phase 2. |
 | Accounts, sign-in, DMs | **Not built** — Phase 2. |
 | Editable code in lesson panels | **Not built** — panels are read-only and show the core code trimmed of UI plumbing; only Lesson 3 has editable amount/memo inputs. |
-| Soroban contract lesson, demo video | **Not built** — Roadmap Phase 2. |
+| Soroban contract lesson | **Not built** — Roadmap Phase 2. |
 
 Nothing in the UI claims a capability that is not in this table: demo features are labelled "demo" or "Phase 2" where they appear, and the footer states the split on every page.
 
@@ -329,3 +331,15 @@ Open **`docs/tour/onboarding.html`** by double-clicking it. It is a single self-
 9. Opportunities — 8 verified programmes (2 callouts)
 
 Navigate with **Next → / ← Back**, the arrow keys (**←** / **→**), **Home / End**, the dot buttons, or the numbered callouts listed under each screenshot. Every screenshot was captured from the production build on 2026-12-29 (renamed tour recaptured at ~12:23 UTC), and the transactions shown in them are real testnet transactions (Lesson 1 payment tx `0e820432…d01f51e60`, ledger 6504660; Lesson 3 memo tx `5f1713df…52cb72d5c`, ledger 6504670, settled `2026-12-29T12:23:31Z`). Earlier evidence runs are listed in the README table.
+
+---
+
+## 11. Demo video and live-site verification
+
+**Demo video:** [`demo-video.mp4`](../demo-video.mp4) (6.6 MB, 1920×1080, 30 fps, H.264 + AAC, 163.2 s, 19 scenes, every scene narrated with Windows SAPI voice Zira, captions burned in, red box + arrow on each control used). It was recorded against the **live site** <https://glorybuilds.github.io/stellar-playbook/> with the `demo-video` skill (`make_demo.py record docs/demo/storyboard.json`); the storyboard is [`docs/demo/storyboard.json`](demo/storyboard.json), the recording notes are [`docs/demo/README.md`](demo/README.md), and the poster frame is [`docs/demo/poster.jpg`](demo/poster.jpg). A hosted copy is served by GitHub Pages at <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4>.
+
+Scene order in the video: 1 intro card → Home → Marketplace (six free listings; scrolls to show the four parts and honest status) → Showcase → Verified Handles (Resolve → `stella` → full address) → Opportunities → Learn (Lesson 1: generate keypair, Friendbot funding, 10 XLM testnet payment, Show me the code, explorer check, Lesson complete) → back to Home → outro card. The Lesson 1 transactions in the video are a real run on Stellar testnet, and the hash shown on screen is that run's real transaction hash.
+
+**Live-site verification (2026-12-29 ~17:10 UTC, fresh headless Chromium):** HTTP 200; title `Constella / Stellar Commons — Learn Stellar by building`; `h1` "Learn Stellar by building."; tabs `Learn, Showcase, Marketplace, Verified Handles, Opportunities`; Marketplace → 6 `article.market-card` cards, all 6 show `Free`, each card carries **WHAT IT IS / HOW IT WAS BUILT / HOW TO INTEGRATE / WHERE TO REACH OUT / HONEST STATUS**; Showcase → 8 cards; Verified Handles → Resolve `stella` → `stella*demo.stellarplaybook.dev` → `GCEXPUUKTW2MPNQLAK2WITHWSRQTIC7PKKVZHDRH6ODLZCDMZ75WOZKX`; Opportunities → 8 cards; Learn → 3 lessons, Lesson 1 step 1 → "Public key (G…)"; brand button returns Home; **0 console errors**. Screenshots: [`docs/screenshots/live-verify-home.png`](screenshots/live-verify-home.png), [`live-verify-marketplace.png`](screenshots/live-verify-marketplace.png), [`live-verify-handles.png`](screenshots/live-verify-handles.png), [`live-verify-learn.png`](screenshots/live-verify-learn.png).
+
+**Honest limit:** there is no community section (groups, DMs, classes/events) or full Build-on-Stellar section in this Phase 1 build, so the video does not show one; those remain Phase 2/3 roadmap items listed in §9 and `DONE.md`.
