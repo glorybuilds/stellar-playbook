@@ -139,7 +139,7 @@
       "action": "fill",
       "selector": "#hd-mode-panel .hd-input",
       "index": 1,
-      "value": "GAVIIQRLXUJG3ZGCQHVT5CXFGOUKDZKFGVW36KWMT6ZCAS6YYPNEIVVJ",
+      "value": "GARSXPKH4ESHUCZOOEA4367WZZI3CFFX5RXR5JPQDWHL33UHF5NPAXUY",
       "wait": 700,
       "caption": "Paste a checksum-valid Stellar address — typos are rejected by Stellar's built-in checksum."
     },
