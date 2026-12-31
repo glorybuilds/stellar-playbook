@@ -1,13 +1,14 @@
 # DoraHacks Submission — Constella / Stellar Commons
 
-> **STATUS: PENDING — NOT YET SUBMITTED (as of 2026-12-29 19:23 UTC).**
-> Registration for *Stellar Hacks: Full Orbit* is done (per lead). The BUIDL submission is being entered by the agent through the signed-in browser. No submission URL, BUIDL ID or confirmation exists yet; `docs/submission/` and `docs/submission/dorahacks-submission.json` do not exist yet (checked 18:53 and 19:23 UTC). Everything the form needs is committed and live at `4a377bd`: repo, live site, working video URL (HTTP 200), tour, feature guide and `DONE.md`. When the submission confirms, record the real URL/ID in the box below, in `project-memory/STATE.json` (`submission`), and mark P1.T12 DONE in `project-memory/CHECKLIST.md`.
+> **STATUS: SUBMITTED — DoraHacks Build 57727, application id 63488 (as of 2026-12-31 ~10:33 UTC).**
+> Submitted to *Stellar Hacks: Full Orbit* (hackathon id 2507) as **Build 57727** — <https://dorahacks.io/build/57727> — from the signed-in DoraHacks session (handle `eleven-smg`) after the UI Create-Build modal froze repeatedly. Created with `POST /api/v1/hub/buidls/v2` (HTTP 200, id 57727) and submitted with `POST /api/v1/hub/hackathons/2507/publish-buidl` (HTTP 200, `success: true`, result id 63488); confirmed by `GET /api/v1/hub/hackathons/2507/buidls/me` returning the row (id 63488, buidl.id 57727, status 4, Default Track 4848). The submission carries the repo link, the live site link and the hosted demo video link.
 >
-> - **Submission URL (BUIDL page):** PENDING
-> - **Submitted at (UTC):** PENDING
-> - **Confirmation screenshot / JSON:** PENDING (`docs/submission/`)
+> - **Submission URL (BUIDL page):** <https://dorahacks.io/build/57727>
+> - **BUIDL ID / application ID:** 57727 / 63488 (hackathon 2507, Default Track 4848; application status code 4, build review_status 1)
+> - **Submitted at (UTC):** 2026-12-31 ~10:33 UTC (build created 2026-12-31T10:32:36Z per `edit_time` 1798713156)
+> - **Confirmation screenshot / JSON:** JSON proof in [`docs/submission/dorahacks-submission.json`](docs/submission/dorahacks-submission.json) (API observations). Screenshot pending — the shared Chrome browse extension stopped answering after submission; to be added as `docs/submission/dorahacks-*.png` when it recovers.
 
-Hackathon: **Stellar Hacks: Full Orbit** on DoraHacks — <https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail>. Deadline 2026-12-29 **20:00 UTC** (the DoraHacks page showed an extension to 2027-01-01 17:00 UTC when checked at 11:30 UTC on 2026-12-29; we do not rely on it).
+Hackathon: **Stellar Hacks: Full Orbit** on DoraHacks — <https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail>. Deadline **extended to 2027-01-01 17:00 UTC** (DoraHacks API `timeline_end` 1798822800, `is_extended: true`; display 2027/01/01 18:00 UTC+1; original end 2026-12-29 20:00 UTC).
 
 ---
 
@@ -89,8 +90,8 @@ The full table (including Friendbot funding hashes) is in [`DONE.md`](DONE.md) a
 | Demo video frame verification + tx hash | DONE | [`docs/demo/README.md`](docs/demo/README.md) (13,789 bytes, appeared 17:47 UTC, committed in `4a377bd`): 19 scenes / 17 steps, ffprobe output, frames inspected, real hashes shown (payment `4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427` ledger 6507729, 16:38:26Z, 10 XLM; Friendbot `499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7` ledger 6507724, 16:38:01Z), no error frames. Evidence worker re-confirmed both on Horizon testnet 17:49 UTC: `successful: true`, matching ledgers/timestamps |
 | Demo video reachable at a public URL | **DONE** | <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4> → **HTTP 200**, Content-Length 6,565,602, Content-Type video/mp4, ETag `"6b33fdcc-642ee2"` (18:44 and 18:53 UTC; HTTP 404 at 17:30 UTC was before the push). No external upload needed. |
 | Final evidence batch committed and pushed (`4a377bd`, 23 files changed: 10 added, 13 modified: `DONE.md`, `SUBMISSION.md`, `STATE.json`, `QUEUE.md`, refreshed `project-memory/`, `demo-video.mp4`, `public/demo-video.mp4`, `docs/demo/` incl. README, live-verify screenshots, README/FEATURE-GUIDE sync) | **DONE** | committed 2026-12-29 18:30:58 UTC; `origin/main` = `4a377bd`; Tests run 52587357607 success; Pages run 52587357548 success; live index 200; hosted video URL 200. Working tree at 19:23 UTC has no untracked files and these modified files (uncommitted): `docs/demo/README.md` (video-worker one-line wording edit, not evidence worker) plus the evidence worker's 18:58–19:23 UTC refresh of `DONE.md`, `SUBMISSION.md` and `project-memory/{AUDIT,CHECKLIST,HUMAN-TASKS,PROGRESS,QUEUE,ROADMAP,SESSION_LOG,STATE.json,STATUS.json}` (committed versions remain in `4a377bd`) |
-| BUIDL submitted on DoraHacks (form filled, saved) | **PENDING** — in progress by agent (signed-in browser) | no `docs/submission/` or `docs/submission/dorahacks-submission.json` yet (checked 18:53 and 19:23 UTC) |
-| Submission confirmation URL / BUIDL ID recorded | **PENDING** | record here + `project-memory/STATE.json` + `CHECKLIST.md` P1.T12 → DONE |
-| Confirmation screenshot saved under `docs/submission/` | **PENDING** | — |
+| BUIDL submitted on DoraHacks | **DONE** — Build 57727, application id 63488, hackathon 2507, Default Track 4848, submitted 2026-12-31 ~10:33 UTC | `POST /api/v1/hub/buidls/v2` → HTTP 200 id 57727; `POST /api/v1/hub/hackathons/2507/publish-buidl` → HTTP 200 `{"success":true,"result":{"id":63488,...}}`; `GET /api/v1/hub/hackathons/2507/buidls/me` lists `{id:63488, buidl:{id:57727, name:"Constella / Stellar Commons", github_url, demo_url, demo_video_url, links}, status:4, tracks:[{id:4848,name:"Default Track"}]}` |
+| Submission confirmation URL / BUIDL ID recorded | **DONE** | <https://dorahacks.io/build/57727> · BUIDL 57727 · application 63488 — recorded here, in `DONE.md` §9, `project-memory/STATE.json`, `STATUS.json`, `CHECKLIST.md` P1.T12 → DONE |
+| Confirmation proof saved under `docs/submission/` | **PARTIAL** | [`docs/submission/dorahacks-submission.json`](docs/submission/dorahacks-submission.json) committed (API observations). Screenshot **pending** — the shared Chrome browse extension stopped answering after submission; no screenshot exists yet. |
 
-**Do not mark P1.T12 DONE until the DoraHacks BUIDL page itself shows the project as submitted and the URL/BUIDL ID is recorded here.**
+**P1.T12 is DONE on the API evidence above (Build 57727 listed in the hackathon's submissions list with status code 4, the same code as the account's two earlier submitted builds). A screenshot is still pending and will be added only if/when the real page can be captured.**

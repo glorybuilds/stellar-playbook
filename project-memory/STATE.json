@@ -170,15 +170,20 @@
     "hackathon": "Stellar Hacks: Full Orbit (DoraHacks)",
     "url_target": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
     "registered": true,
-    "registered_evidence": "reported by lead; not independently re-checked by evidence worker",
-    "submitted": false,
-    "status": "PENDING",
-    "submission_url": null,
-    "buidl_id": null,
+    "registered_evidence": "signed-in DoraHacks session as eleven-smg; hackathon 2507 returned is_enabled_submission_form true and the account's submissions list includes this project (GET /api/v1/hub/hackathons/2507/buidls/me)",
+    "submitted": true,
+    "status": "SUBMITTED",
+    "submission_url": "https://dorahacks.io/build/57727",
+    "buidl_id": 57727,
+    "application_id": 63488,
+    "review_status_note": "application status code 4, build review_status 1 (same codes as the account's two earlier submitted builds); no public-approval claim",
+    "video_url_in_submission": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+    "live_url_in_submission": "https://glorybuilds.github.io/stellar-playbook/",
+    "repo_url_in_submission": "https://github.com/glorybuilds/stellar-playbook",
     "evidence_file": "docs/submission/dorahacks-submission.json",
-    "evidence_exists": false,
-    "checked_at": "2026-12-29T19:23:11Z",
-    "note": "BUIDL being submitted by agent through signed-in browser; docs/submission/ absent at 18:53 UTC; update on confirmation and mark P1.T12 DONE"
+    "evidence_exists": true,
+    "checked_at": "2026-12-31T10:40:00Z",
+    "note": "Created via POST /api/v1/hub/buidls/v2 (HTTP 200, id 57727, edit_time 1798713156 = 2026-12-31T10:32:36Z) and submitted via POST /api/v1/hub/hackathons/2507/publish-buidl (HTTP 200, success true, result.id 63488) from the signed-in dorahacks.io tab; confirmed by GET /api/v1/hub/hackathons/2507/buidls/me. Screenshot pending (shared Chrome browse extension stopped answering after submission)."
   },
   "done": [
     "Phase 1 frontend-only MVP live at https://glorybuilds.github.io/stellar-playbook/ (commit 4a377bd, Pages run 52587357548 success)",
@@ -200,12 +205,13 @@
     "Demo video frame verification DONE per docs/demo/README.md (13,789 bytes, committed 4a377bd): 19 scenes, 17 steps, frames inspected, tx hashes 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729) + Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724), both re-confirmed on Horizon testnet by evidence worker at 17:49 UTC",
     "Completion evidence committed in 4a377bd (23 files changed): DONE.md, SUBMISSION.md, demo-video.mp4, public/demo-video.mp4, docs/demo/{README.md,storyboard.json,poster.jpg}, docs/screenshots/live-verify-{home,learn,marketplace,handles}.png, README/FEATURE-GUIDE updates, project-memory/{STATE.json,STATUS.json,QUEUE.md,CHECKLIST,PROGRESS,ROADMAP,AUDIT,SESSION_LOG,HUMAN-TASKS,BACKLOG}",
     "Real testnet evidence: 16 distinct full transaction hashes in DONE.md (12 distinct README table + 2 Lesson 3 funding txs + 2 demo-video recording txs), all testnet only; no unknown 64-hex hashes in DONE.md or SUBMISSION.md (re-checked 18:53 UTC); the two video hashes re-confirmed on Horizon 17:49 UTC",
-    "Tracker refresh: CHECKLIST, PROGRESS, STATUS.json, ROADMAP, AUDIT, SESSION_LOG, HUMAN-TASKS, STATE.json, QUEUE.md reflect HEAD 4a377bd / Pages run 52587357548 / 114 tests / hosted video 200 (updated 19:23 UTC)"
+    "Tracker refresh: CHECKLIST, PROGRESS, STATUS.json, ROADMAP, AUDIT, SESSION_LOG, HUMAN-TASKS, STATE.json, QUEUE.md reflect HEAD 4a377bd / Pages run 52587357548 / 114 tests / hosted video 200 (updated 19:23 UTC)",
+    "DoraHacks BUIDL submitted (P1.T12 DONE): Build 57727 at https://dorahacks.io/build/57727, application id 63488 in Stellar Hacks: Full Orbit (hackathon 2507), submitted 2026-12-31 ~10:33 UTC; links include repo, live site and hosted demo video; proof in docs/submission/dorahacks-submission.json; evidence commit 98dd931 pushed to origin/main",
+    "Phase 1 = 15/15 DONE (100%); overall 55% (Phase 1 of 3)"
   ],
   "pending": [
-    "DoraHacks BUIDL submission (P1.T12) — in progress by agent via signed-in browser; no submission URL/BUIDL ID yet; docs/submission/ absent at 18:53 UTC; P1.T12 stays IN PROGRESS/PENDING until real evidence exists",
-    "P1.T12 stays IN PROGRESS/PENDING until submission evidence exists; then mark DONE with URL/BUIDL ID and update STATE.json + STATUS.json + CHECKLIST.md + DONE.md §9 + SUBMISSION.md",
-    "Uncommitted working-tree changes at 19:23 UTC (no untracked files; HEAD = origin/main = 4a377bd): (a) docs/demo/README.md — video worker's one-line frame-09 wording clarification (seen 18:49 UTC; not the evidence worker's file); (b) evidence worker's 18:58-19:23 UTC refresh of DONE.md, SUBMISSION.md and project-memory/{AUDIT,CHECKLIST,HUMAN-TASKS,PROGRESS,QUEUE,ROADMAP,SESSION_LOG,STATE.json,STATUS.json} to reflect 4a377bd, Pages run 52587357548, hosted video 200, README/guide sync, frame verification DONE. Lead to commit or discard as desired; no commit made by evidence worker.",
+    "Screenshot of the DoraHacks build/submission page under docs/submission/ — pending because the shared Chrome browse extension stopped answering after the API submission; the API responses recorded in docs/submission/dorahacks-submission.json are the direct evidence",
+    "Deadline extended: DoraHacks API timeline_end 1798822800 = 2027-01-01T17:00:00Z (was 2026-12-29T20:00:00Z). Post-submission work before the new deadline: refresh demo-video.mp4 to cover every section (Learn/Stellar Playbook, Showcase, Marketplace, Verified Handles, Opportunities, Home); add judge-visible evidence/working-now enhancements as new numbered roadmap items; run fresh tests + blind judges; keep origin/main and Pages on latest and the tree clean",
     "Phase 2/3 NOT SHIPPED: deployed contract of our own / Soroban contract lesson, full Build-on-Stellar workspace (projects/issues/bounties), community-taught classes and events, groups/DMs, real SEP-2 federation server + stellar.toml + wallet ownership proof, editable in-browser code, paid/escrowed marketplace, accounts/sign-in, backend, builder ranking, campaigns, wallet integrations, Telegram mini-app, paste-guard extension"
   ],
   "honest_labelling": {
@@ -214,7 +220,7 @@
     "testnet_only": true,
     "browser_ui_check": "lead's 5-tab / Marketplace 6-card browser pass was on b67b5a9; bundle names/sizes unchanged in 4a377bd; evidence worker HTTP-checked 4a377bd live index + hosted video but did not re-click the UI in a browser"
   },
-  "phase1": { "done": 14, "total": 15, "overall_pct": 51, "blocked_or_pending": ["P1.T12"] },
+  "phase1": { "done": 15, "total": 15, "overall_pct": 55, "blocked_or_pending": [] },
   "files_owned_by_evidence_worker": [
     "DONE.md",
     "SUBMISSION.md",

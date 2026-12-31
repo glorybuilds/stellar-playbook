@@ -1,0 +1,81 @@
+{
+  "project": "Constella / Stellar Commons",
+  "hackathon": {
+    "name": "Stellar Hacks: Full Orbit",
+    "platform": "DoraHacks",
+    "id": 2507,
+    "uname": "stellar-hacks-full-orbit",
+    "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+    "timeline_end_epoch": 1798822800,
+    "timeline_end_utc": "2027-01-01T17:00:00Z",
+    "timeline_old_end_epoch": 1798574400,
+    "timeline_old_end_utc": "2026-12-29T20:00:00Z",
+    "is_extended": true,
+    "mandatory_git_repo_link": true,
+    "mandatory_video_link": false,
+    "note": "Deadline extension observed on the hackathon API at 2026-12-31 10:2x UTC (timeline_end 2027-01-01T17:00:00Z = DoraHacks display 2027/01/01 18:00 UTC+1)."
+  },
+  "account": {
+    "dorahacks_handle": "eleven-smg",
+    "dorahacks_owner_id": 362389,
+    "dorahacks_username": "u_920200260cf34d",
+    "github_login": "eleven-smg",
+    "note": "Signed-in Chrome session (browse extension) as eleven-smg."
+  },
+  "build": {
+    "id": 57727,
+    "url": "https://dorahacks.io/build/57727",
+    "name": "Constella / Stellar Commons",
+    "vision": "A frontend-only interactive Stellar learning platform: three click-to-run lessons that submit real testnet payments and trustlines from the browser, a verified handles demo, an honest showcase, and a free marketplace of sibling hackathon tools.",
+    "image_url": "#7b6cff",
+    "github_url": "https://github.com/glorybuilds/stellar-playbook",
+    "demo_url": "https://glorybuilds.github.io/stellar-playbook/",
+    "demo_video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+    "links": [
+      "https://github.com/glorybuilds/stellar-playbook",
+      "https://glorybuilds.github.io/stellar-playbook/",
+      "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
+    ],
+    "description_length": 2063,
+    "team_description": "Constella / Stellar Commons is built by the glorybuilds team (GitHub: glorybuilds). Everything is public, open source, and runnable by judges with npm install and npm run dev.",
+    "telegram_username": "jaero_yt",
+    "discord": "dhillic",
+    "is_private": false,
+    "review_status": 1,
+    "created_at_platform": "2026-12-31T18:32:36",
+    "updated_at_platform": "2026-12-31T18:32:37",
+    "edit_time_epoch": 1798713156,
+    "edit_time_utc": "2026-12-31T10:32:36Z",
+    "how_created": "POST /api/v1/hub/buidls/v2 from the signed-in dorahacks.io tab (same-origin fetch with the session cookie and x-csrf-token header) after the UI Create-Build modal froze repeatedly in the shared browser. Response: HTTP 200 with the created build object id 57727."
+  },
+  "application": {
+    "id": 63488,
+    "hackathon_id": 2507,
+    "buidl_id": 57727,
+    "status_code": 4,
+    "tracks": [
+      { "id": 4848, "name": "Default Track" }
+    ],
+    "answer": "[]",
+    "bounty_ids": [],
+    "how_submitted": "POST /api/v1/hub/hackathons/2507/publish-buidl with body {\"buidl_id\":57727,\"answer\":\"[]\",\"bounty_ids\":[],\"track_ids\":[4848]} from the signed-in dorahacks.io tab. Response: HTTP 200 {\"success\":true,\"msg\":\"\",\"result\":{\"id\":63488,\"buidl\":{\"id\":57727,...}}}.",
+    "confirmed_by": "GET /api/v1/hub/hackathons/2507/buidls/me returned the row {id:63488, buidl.id:57727, name:'Constella / Stellar Commons', status:4, tracks:[{id:4848,name:'Default Track'}]} at 2026-12-31 10:3x UTC, alongside the account's two earlier submissions (OrbitPay 57508/63276 and Proofgate 55387/61205, both status 4).",
+    "status_note": "status_code 4 is the same value the API returns for this account's two previously submitted builds; review_status 1 on the build is the same value as the earlier OrbitPay build. No public-approval claim is made."
+  },
+  "submitted": true,
+  "submitted_at_approx_utc": "2026-12-31T10:33:00Z",
+  "checked_at_utc": "2026-12-31T10:40:00Z",
+  "evidence": {
+    "api_observations": [
+      "POST /api/v1/hub/buidls/v2 -> HTTP 200, id 57727, created 2026-12-31T18:32:36 platform time",
+      "POST /api/v1/hub/hackathons/2507/publish-buidl -> HTTP 200, success true, result.id 63488",
+      "GET /api/v1/hub/hackathons/2507/buidls/me -> results includes id 63488 with buidl.id 57727, status 4, track Default Track",
+      "GET /api/v1/hub/buidls/57727 -> HTTP 200: name, vision, description (2063 chars), links (repo, live, video), github_url, demo_url, demo_video_url, telegram_username, discord, is_private false, review_status 1"
+    ],
+    "screenshots": [],
+    "screenshot_note": "Screenshot pending: the shared Chrome browse extension stopped answering after the submission (ERR_PROXY_CONNECTION_FAILED / tab not responding) while several other sessions were driving the same browser. The API responses above are the direct evidence; a screenshot will be added if the browser recovers before the deadline."
+  },
+  "project_repo": "https://github.com/glorybuilds/stellar-playbook",
+  "live_url": "https://glorybuilds.github.io/stellar-playbook/",
+  "video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
+}

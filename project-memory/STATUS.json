@@ -2,10 +2,10 @@
   "session": 2,
   "phase": 1,
   "phase_count": 3,
-  "overall_pct": 51,
-  "phase1_done": 14,
+  "overall_pct": 55,
+  "phase1_done": 15,
   "phase1_total": 15,
-  "phase1_pct": 93,
+  "phase1_pct": 100,
   "hardening_done": 11,
   "hardening_total": 11,
   "judge3_fixes_done": 9,
@@ -17,8 +17,10 @@
   "tests_confirmation_at": "2026-12-29T17:13:51Z",
   "tests_note": "npx vitest run: 114/114 in 8 files (constella 15, constella-flows 16, handles-registry 29, marketplace 9, unit-state 10, lessons 13, seed-data 12, stellar-helpers 10). 6 test files renamed .test.mjs -> .test.js and 2 new files committed in fd63c7f; no src/ or tests/ change since fd63c7f. GitHub Actions Tests run 52587357607 completed/success on 4a377bd (18:36:24-18:36:49Z); earlier run 52568021587 success on fd63c7f. README.md + docs/FEATURE-GUIDE.md now state 114 tests in 8 files as committed in 4a377bd (verified 18:53 UTC).",
   "bugs_open": 0,
-  "deadline_utc": "2026-12-29T20:00:00Z",
-  "next_task": "Agent: submit the DoraHacks BUIDL via signed-in browser (copy in SUBMISSION.md), save proof to docs/submission/dorahacks-submission.json, record the URL/BUIDL ID, then mark P1.T12 DONE in CHECKLIST/PROGRESS/STATUS/STATE/DONE.md/SUBMISSION.md. Everything else is committed and deployed: HEAD = origin/main = live commit 4a377bd (10 commits); Tests run 52587357607 success; Pages run 52587357548 success; live index 200; hosted video https://glorybuilds.github.io/stellar-playbook/demo-video.mp4 200 (6,565,602 bytes, video/mp4) verified 18:44 and 18:53 UTC; README/FEATURE-GUIDE synced; docs/demo/README.md frame verification DONE. Uncommitted working-tree changes at 19:23 UTC (no untracked files): docs/demo/README.md (video worker one-line wording edit) plus the evidence worker's refresh of DONE.md, SUBMISSION.md and project-memory/{AUDIT,CHECKLIST,HUMAN-TASKS,PROGRESS,QUEUE,ROADMAP,SESSION_LOG,STATE.json,STATUS.json}; lead to commit/discard as desired.",
+  "deadline_utc": "2027-01-01T17:00:00Z",
+  "deadline_old_utc": "2026-12-29T20:00:00Z",
+  "deadline_note": "DoraHacks extended the hackathon: API timeline_end 1798822800 = 2027-01-01T17:00:00Z (display 2027/01/01 18:00 UTC+1), timeline_old_end 1798574400 = 2026-12-29T20:00:00Z, is_extended true (observed 2026-12-31 10:2x UTC).",
+  "next_task": "P1.T12 DONE: DoraHacks Build 57727 (https://dorahacks.io/build/57727) created and submitted to Stellar Hacks: Full Orbit (application id 63488, status 4, Default Track) via the signed-in dorahacks.io session; proof in docs/submission/dorahacks-submission.json. Phase 1 is 15/15. Remaining (post-submission, deadline 2027-01-01T17:00:00Z): (1) screenshot of the build page when the shared Chrome browse extension recovers; (2) refresh demo-video.mp4 to cover every section (Learn/Stellar Playbook, Showcase, Marketplace, Verified Handles, Opportunities, Home); (3) judge-visible evidence/working-now improvements as new numbered roadmap items; (4) keep committing + pushing so the tree stays clean and Pages stays on latest.",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "deploy_url": "https://glorybuilds.github.io/stellar-playbook/",
   "live_commit": "4a377bd",
@@ -74,16 +76,24 @@
     "P1.T15": "DONE — rename to Constella / Stellar Commons across UI, README, docs, tour, metadata; committed b67b5a9; live-verified"
   },
   "p1_t12": {
-    "status": "IN PROGRESS",
-    "owner": "agent submitting via signed-in browser (lead)",
+    "status": "DONE",
+    "owner": "agent via signed-in browser session (DoraHacks handle eleven-smg)",
     "registered": true,
-    "submitted": false,
-    "submission_url": null,
-    "buidl_id": null,
+    "submitted": true,
+    "submission_url": "https://dorahacks.io/build/57727",
+    "buidl_id": 57727,
+    "application_id": 63488,
+    "hackathon_id": 2507,
+    "track": "Default Track (id 4848)",
+    "application_status_code": 4,
+    "build_review_status": 1,
+    "video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+    "live_url": "https://glorybuilds.github.io/stellar-playbook/",
+    "repo_url": "https://github.com/glorybuilds/stellar-playbook",
     "evidence_file": "docs/submission/dorahacks-submission.json",
-    "evidence_exists": false,
-    "checked_at": "2026-12-29T19:23:11Z",
-    "note": "PENDING until DoraHacks shows the BUIDL submitted and the URL/BUIDL ID is recorded; docs/submission/ absent at 18:53 UTC; do not mark DONE before that"
+    "evidence_exists": true,
+    "checked_at": "2026-12-31T10:40:00Z",
+    "note": "Created via POST /api/v1/hub/buidls/v2 (HTTP 200, id 57727) and submitted via POST /api/v1/hub/hackathons/2507/publish-buidl (HTTP 200, success true, result.id 63488) from the signed-in dorahacks.io tab after the UI Create-Build modal froze. Confirmed by GET /api/v1/hub/hackathons/2507/buidls/me returning row {id:63488, buidl.id:57727, name:'Constella / Stellar Commons', status:4, tracks:[Default Track]}. Screenshot pending because the shared Chrome browse extension stopped answering after submission."
   },
   "blocked_on": [],
   "demo_video": {
@@ -115,6 +125,6 @@
     "SUBMISSION.md (evidence worker refresh)",
     "project-memory/AUDIT.md, CHECKLIST.md, HUMAN-TASKS.md, PROGRESS.md, QUEUE.md, ROADMAP.md, SESSION_LOG.md, STATE.json, STATUS.json (evidence worker refresh)"
   ],
-  "status": "FINALIZING",
-  "last_updated": "2026-12-29T19:23:00Z"
+  "status": "PHASE_1_COMPLETE",
+  "last_updated": "2026-12-31T10:55:00Z"
 }
