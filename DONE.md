@@ -6,9 +6,9 @@
 - **Live app:** <https://glorybuilds.github.io/stellar-playbook/>
 - **Guided tour (offline, self-contained):** [`docs/tour/onboarding.html`](docs/tour/onboarding.html) — double-click to open
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
-- **Recorded demo video (in repo, not yet uploaded):** [`demo-video.mp4`](demo-video.mp4)
+- **Recorded demo video (in repo + hosted on GitHub Pages):** [`demo-video.mp4`](demo-video.mp4) · <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4> (HTTP 200, verified 18:53 UTC)
 - **DoraHacks BUIDL submission:** **PENDING** — being submitted in this session; no submission URL exists yet (see [`SUBMISSION.md`](SUBMISSION.md) and [`project-memory/STATE.json`](project-memory/STATE.json))
-- **Snapshot time of this document:** 2026-12-29 17:52 UTC (started 16:50 UTC, refreshed 16:58, 17:32 and 17:52 UTC; deadline 20:00 UTC)
+- **Snapshot time of this document:** 2026-12-29 19:23 UTC (started 16:50 UTC, refreshed 16:58, 17:32, 17:52, 18:58 and 19:23 UTC; deadline 20:00 UTC)
 
 ---
 
@@ -50,10 +50,11 @@ All six cards carry the **Free** pill and an **Honest status** block quoting the
 
 ## 2. Git history
 
-`git log --oneline` — **9 commits** on `main` at the time of writing (HEAD = `fd63c7f`, `origin/main` = `fd63c7f`):
+`git log --oneline` — **10 commits** on `main` at the time of writing (HEAD = `4a377bd`, `origin/main` = `4a377bd`):
 
 | Commit | Date (UTC) | Subject |
 |---|---|---|
+| `4a377bd` | 2026-12-29 18:30:58 | Add narrated demo video (19 scenes, 163s), DONE/SUBMISSION records, live-site verification, 114 tests in README/FEATURE-GUIDE, project trackers |
 | `fd63c7f` | 2026-12-29 16:50:17 | Rename tests to .test.js for audit discovery; add constella core + flow tests (114 tests, 8 files) and CI test workflow |
 | `b67b5a9` | 2026-12-29 13:45:39 | Add Marketplace tab with six free sibling listings; rename tour/docs to Constella / Stellar Commons; recaptured screenshots; 83 tests |
 | `eed9e84` | 2026-12-29 12:10:13 | Judge-#3 fixes (J1-J9): honest local-vs-live copy, runner run-token guard, self-declared handle wording, shared clipboard failure state, a11y, 20 behaviour tests (74/74), docs + real-screenshot tour refresh |
@@ -64,38 +65,20 @@ All six cards carry the **Free** pill and an **Honest status** block quoting the
 | `7bcbcb4` | 2026-12-29 11:10:14 | Phase 1 MVP: real-testnet lesson engine, verified handles demo, showcase, opportunities, docs, tests, README (P1.T02-T10, T13) |
 | `f7cf603` | 2026-12-29 03:15:14 | Scaffold: Vite+React shell, theme, project memory, stubs (P1.T01) |
 
-### Working tree at the time of writing (untracked — waiting on the lead's final commit)
+### Final commit `4a377bd` and working tree at 18:49 UTC
 
-`git status --short` at 2026-12-29 17:31 UTC, HEAD `fd63c7f`:
+`git status --short` at 2026-12-29 18:49 UTC, HEAD `4a377bd`:
 
 ```text
- M README.md
- M docs/FEATURE-GUIDE.md
- M project-memory/AUDIT.md
- M project-memory/BACKLOG.md
- M project-memory/CHECKLIST.md
- M project-memory/HUMAN-TASKS.md
- M project-memory/PROGRESS.md
- M project-memory/ROADMAP.md
- M project-memory/SESSION_LOG.md
- M project-memory/STATUS.json
-?? DONE.md
-?? SUBMISSION.md
-?? demo-video.mp4
-?? docs/demo/
-?? docs/screenshots/live-verify-handles.png
-?? docs/screenshots/live-verify-home.png
-?? docs/screenshots/live-verify-learn.png
-?? docs/screenshots/live-verify-marketplace.png
-?? project-memory/QUEUE.md
-?? project-memory/STATE.json
-?? public/
+ M docs/demo/README.md
 ```
 
-- **Committed and pushed in `fd63c7f`:** the 6 test files renamed `tests/*.test.mjs` → `tests/*.test.js`; 2 new test files (`tests/constella.test.js` 15 tests, `tests/constella-flows.test.js` 16 tests); CI workflow `.github/workflows/test.yml`; `.gitignore` (+`.demo-video-work/`); `docs/FEATURE-GUIDE.md` (`.test.mjs` → `.test.js` mentions). **CI ran on GitHub for `fd63c7f`: Tests run 52568021587 completed / success (created 16:50:39Z, updated 16:51:15Z)** — it ran `npm ci`, `npm test`, `npm run build`.
-- **Uncommitted / untracked at 17:31 UTC (not committed, not pushed — lead's final commit pending):** `DONE.md`, `SUBMISSION.md`, `demo-video.mp4`, `public/demo-video.mp4` (copy, 6,565,602 bytes), `docs/demo/storyboard.json` + `docs/demo/poster.jpg` (207,587 bytes), the four `docs/screenshots/live-verify-*.png` live-site screenshots from the lead's browser pass, the refreshed `project-memory/` files written alongside this document (`QUEUE.md`, `STATE.json`, `CHECKLIST`, `PROGRESS`, `STATUS.json`, `ROADMAP`, `AUDIT`, `SESSION_LOG`, `HUMAN-TASKS`, `BACKLOG`), and the lead's working-tree edits to `README.md` + `docs/FEATURE-GUIDE.md`.
-- **README / FEATURE-GUIDE working-tree edits (seen 17:30 UTC):** test counts updated to **114 tests in 8 files**, new **Demo video** section linking `demo-video.mp4` and `https://glorybuilds.github.io/stellar-playbook/demo-video.mp4`, links to `DONE.md` and `SUBMISSION.md`, CI note. At commit `fd63c7f` both files still say "83 tests in 6 files" and call the video not built. **The Pages-hosted video URL (`…/demo-video.mp4`) returned HTTP 404 at 17:30 UTC** because `public/` is not committed/pushed yet; it works only after the lead commits `public/` and Pages redeploys.
-- `docs/demo/README.md` appeared at 17:47 UTC (13,789 bytes, untracked): provenance, exact recording command, ffprobe output, 19-scene list, frames checked, and the real testnet hashes shown in the video (`4fceb767…`, `499c3296…`), both re-confirmed on Horizon by the evidence worker at 17:49 UTC.
+- **Committed and pushed in `4a377bd`** (2026-12-29 18:30:58 UTC, full hash `4a377bdc53717891cdfc4d7e0a54dfec84d41441`; 23 files changed, 10 added, 13 modified): `DONE.md`, `SUBMISSION.md`, `demo-video.mp4`, `public/demo-video.mp4`, `docs/demo/README.md`, `docs/demo/storyboard.json`, `docs/demo/poster.jpg`, `docs/screenshots/live-verify-{home,learn,marketplace,handles}.png`, the README/FEATURE-GUIDE sync to 114 tests in 8 files + Demo video section + `DONE.md`/`SUBMISSION.md` links + CI note, and the refreshed `project-memory/` files (`CHECKLIST`, `PROGRESS`, `STATUS.json`, `ROADMAP`, `AUDIT`, `SESSION_LOG`, `HUMAN-TASKS`, `BACKLOG`, `STATE.json`, `QUEUE.md`).
+- **GitHub Actions on `4a377bd`:** Tests run **52587357607** completed / **success** (created 18:36:24Z, updated 18:36:49Z, `npm ci`, `npm test`, `npm run build`); Pages run **52587357548** completed / **success** (created 18:36:24Z, updated 18:37:06Z).
+- **Remaining working-tree change at 18:49 UTC:** ` M docs/demo/README.md` — a one-line wording clarification of frame-09 written by the video worker (not the evidence worker). The committed version is 13,789 bytes. No other modified or untracked files at 18:49 UTC.
+- **After the evidence worker's 18:58–19:23 UTC refresh**, the working tree also carries uncommitted updates to `DONE.md`, `SUBMISSION.md` and `project-memory/{AUDIT,CHECKLIST,HUMAN-TASKS,PROGRESS,QUEUE,ROADMAP,SESSION_LOG,STATE.json,STATUS.json}` (no untracked files); the committed versions are in `4a377bd`. Evidence worker made no commit; lead to commit or discard.
+- **Previous commit `fd63c7f`** (2026-12-29 16:50:17 UTC): the 6 test files renamed `tests/*.test.mjs` → `tests/*.test.js`; 2 new test files (`tests/constella.test.js` 15 tests, `tests/constella-flows.test.js` 16 tests); CI workflow `.github/workflows/test.yml`; `.gitignore` (+`.demo-video-work/`); `docs/FEATURE-GUIDE.md` (`.test.mjs` → `.test.js` mentions). Tests run **52568021587** completed / success on `fd63c7f`; Pages run **52568021498** completed / success on `fd63c7f`.
+- **History note:** before `4a377bd`, the working tree held the untracked evidence batch and the working-tree README/FEATURE-GUIDE sync (seen 17:30 UTC); `4a377bd` committed all of it. `docs/demo/README.md` first appeared at 17:47 UTC (13,789 bytes) and was committed in `4a377bd`.
 
 ---
 
@@ -105,12 +88,13 @@ All six cards carry the **Free** pill and an **Honest status** block quoting the
 |---|---|
 | URL | <https://glorybuilds.github.io/stellar-playbook/> |
 | Host | GitHub Pages, built from `main` by `.github/workflows/pages.yml` |
-| Pages workflow run (current) | **52568021498** — completed / **success**, commit `fd63c7f`, created `2026-12-29T16:50:39Z`, finished `16:51:21Z` — <https://github.com/glorybuilds/stellar-playbook/actions/runs/52568021498> |
+| Pages workflow run (current, final batch) | **52587357548** — completed / **success**, commit `4a377bd`, created `2026-12-29T18:36:24Z`, finished `18:37:06Z` — <https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357548> |
+| Pages workflow run (test rename + constella tests) | **52568021498** — completed / **success**, commit `fd63c7f`, created `2026-12-29T16:50:39Z`, finished `16:51:21Z` — <https://github.com/glorybuilds/stellar-playbook/actions/runs/52568021498> |
 | Pages workflow run (Marketplace + rename build) | **52533840044** — completed / **success**, commit `b67b5a9`, created `2026-12-29T13:45:59Z` — <https://github.com/glorybuilds/stellar-playbook/actions/runs/52533840044> |
-| Bundle served | `assets/index-BFZkLT1z.js` (199.36 kB / 65.05 kB gzip) + `assets/index-C_7dRMV1.css` (4.97 kB, lazy chunks on demand). Same file names before and after `fd63c7f` because no `src/` file changed between `b67b5a9` and `fd63c7f` (only tests, CI workflow, `.gitignore` and guide text), so the content-hashed bundle is identical |
-| Live HTTP check (this document, 16:45 UTC; repeated 16:57 UTC) | `index.html` → 200; `assets/index-BFZkLT1z.js` → 200 (199,465 bytes); `assets/index-C_7dRMV1.css` → 200 (4,972 bytes) |
+| Bundle served | `assets/index-BFZkLT1z.js` (199.36 kB / 65.05 kB gzip) + `assets/index-C_7dRMV1.css` (4.97 kB, lazy chunks on demand). Same file names before and after `fd63c7f` / `4a377bd` because no `src/` file changed since `b67b5a9` (only tests, CI workflow, `.gitignore`, docs, demo video and project trackers), so the content-hashed bundle is identical |
+| Live HTTP check (this document, 16:45 UTC; repeated 16:57, 18:44 and 18:53 UTC) | `index.html` → 200 (18:44 & 18:53 UTC); `assets/index-BFZkLT1z.js` → 200 (199,465 bytes, 16:58 UTC); `assets/index-C_7dRMV1.css` → 200 (4,972 bytes, 16:58 UTC); hosted video `https://glorybuilds.github.io/stellar-playbook/demo-video.mp4` → **200**, Content-Length 6,565,602, Content-Type video/mp4, ETag `"6b33fdcc-642ee2"` (18:44 & 18:53 UTC; it returned 404 at 17:30 UTC before `4a377bd` was pushed) |
 | Live `index.html` (fetched 16:58 UTC) | `<title>Constella / Stellar Commons - Learn Stellar by building</title>`, `<script type="module" src="./assets/index-BFZkLT1z.js">`, `<link rel="stylesheet" href="./assets/index-C_7dRMV1.css">`, inline SVG favicon |
-| Live browser verification (lead, in-app browser) | 5 tabs present; **Marketplace** shows **6 cards**, each with **What it is / How it was built / How to integrate / Where to reach out / Honest status**, all **Free**; zero console errors reported |
+| Live browser verification (lead, in-app browser) | 5 tabs present; **Marketplace** shows **6 cards**, each with **What it is / How it was built / How to integrate / Where to reach out / Honest status**, all **Free**; zero console errors reported. This browser pass was on the `b67b5a9` build; `4a377bd` serves the identical bundle names/sizes (no `src/` change). The evidence worker HTTP-checked `4a377bd` live but did not re-click the UI in a browser |
 
 Earlier Pages runs: 52508208177 (first deploy, `6e1be87`), 52513602095 (`672b2d8`), 52514340234 (`d06a401`), 52514618772 (`5f922be`), 52517627471 (`eed9e84`).
 
@@ -140,10 +124,10 @@ Earlier Pages runs: 52508208177 (first deploy, `6e1be87`), 52513602095 (`672b2d8
    Duration  24.67s (transform 707ms, setup 0ms, collect 33.29s, tests 817ms, environment 6ms, prepare 12.06s)
 ```
 
-- **114 / 114 passing in 8 files** in the working tree (6 renamed files = 83 tests + 2 new files = 31 tests). The same tests are committed in `fd63c7f`, where the GitHub Actions **Tests** workflow run **52568021587** completed / **success** (created 16:50:39Z, updated 16:51:15Z).
-- `README.md` and `docs/FEATURE-GUIDE.md` at `fd63c7f` still state 83 tests in 6 files — their test-count sync is pending the lead (the guide's `.test.mjs` → `.test.js` mentions were updated in `fd63c7f`).
+- **114 / 114 passing in 8 files** in the working tree (6 renamed files = 83 tests + 2 new files = 31 tests). The same tests are committed since `fd63c7f`, where the GitHub Actions **Tests** workflow run **52568021587** completed / **success** (created 16:50:39Z, updated 16:51:15Z). After the final commit `4a377bd` (no `src/` or `tests/` change since `fd63c7f`), GitHub Actions **Tests** run **52587357607** completed / **success** on `4a377bd` (created 18:36:24Z, updated 18:36:49Z) — `npm ci`, `npm test`, `npm run build`. The evidence worker did not re-run the suite locally after `4a377bd`.
+- A second fresh local run was made at **17:12:59–17:13:51 UTC**: **Test Files 8 passed (8), Tests 114 passed (114)**, duration 52.02s (recorded in `project-memory/STATE.json`).
+- `README.md` and `docs/FEATURE-GUIDE.md` are **synced and committed in `4a377bd`**: both state **114 tests in 8 files** and include the Demo video section (verified via `git show HEAD:README.md` / `HEAD:docs/FEATURE-GUIDE.md` at 18:53 UTC).
 - Earlier milestones: 74/74 in 5 files (commit `eed9e84`), 54/54 in 3 files (before judge #3).
-- A second fresh run was made right before this document was finalized (see the final report / `project-memory/STATE.json` for its timestamp and summary).
 
 Coverage by file: `constella` (identity, 5 tabs, 3 lessons, validators, explorer URL, seed data, Marketplace, docs), `constella-flows` (handle registry round trips, one-time tags, progress helpers, runner stale-token guard), `handles-registry` (registration rules, StrKey checksum rejection, resolve, reverse lookup, one-time tags), `marketplace` (6 listings, required parts, free, https-only, honest-status notes, shared CopyButton), `lessons` (lesson structure, code panels, step wiring), `seed-data` (Showcase/Opportunities integrity, no duplicates/overlap), `stellar-helpers` (Friendbot/explorer helpers vs mocked fetch: 200, already-funded, 429, 500, non-JSON, offline), `unit-state` (amount/memo validators, `beginRun`/`settleRun`).
 
@@ -184,7 +168,7 @@ Every hash below was produced by real code in this repository against Stellar **
 | 8 | Demo video recording, Lesson 1 on the **live site** (16:38 UTC; headless Chrome; see [`docs/demo/README.md`](docs/demo/README.md)) | Keypair → Friendbot → 10 XLM payment → explorer check, recorded in `demo-video.mp4` | Friendbot: `499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7`; payment: [`4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427`](https://testnet.steexp.com/tx/4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427) | Friendbot ledger **6507724**, created `2026-12-29T16:38:01Z`; payment ledger **6507729**, created `2026-12-29T16:38:26Z`, 10 XLM, source `GAVIIQRLXUJG3ZGCQHVT5CXFGOUKDZKFGVW36KWMT6ZCAS6YYPNEIVVZ` → `GCHHVJC6HJ67ZCAHDU5KIWTHPX2Q7WEFMHCZ6UPGZRI3B4K54IHSNIG0`. **Both independently re-confirmed on Horizon testnet by the evidence worker at 17:49 UTC: `successful: true`, matching ledgers and timestamps.** |
 
 Notes on hashes:
-- Rows 1–3 and 5–7 are the rows of the README evidence table (which at `b67b5a9` / `fd63c7f` contains 20 full 64-hex hash occurrences covering 12 distinct hashes: the 10 above plus the Friendbot hashes in rows 1 and 4). Row 4's two Lesson 3 funding hashes (`b6cf2678…`, `83e6d8c5…`) were supplied by the lead from the same 12:23 UTC run and are listed here in full; they are not in the README table. Row 8's two hashes and the tx hash shown in the video are documented in `docs/demo/README.md` and were re-checked on Horizon by the evidence worker at 17:49 UTC. That is **16 distinct full hashes** in this document, all taken from the README, the lead's verified records, or `docs/demo/README.md` — none invented.
+- Rows 1–3 and 5–7 are the rows of the README evidence table (which at `b67b5a9` / `fd63c7f` contains 20 full 64-hex hash occurrences covering 12 distinct hashes: the 10 above plus the Friendbot hashes in rows 1 and 4). Row 4's two Lesson 3 funding hashes (`b6cf2678…`, `83e6d8c5…`) were supplied by the lead from the same 12:23 UTC run and are listed here in full; they are not in the README table. Row 8's two hashes and the tx hash shown in the video are documented in `docs/demo/README.md` and were re-checked on Horizon by the evidence worker at 17:49 UTC. That is **16 distinct full hashes** in this document, all taken from the README, the lead's verified records, or `docs/demo/README.md` — none invented. A 64-hex hash check at 18:53 UTC found **16 distinct hashes in `DONE.md` and 12 in `SUBMISSION.md`, 0 unknown**.
 - A judge's automated probe during blind judging funded the `stella` demo seed address with testnet XLM. The seed secret key was discarded at generation, so nobody can sign for it and the funds are unrecoverable — the UI and README say so. That probe is not our evidence and is not listed as a hash here.
 - The transactions shown in `docs/tour/onboarding.html` screenshots are the 12:23 UTC run: Lesson 1 payment `0e820432…d01f51e60` (ledger 6504660) and Lesson 3 memo `5f1713df…52cb72d5c` (ledger 6504670).
 - Scripts can be re-run with `node scripts/<name>.mjs` (Node 18+); they overwrite their own log in `scripts/evidence*.txt`.
@@ -198,7 +182,7 @@ Requirements: **Node 18+**, a modern browser. No API keys, no database, no serve
 ```bash
 npm install
 npm run dev      # Vite dev server, default http://localhost:5173
-npm test         # vitest suite — 114 tests in 8 files at HEAD fd63c7f / in the working tree (was 83 in 6 at b67b5a9)
+npm test         # vitest suite — 114 tests in 8 files at HEAD 4a377bd and in the working tree (was 83 in 6 at b67b5a9)
 npx vitest run   # the same run with per-file output
 npm run build    # production bundle in dist/
 npm run preview  # serve the production build locally
@@ -224,34 +208,35 @@ npm run preview  # serve the production build locally
 
 | Artifact | Path | Verified facts |
 |---|---|---|
-| README | [`README.md`](README.md) | Live + source links, real-vs-demo section, evidence table, repo map. At commit `fd63c7f`: 83 tests in 6 files, video "not built". **Working tree (uncommitted, seen 17:30 UTC):** 114 tests in 8 files, Demo video section (`demo-video.mp4` + Pages-hosted URL), links to `DONE.md`/`SUBMISSION.md`, CI note |
-| Feature guide | [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) | Written from the shipped build: 5 tabs + Home, 3 lessons with inputs/limits, Showcase 8, Marketplace 6, Opportunities 8, Verified Handles 4 modes + honest limits, run instructions, known limits table, guided-tour section (9 slides, 32 callouts). `.test.js` mentions updated in `fd63c7f`; working tree (uncommitted) updates counts to 114 tests in 8 files |
+| README | [`README.md`](README.md) | Live + source links, real-vs-demo section, evidence table, repo map. **Committed at `4a377bd`:** 114 tests in 8 files, **Demo video** section (`demo-video.mp4` + hosted Pages URL <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4>, poster, storyboard, recording notes), links to `DONE.md`/`SUBMISSION.md`, CI note (verified 18:53 UTC) |
+| Feature guide | [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) | Written from the shipped build: 5 tabs + Home, 3 lessons with inputs/limits, Showcase 8, Marketplace 6, Opportunities 8, Verified Handles 4 modes + honest limits, run instructions, known limits table, guided-tour section (9 slides, 32 callouts). **Committed at `4a377bd`:** 114 tests in 8 files and Demo video section with hosted Pages URL (verified 18:53 UTC) |
 | Guided tour | [`docs/tour/onboarding.html`](docs/tour/onboarding.html) | Single self-contained file, **1,287,162 bytes**; **9 slides** (`<section class="step">` × 9), **32 numbered callouts**, **9 embedded data-URI screenshots**; **0** external `src`/`href` URLs; no `fetch`, `localStorage`, `XMLHttpRequest` or `<form>` (re-counted 16:45 UTC); opens by double-click; ←/→/Home/End/buttons/dots |
-| Screenshots | [`docs/screenshots/`](docs/screenshots/) | `home.jpg`, `lesson1-payment.jpg`, `lesson3-memo.jpg` (batch 2, recaptured from the production build ~12:23 UTC after the rename/Marketplace); plus untracked `live-verify-{home,learn,marketplace,handles}.png` captured from the live site by the lead |
+| Screenshots | [`docs/screenshots/`](docs/screenshots/) | `home.jpg`, `lesson1-payment.jpg`, `lesson3-memo.jpg` (batch 2, recaptured from the production build ~12:23 UTC after the rename/Marketplace); plus `live-verify-{home,learn,marketplace,handles}.png` captured from the live site by the lead and **committed in `4a377bd`** |
 | License | [`LICENSE`](LICENSE) | MIT, "Copyright (c) 2026 Constella / Stellar Commons contributors" |
-| Submission text | [`SUBMISSION.md`](SUBMISSION.md) | DoraHacks BUIDL submission copy, evidence table, and submitted/remaining checklist |
-| Completion snapshot | [`project-memory/STATE.json`](project-memory/STATE.json) | Machine-readable state: commit, live URL, Pages run, tests, video, submission, done, pending |
+| Submission text | [`SUBMISSION.md`](SUBMISSION.md) | DoraHacks BUIDL submission copy, evidence table, and submitted/remaining checklist (committed in `4a377bd`; submission PENDING) |
+| Completion snapshot | [`project-memory/STATE.json`](project-memory/STATE.json) | Machine-readable state: commit, live URL, Pages run, tests, video, submission, done, pending (committed in `4a377bd`; refreshed 18:58 UTC) |
+| Demo recording notes | [`docs/demo/README.md`](docs/demo/README.md) | Video worker's provenance, exact recording command, ffprobe output, 19-scene list, frames inspected, and the two real testnet hashes shown in the video (13,789 bytes; committed in `4a377bd`; one uncommitted one-line wording edit in the working tree at 18:49 UTC) |
 
 ### Demo video
 
-[`demo-video.mp4`](demo-video.mp4) exists in the repository root (**untracked at 16:57 UTC** — not committed/pushed yet):
+[`demo-video.mp4`](demo-video.mp4) exists in the repository root and is **committed in `4a377bd`**; the hosted copy is live at <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4> (**HTTP 200**, verified 18:44 and 18:53 UTC):
 
 | Property | Value | Source |
 |---|---|---|
 | Format | MP4, H.264 video 1920×1080 + AAC audio, duration **163.21 s** | `ffprobe` on the file (evidence worker, 16:49 UTC) |
-| Size | 6,565,602 bytes (6.6 MB) | file on disk |
-| Recording | Real, unedited screenshots of the live site captured in a headless Chrome session on 2026-12-29 17:36–17:48 local time (16:36–16:48 UTC); 30 fps, 19 scenes (intro + 17 steps + outro), all 19 narrated with Windows SAPI voice "Zira"; storyboard at [`docs/demo/storyboard.json`](docs/demo/storyboard.json) (4,997 bytes) | recording worker, reported via lead; verified in [`docs/demo/README.md`](docs/demo/README.md) (13,789 bytes, present at 17:47 UTC); evidence worker's ffprobe matches |
-| Frame verification / tx hash shown in the video | **Verified by the video worker** in [`docs/demo/README.md`](docs/demo/README.md): frame 14 of 19 shows Lesson 1 step 3 — payment tx `4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427`, ledger **6507729**, settled `2026-12-29T16:38:26Z`, 10 XLM; Friendbot tx `499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7`, ledger **6507724**, `2026-12-29T16:38:01Z`. **Evidence worker independently re-confirmed both on Horizon testnet at 17:49 UTC (`successful: true`, matching ledgers/timestamps).** All 17 steps logged `okay`, all 19 scenes `voice=yes`; no error state in inspected frames | `docs/demo/README.md`, Horizon API |
-| Poster | `docs/demo/poster.jpg` (207,587 bytes, 1920×1080 JPEG, frame 14 of 19 = Lesson 1 payment result; untracked at 17:50 UTC) | file on disk; `docs/demo/README.md` |
-| Pages-hosted copy | `public/demo-video.mp4` in the working tree (6,565,602 bytes, byte-identical to `demo-video.mp4` per worker: SHA-256 `36E2138E825D9B17D490086741FDB54E83A114EB514EA726D76EA8A50ABDD9D6`); the lead's uncommitted README links `https://glorybuilds.github.io/stellar-playbook/demo-video.mp4` — **HTTP 404 when checked 17:30 UTC** (works only after commit + push + Pages redeploy; `dist/` predates the copy, so it also needs the CI/lead rebuild that the Pages workflow runs on push) | HTTP HEAD check, evidence worker; `docs/demo/README.md` |
-| External public video URL (YouTube etc.) | **PENDING** — no external video-host upload exists; not invented here. If DoraHacks requires a link, either commit `public/demo-video.mp4` and wait for the Pages URL to return 200, or upload the file and record the real URL | PENDING |
+| Size | 6,565,602 bytes (6.6 MB) | file on disk; matches hosted Content-Length |
+| Recording | Real, unedited screenshots of the live site captured in a headless Chrome session on 2026-12-29 17:36–17:48 local time (16:36–16:48 UTC); 30 fps, 19 scenes (intro + 17 steps + outro), all 19 narrated with Windows SAPI voice "Zira"; storyboard at [`docs/demo/storyboard.json`](docs/demo/storyboard.json) (4,997 bytes) | recording worker, reported via lead; verified in [`docs/demo/README.md`](docs/demo/README.md) (13,789 bytes, appeared 17:47 UTC, committed in `4a377bd`); evidence worker's ffprobe matches |
+| Frame verification / tx hash shown in the video | **DONE — verified by the video worker** in [`docs/demo/README.md`](docs/demo/README.md): frame 14 of 19 shows Lesson 1 step 3 — payment tx `4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427`, ledger **6507729**, settled `2026-12-29T16:38:26Z`, 10 XLM; Friendbot tx `499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7`, ledger **6507724**, `2026-12-29T16:38:01Z`. All 17 steps logged `okay`, all 19 scenes `voice=yes`; no error state in inspected frames. **Evidence worker independently re-confirmed both on Horizon testnet at 17:49 UTC (`successful: true`, matching ledgers/timestamps).** | `docs/demo/README.md`, Horizon API |
+| Poster | `docs/demo/poster.jpg` (207,587 bytes, 1920×1080 JPEG, frame 14 of 19 = Lesson 1 payment result; committed in `4a377bd`) | file on disk; `docs/demo/README.md` |
+| Pages-hosted copy | `public/demo-video.mp4` committed in `4a377bd` (6,565,602 bytes, byte-identical to `demo-video.mp4` per worker: SHA-256 `36E2138E825D9B17D490086741FDB54E83A114EB514EA726D76EA8A50ABDD9D6`). <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4> → **HTTP 200**, Content-Length 6,565,602, Content-Type video/mp4, ETag `"6b33fdcc-642ee2"` (18:44 and 18:53 UTC; it returned HTTP 404 at 17:30 UTC before the commit/push) | HTTP HEAD checks, evidence worker; `docs/demo/README.md` |
+| External public video URL (YouTube etc.) | **Not uploaded** — no external video-host upload exists and none is needed while the GitHub Pages URL returns HTTP 200. If a later form insists on a non-GitHub host, upload the real file and record the real URL; do not invent one | Not uploaded (none needed; Pages URL 200) |
 
 ---
 
 ## 9. DoraHacks submission status
 
-- **PENDING — not yet submitted at 16:57 UTC.** No `docs/submission/` directory or `docs/submission/dorahacks-submission.json` exists yet (checked 16:57 UTC), so there is **no submission URL, no BUIDL ID and no confirmation** to report. Registration on DoraHacks is done (per lead); the BUIDL is being submitted by the agent through the signed-in browser.
-- The ready-to-paste submission text, links, tags and checklist are in [`SUBMISSION.md`](SUBMISSION.md). Once the submission confirms, record the URL/BUIDL ID there, in `project-memory/STATE.json` (`submission`) and mark P1.T12 DONE in `project-memory/CHECKLIST.md` with that evidence.
+- **PENDING — not yet submitted at 19:23 UTC.** `docs/submission/` does not exist and `docs/submission/dorahacks-submission.json` is absent (checked 18:53 and 19:23 UTC), so there is **no submission URL, no BUIDL ID and no confirmation** to report. Registration on DoraHacks is done (per lead); the BUIDL is being submitted by the agent through the signed-in browser. Everything the form needs is now live and committed (`4a377bd`): repo, live site, working video URL (HTTP 200), tour, feature guide and evidence.
+- The ready-to-paste submission text, links, tags and checklist are in [`SUBMISSION.md`](SUBMISSION.md). Once the submission confirms, record the URL/BUIDL ID there, in `project-memory/STATE.json` (`submission`) and mark P1.T12 DONE in `project-memory/CHECKLIST.md` with that evidence (Phase 1 then 15/15, overall 55%).
 
 ---
 
@@ -269,10 +254,10 @@ These are **not** in the build and are not claimed anywhere in the UI, README or
 - **Marketplace is static and free**: no paid listings, checkout, payments, escrow, accounts, search or submission form; external sibling projects are curated by hand and **not audited by us**; their links can change after 2026-12-29.
 - **Showcase and Opportunities are static link lists** verified 2026-12-29; no live data fetching and no deadline tracking.
 - **No builder ranking, campaigns, Telegram mini-app, paste-guard extension or wallet integrations.**
-- **Demo video is recorded and verified but untracked and has no live URL yet**: `docs/demo/README.md` documents the real hashes (confirmed on Horizon), but `public/demo-video.mp4` is not committed/pushed, so the Pages-hosted URL the lead added to the README returned **HTTP 404 at 17:30 UTC** (and `dist/` predates the copy, so a fresh build is needed on push); no external video-host upload exists either.
-- **Uncommitted at 17:50 UTC** (not committed/pushed): `DONE.md`, `SUBMISSION.md`, `demo-video.mp4`, `public/demo-video.mp4`, `docs/demo/` (`README.md`, `storyboard.json`, `poster.jpg`), the four `docs/screenshots/live-verify-*.png` screenshots, the refreshed `project-memory/` files, and the lead's `README.md` / `docs/FEATURE-GUIDE.md` updates (114/8 counts, Demo video section). They go into the repo only with the lead's final commit.
-- **At commit `fd63c7f`** (what the live site serves), `README.md` and `docs/FEATURE-GUIDE.md` still said 83 tests in 6 files and listed the video as not built; the working-tree sync to 114/8 is uncommitted at 17:50 UTC.
+- **Demo video has no external video-host upload**: it is recorded, committed (`4a377bd`) and hosted at the GitHub Pages URL (HTTP 200, 6,565,602 bytes, video/mp4); no YouTube/other external upload exists, and none is needed while that URL returns 200.
+- **Working tree at 18:49 UTC** had one uncommitted change: ` M docs/demo/README.md` (a video-worker one-line wording clarification of frame-09; not the evidence worker's edit). After this evidence-worker refresh (19:23 UTC), `DONE.md`, `SUBMISSION.md` and the refreshed `project-memory/` files are also uncommitted; the committed versions remain in `4a377bd`; no untracked files.
+- **Browser click-through note**: the lead's browser pass (5 tabs, Marketplace 6 cards) was on `b67b5a9`; `4a377bd` serves the identical bundle names/sizes (`assets/index-BFZkLT1z.js` + `assets/index-C_7dRMV1.css`, no `src/` change). The evidence worker HTTP-checked `4a377bd` live (index 200, hosted video 200) at 18:44 and 18:53 UTC but did not re-click the UI in a browser after the final commit.
 
 ---
 
-*Evidence worker document, written 2026-12-29 16:50–17:52 UTC from real repo state, fresh `npx vitest run` output, live HTTP, Horizon testnet and GitHub Actions API checks, `git log`, `docs/demo/README.md`, and the lead's verified run records. Where something could not be verified, it is marked PENDING or "not verified" rather than guessed.*
+*Evidence worker document, written 2026-12-29 16:50–17:52 UTC and refreshed 18:45–19:23 UTC at commit `4a377bd` from real repo state, fresh `npx vitest run` output, live HTTP, Horizon testnet and GitHub Actions API checks, `git log`, `docs/demo/README.md`, and the lead's verified run records. Where something could not be verified, it is marked PENDING or "not verified" rather than guessed.*

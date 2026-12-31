@@ -1,34 +1,44 @@
 {
-  "updated": "2026-12-29T17:33:00Z",
+  "updated": "2026-12-29T19:23:00Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2026-12-29T20:00:00Z",
-  "commit": "fd63c7f",
-  "commit_full": "fd63c7f",
-  "commit_subject": "Rename tests to .test.js for audit discovery; add constella core + flow tests (114 tests, 8 files) and CI test workflow",
-  "origin_main": "fd63c7f",
-  "commit_count": 9,
-  "live_commit": "fd63c7f",
+  "commit": "4a377bd",
+  "commit_full": "4a377bdc53717891cdfc4d7e0a54dfec84d41441",
+  "commit_subject": "Add narrated demo video (19 scenes, 163s), DONE/SUBMISSION records, live-site verification, 114 tests in README/FEATURE-GUIDE, project trackers",
+  "commit_date_utc": "2026-12-29T18:30:58Z",
+  "origin_main": "4a377bd",
+  "commit_count": 10,
+  "live_commit": "4a377bd",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
   "pages_run": {
-    "id": "52568021498",
+    "id": "52587357548",
     "name": "Deploy to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_commit": "fd63c7f",
-    "created_at": "2026-12-29T16:50:39Z",
-    "updated_at": "2026-12-29T16:51:21Z",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52568021498"
+    "head_commit": "4a377bd",
+    "created_at": "2026-12-29T18:36:24Z",
+    "updated_at": "2026-12-29T18:37:06Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357548"
   },
   "pages_run_previous": {
+    "id": "52568021498",
+    "head_commit": "fd63c7f",
+    "conclusion": "success",
+    "created_at": "2026-12-29T16:50:39Z",
+    "updated_at": "2026-12-29T16:51:21Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52568021498",
+    "note": "test rename + constella tests build"
+  },
+  "pages_run_marketplace": {
     "id": "52533840044",
     "head_commit": "b67b5a9",
     "conclusion": "success",
     "created_at": "2026-12-29T13:45:59Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52533840044",
-    "note": "Marketplace + rename build, browser-verified live (5 tabs, Marketplace 6 cards)"
+    "note": "Marketplace + rename build, browser-verified live by lead (5 tabs, Marketplace 6 cards)"
   },
   "live_bundle": {
     "js": "assets/index-BFZkLT1z.js",
@@ -44,12 +54,23 @@
       "stellar-sdk.min-BxGQKCie.js": "941.39 kB"
     },
     "live_check": {
-      "at": "2026-12-29T16:58:00Z",
+      "at": "2026-12-29T18:53:00Z",
       "index_http": 200,
-      "js_http": 200,
-      "css_http": 200,
       "title": "Constella / Stellar Commons - Learn Stellar by building",
-      "note": "bundle names identical to b67b5a9 because no src/ file changed between b67b5a9 and fd63c7f"
+      "assets_referenced": ["assets/index-BFZkLT1z.js", "assets/index-C_7dRMV1.css"],
+      "js_http_at_1658Z": 200,
+      "js_bytes_at_1658Z": 199465,
+      "css_http_at_1658Z": 200,
+      "css_bytes_at_1658Z": 4972,
+      "hosted_video": {
+        "url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+        "http": 200,
+        "bytes": 6565602,
+        "content_type": "video/mp4",
+        "etag": "\"6b33fdcc-642ee2\"",
+        "checked_at": "2026-12-29T18:53:00Z"
+      },
+      "note": "Bundle names/sizes identical across b67b5a9 -> fd63c7f -> 4a377bd because no src/ file changed; live index checked 18:44 and 18:53 UTC; video URL returned 404 at 17:30 UTC (before commit 4a377bd) and 200 at 18:44 and 18:53 UTC. Evidence worker did not re-click the UI in a browser after 4a377bd; the lead's browser pass was on b67b5a9 (same bundle)."
     }
   },
   "tests": {
@@ -79,6 +100,16 @@
     },
     "ci": {
       "workflow": "Tests",
+      "run_id": "52587357607",
+      "head_commit": "4a377bd",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T18:36:24Z",
+      "updated_at": "2026-12-29T18:36:49Z",
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357607"
+    },
+    "ci_previous": {
+      "workflow": "Tests",
       "run_id": "52568021587",
       "head_commit": "fd63c7f",
       "status": "completed",
@@ -92,18 +123,20 @@
       { "commit": "eed9e84", "passed": 74, "files": 5 },
       { "note": "before judge #3", "passed": 54, "files": 3 }
     ],
-    "docs_note": "At commit fd63c7f README.md and docs/FEATURE-GUIDE.md still state 83 tests in 6 files and list the video as not built. Lead's working-tree edits (seen 17:30 UTC, uncommitted) update both to 114 tests in 8 files, add a Demo video section (demo-video.mp4 + Pages URL), and link DONE.md and SUBMISSION.md."
+    "docs_note": "At commit 4a377bd README.md and docs/FEATURE-GUIDE.md state 114 tests in 8 files and include the Demo video section (repo file + Pages URL + poster, DONE.md/SUBMISSION.md links, CI note) — verified with git show HEAD:README.md and HEAD:docs/FEATURE-GUIDE.md at 18:53 UTC. The evidence worker did not re-run the test suite after 4a377bd because no src/ or tests/ file changed since fd63c7f; GitHub Actions Tests run 52587357607 passed on 4a377bd."
   },
   "build": {
     "command": "npm run build",
     "status": "success",
     "duration_s": 44.91,
     "run_by": "lead",
-    "note": "not re-run by the evidence worker; dist/ artifacts on disk match the live bundle"
+    "note": "local build not re-run by the evidence worker; dist/ artifacts on disk match the live bundle; GitHub Actions Tests run 52587357607 (npm ci, npm test, npm run build) and Pages run 52587357548 both succeeded on 4a377bd (which includes public/demo-video.mp4)"
   },
   "video": {
     "path": "demo-video.mp4",
     "exists": true,
+    "commit": "4a377bd",
+    "committed": true,
     "bytes": 6565602,
     "duration_s": 163.21,
     "width": 1920,
@@ -114,16 +147,24 @@
     "scenes": 19,
     "narrator": "Windows SAPI Zira",
     "recorded_from": "https://glorybuilds.github.io/stellar-playbook/",
-    "storyboard": "docs/demo/storyboard.json",
-    "poster": "docs/demo/poster.jpg (207,587 bytes, untracked at 17:31 UTC)",
-    "public_copy": "public/demo-video.mp4 (6,565,602 bytes, untracked at 17:31 UTC)",
+    "storyboard": "docs/demo/storyboard.json (4,997 bytes, committed 4a377bd)",
+    "poster": "docs/demo/poster.jpg (207,587 bytes, committed 4a377bd)",
+    "public_copy": "public/demo-video.mp4 (6,565,602 bytes, committed 4a377bd; video-worker SHA-256 36E2138E825D9B17D490086741FDB54E83A114EB514EA726D76EA8A50ABDD9D6)",
     "pages_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
     "pages_url_http_at_1730Z": 404,
-    "pages_url_note": "404 until public/ is committed, pushed and Pages redeploys; linked by the lead's uncommitted README",
-    "frame_verification": "PENDING — video worker (docs/demo/README.md not present at 17:31 UTC)",
-    "committed": false,
+    "pages_url_http_at_1853Z": 200,
+    "pages_url_bytes": 6565602,
+    "pages_url_content_type": "video/mp4",
+    "docs_report": "docs/demo/README.md (13,789 bytes, appeared 17:47 UTC, committed in 4a377bd; one uncommitted one-line wording edit in the working tree at 18:49 UTC, written by the video worker, not the evidence worker)",
+    "frame_verification": "DONE — video worker report docs/demo/README.md: 19 scenes / 17 steps, ffprobe output, frames inspected (no error state), all 17 steps logged okay, all 19 scenes voice=yes; tx hashes shown in the video: Lesson 1 payment 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729, 2026-12-29T16:38:26Z, 10 XLM) and Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724, 2026-12-29T16:38:01Z); both independently re-confirmed on Horizon testnet by the evidence worker at 17:49 UTC (successful: true, matching ledgers/timestamps)",
+    "tx_hashes": {
+      "payment": "4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427",
+      "payment_ledger": 6507729,
+      "friendbot": "499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7",
+      "friendbot_ledger": 6507724
+    },
     "external_public_url": null,
-    "status": "RECORDED from live site (untracked at 17:31 UTC); no working public URL yet (Pages URL 404 at 17:30 UTC; no external upload)"
+    "status": "RECORDED from live site; committed in 4a377bd; hosted copy at the Pages URL returns HTTP 200 (6,565,602 bytes, video/mp4), verified 18:44 and 18:53 UTC; frame verification DONE; no external video-host upload"
   },
   "submission": {
     "hackathon": "Stellar Hacks: Full Orbit (DoraHacks)",
@@ -136,11 +177,11 @@
     "buidl_id": null,
     "evidence_file": "docs/submission/dorahacks-submission.json",
     "evidence_exists": false,
-    "checked_at": "2026-12-29T17:30:31Z",
-    "note": "BUIDL being submitted by agent through signed-in browser; update on confirmation and mark P1.T12 DONE"
+    "checked_at": "2026-12-29T19:23:11Z",
+    "note": "BUIDL being submitted by agent through signed-in browser; docs/submission/ absent at 18:53 UTC; update on confirmation and mark P1.T12 DONE"
   },
   "done": [
-    "Phase 1 frontend-only MVP live at https://glorybuilds.github.io/stellar-playbook/ (commit fd63c7f)",
+    "Phase 1 frontend-only MVP live at https://glorybuilds.github.io/stellar-playbook/ (commit 4a377bd, Pages run 52587357548 success)",
     "App shell + Home: 5 tabs (Learn, Showcase, Marketplace, Verified Handles, Opportunities), brand button returns Home",
     "Learn (Stellar Playbook): Lesson 1 first payment (4 steps), Lesson 2 issue your own asset (5 steps), Lesson 3 pay with a memo (4 steps, editable amount+memo) with real testnet transactions and Show me the code",
     "Runner safeguards: re-run invalidates later steps, run-token stale-result guard, Start over, localStorage completion marks only",
@@ -150,29 +191,28 @@
     "Verified Handles: client-side SEP-2-shaped demo (register, resolve, reverse verify, one-time tag) with full StrKey checksum validation, honest self-declared/no-signature disclaimers",
     "Accessibility: ARIA tabs + arrow keys, aria-current, h1 per page, aria-live copy announcements, focus-visible",
     "Rename to Constella / Stellar Commons across UI, README, docs, tour, metadata (Stellar Playbook = Learn section only)",
-    "Docs: README.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (9 slides, 32 callouts, 9 embedded data-URI screenshots, 0 external refs, no side effects, 1,287,162 bytes), docs/screenshots/*.jpg batch 2, LICENSE MIT 'Constella / Stellar Commons contributors'",
-    "Lead's uncommitted working-tree edits to README.md + docs/FEATURE-GUIDE.md (seen 17:30 UTC): test counts 114 in 8 files, Demo video section, DONE.md/SUBMISSION.md links, CI note",
-    "Tests: 114/114 pass in 8 files (vitest, 16:47:39 UTC; confirmation 17:12:59 UTC); 6 files renamed to .test.js; tests/constella.test.js (15) + tests/constella-flows.test.js (16) added",
-    "CI: GitHub Actions Tests run 52568021587 completed/success on fd63c7f",
-    "Deploy: GitHub Pages run 52568021498 completed/success on fd63c7f; live HTTP 200 re-checked 16:58 UTC",
-    "Demo video recorded: demo-video.mp4, 1920x1080 H.264+AAC, 163.21 s, 6,565,602 bytes, recorded from live site; storyboard docs/demo/storyboard.json",
-    "Completion evidence docs: DONE.md, SUBMISSION.md, project-memory/STATE.json, project-memory/QUEUE.md (written 16:50-17:15 UTC; untracked until lead commits)",
-    "Real testnet evidence: 14 distinct full transaction hashes recorded (README table 12 distinct + 2 Lesson 3 funding txs from the 12:23 UTC run), all testnet only",
-    "Tracker refresh: CHECKLIST, PROGRESS, STATUS.json, ROADMAP, AUDIT, SESSION_LOG, HUMAN-TASKS, BACKLOG (append), STATE.json, QUEUE.md reflect HEAD fd63c7f / 114 tests"
+    "Docs: README.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (9 slides, 32 callouts, 9 embedded data-URI screenshots, 0 external refs, no side effects, 1,287,162 bytes), docs/screenshots/*.jpg batch 2 + live-verify-*.png, LICENSE MIT 'Constella / Stellar Commons contributors'",
+    "README.md + docs/FEATURE-GUIDE.md synced and committed in 4a377bd: 114 tests in 8 files, Demo video section (repo file + Pages URL + poster), DONE.md/SUBMISSION.md links, CI note",
+    "Tests: 114/114 pass in 8 files (vitest, 16:47:39 UTC; confirmation 17:12:59 UTC); 6 files renamed to .test.js; tests/constella.test.js (15) + tests/constella-flows.test.js (16) added; no src/ or tests/ change after fd63c7f",
+    "CI: GitHub Actions Tests run 52587357607 completed/success on 4a377bd (18:36:24–18:36:49Z); earlier run 52568021587 success on fd63c7f",
+    "Deploy: GitHub Pages run 52587357548 completed/success on 4a377bd (18:36:24–18:37:06Z); live HTTP 200 re-checked 18:44 and 18:53 UTC; index title and bundle names unchanged",
+    "Demo video recorded and committed in 4a377bd: demo-video.mp4, 1920x1080 H.264+AAC, 163.21 s, 6,565,602 bytes, 30 fps, 19 scenes, SAPI Zira, recorded from live site; storyboard docs/demo/storyboard.json; poster docs/demo/poster.jpg; public/demo-video.mp4 copy; hosted Pages URL 200 (video/mp4, 6,565,602 bytes) verified 18:44 and 18:53 UTC",
+    "Demo video frame verification DONE per docs/demo/README.md (13,789 bytes, committed 4a377bd): 19 scenes, 17 steps, frames inspected, tx hashes 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729) + Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724), both re-confirmed on Horizon testnet by evidence worker at 17:49 UTC",
+    "Completion evidence committed in 4a377bd (23 files changed): DONE.md, SUBMISSION.md, demo-video.mp4, public/demo-video.mp4, docs/demo/{README.md,storyboard.json,poster.jpg}, docs/screenshots/live-verify-{home,learn,marketplace,handles}.png, README/FEATURE-GUIDE updates, project-memory/{STATE.json,STATUS.json,QUEUE.md,CHECKLIST,PROGRESS,ROADMAP,AUDIT,SESSION_LOG,HUMAN-TASKS,BACKLOG}",
+    "Real testnet evidence: 16 distinct full transaction hashes in DONE.md (12 distinct README table + 2 Lesson 3 funding txs + 2 demo-video recording txs), all testnet only; no unknown 64-hex hashes in DONE.md or SUBMISSION.md (re-checked 18:53 UTC); the two video hashes re-confirmed on Horizon 17:49 UTC",
+    "Tracker refresh: CHECKLIST, PROGRESS, STATUS.json, ROADMAP, AUDIT, SESSION_LOG, HUMAN-TASKS, STATE.json, QUEUE.md reflect HEAD 4a377bd / Pages run 52587357548 / 114 tests / hosted video 200 (updated 19:23 UTC)"
   ],
   "pending": [
-    "DoraHacks BUIDL submission (P1.T12) — in progress by agent via signed-in browser; no submission URL/BUIDL ID yet; docs/submission/dorahacks-submission.json absent at 17:30 UTC",
-    "Demo video public URL — recorded and in repo root + public/demo-video.mp4 (both untracked at 17:31 UTC); Pages URL https://glorybuilds.github.io/stellar-playbook/demo-video.mp4 returned HTTP 404 at 17:30 UTC (needs commit + push + Pages redeploy); no external video-host upload",
-    "Demo video frame verification / tx hash shown in the video (video worker; docs/demo/README.md absent at 17:31 UTC; poster docs/demo/poster.jpg present)",
-    "Lead final commit + push of uncommitted/untracked files: DONE.md, SUBMISSION.md, STATE.json, QUEUE.md, project-memory updates, demo-video.mp4, public/demo-video.mp4, docs/demo/, docs/screenshots/live-verify-*.png, README.md + docs/FEATURE-GUIDE.md updates",
-    "README.md and docs/FEATURE-GUIDE.md: at fd63c7f they still say 83 tests in 6 files and call the video not built; working-tree edits (17:30 UTC, uncommitted) sync to 114/8 + Demo video section + DONE.md/SUBMISSION.md links — verify after the lead's commit",
+    "DoraHacks BUIDL submission (P1.T12) — in progress by agent via signed-in browser; no submission URL/BUIDL ID yet; docs/submission/ absent at 18:53 UTC; P1.T12 stays IN PROGRESS/PENDING until real evidence exists",
     "P1.T12 stays IN PROGRESS/PENDING until submission evidence exists; then mark DONE with URL/BUIDL ID and update STATE.json + STATUS.json + CHECKLIST.md + DONE.md §9 + SUBMISSION.md",
+    "Uncommitted working-tree changes at 19:23 UTC (no untracked files; HEAD = origin/main = 4a377bd): (a) docs/demo/README.md — video worker's one-line frame-09 wording clarification (seen 18:49 UTC; not the evidence worker's file); (b) evidence worker's 18:58-19:23 UTC refresh of DONE.md, SUBMISSION.md and project-memory/{AUDIT,CHECKLIST,HUMAN-TASKS,PROGRESS,QUEUE,ROADMAP,SESSION_LOG,STATE.json,STATUS.json} to reflect 4a377bd, Pages run 52587357548, hosted video 200, README/guide sync, frame verification DONE. Lead to commit or discard as desired; no commit made by evidence worker.",
     "Phase 2/3 NOT SHIPPED: deployed contract of our own / Soroban contract lesson, full Build-on-Stellar workspace (projects/issues/bounties), community-taught classes and events, groups/DMs, real SEP-2 federation server + stellar.toml + wallet ownership proof, editable in-browser code, paid/escrowed marketplace, accounts/sign-in, backend, builder ranking, campaigns, wallet integrations, Telegram mini-app, paste-guard extension"
   ],
   "honest_labelling": {
     "verified_handles": "client-side localStorage demo; not on-chain; self-declared; no wallet signature checked",
     "marketplace": "free static informational listings linking to sibling repos; not audited by us; no payments/escrow/accounts",
-    "testnet_only": true
+    "testnet_only": true,
+    "browser_ui_check": "lead's 5-tab / Marketplace 6-card browser pass was on b67b5a9; bundle names/sizes unchanged in 4a377bd; evidence worker HTTP-checked 4a377bd live index + hosted video but did not re-click the UI in a browser"
   },
   "phase1": { "done": 14, "total": 15, "overall_pct": 51, "blocked_or_pending": ["P1.T12"] },
   "files_owned_by_evidence_worker": [
