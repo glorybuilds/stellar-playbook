@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-31T11:45:00Z",
+  "updated": "2026-12-31T17:12:00Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_extended": true,
-  "commit": "137d2bb",
-  "commit_full": "137d2bbff6e186e7a7d153444e830a50dbb262bd",
-  "commit_subject": "Submit DoraHacks Build 57727 (app 63488, Stellar Hacks: Full Orbit); mark P1.T12 DONE, Phase 1 15/15; add submission proof JSON and Phase 1.5 roadmap",
-  "commit_date_utc": "2026-12-31T11:19:45Z",
-  "origin_main": "137d2bb",
-  "commit_count": 12,
-  "live_commit": "4a377bd",
+  "commit": "08ff559",
+  "commit_full": "08ff559f8ad5032015f00f5d9e8ba16860848468",
+  "commit_subject": "Evidence refresh 11:45Z: update STATE.json HEAD/checks, QUEUE.md header; Phase 1 complete, DoraHacks DONE, video 200 verified",
+  "commit_date_utc": "2026-12-31T11:52:06Z",
+  "origin_main": "08ff559",
+  "commit_count": 13,
+  "live_commit": "08ff559",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
   "pages_run": {
-    "id": "52587357548",
+    "id": "52960407775",
     "name": "Deploy to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_commit": "4a377bd",
-    "created_at": "2026-12-29T18:36:24Z",
-    "updated_at": "2026-12-29T18:37:06Z",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357548"
+    "head_commit": "08ff559",
+    "created_at": "2026-12-31T11:58:04Z",
+    "updated_at": "2026-12-31T11:58:45Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52960407775"
   },
   "pages_run_previous": {
     "id": "52568021498",
@@ -59,7 +59,10 @@
       "at": "2026-12-29T18:53:00Z",
       "index_http": 200,
       "title": "Constella / Stellar Commons - Learn Stellar by building",
-      "assets_referenced": ["assets/index-BFZkLT1z.js", "assets/index-C_7dRMV1.css"],
+      "assets_referenced": [
+        "assets/index-BFZkLT1z.js",
+        "assets/index-C_7dRMV1.css"
+      ],
       "js_http_at_1658Z": 200,
       "js_bytes_at_1658Z": 199465,
       "css_http_at_1658Z": 200,
@@ -72,7 +75,17 @@
         "etag": "\"6b33fdcc-642ee2\"",
         "checked_at": "2026-12-29T18:53:00Z"
       },
-      "note": "Bundle names/sizes identical across b67b5a9 -> fd63c7f -> 4a377bd because no src/ file changed; live index checked 18:44 and 18:53 UTC; video URL returned 404 at 17:30 UTC (before commit 4a377bd) and 200 at 18:44 and 18:53 UTC. Evidence worker did not re-click the UI in a browser after 4a377bd; the lead's browser pass was on b67b5a9 (same bundle)."
+      "note": "Bundle names/sizes identical across b67b5a9 -> fd63c7f -> 4a377bd because no src/ file changed; live index checked 18:44 and 18:53 UTC; video URL returned 404 at 17:30 UTC (before commit 4a377bd) and 200 at 18:44 and 18:53 UTC. Evidence worker did not re-click the UI in a browser after 4a377bd; the lead's browser pass was on b67b5a9 (same bundle).",
+      "at_20261231T1701Z": {
+        "at": "2026-12-31T17:01:00Z",
+        "index_http": 200,
+        "hosted_video_http": 200,
+        "hosted_video_bytes": 6565602,
+        "hosted_video_content_type": "video/mp4",
+        "dorahacks_build_page_http": 200,
+        "dorahacks_build_page_bytes": 271994,
+        "note": "Pages run 52960407775 deployed 08ff559; bundle files identical to 4a377bd (no src/ change since b67b5a9)"
+      }
     }
   },
   "tests": {
@@ -102,13 +115,13 @@
     },
     "ci": {
       "workflow": "Tests",
-      "run_id": "52587357607",
-      "head_commit": "4a377bd",
+      "run_id": "52960407658",
+      "head_commit": "08ff559",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-12-29T18:36:24Z",
-      "updated_at": "2026-12-29T18:36:49Z",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357607"
+      "created_at": "2026-12-31T11:58:04Z",
+      "updated_at": "2026-12-31T11:58:25Z",
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52960407658"
     },
     "ci_previous": {
       "workflow": "Tests",
@@ -121,11 +134,41 @@
       "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52568021587"
     },
     "previous_milestones": [
-      { "commit": "b67b5a9", "passed": 83, "files": 6 },
-      { "commit": "eed9e84", "passed": 74, "files": 5 },
-      { "note": "before judge #3", "passed": 54, "files": 3 }
+      {
+        "commit": "b67b5a9",
+        "passed": 83,
+        "files": 6
+      },
+      {
+        "commit": "eed9e84",
+        "passed": 74,
+        "files": 5
+      },
+      {
+        "note": "before judge #3",
+        "passed": 54,
+        "files": 3
+      }
     ],
-    "docs_note": "At commit 4a377bd README.md and docs/FEATURE-GUIDE.md state 114 tests in 8 files and include the Demo video section (repo file + Pages URL + poster, DONE.md/SUBMISSION.md links, CI note) — verified with git show HEAD:README.md and HEAD:docs/FEATURE-GUIDE.md at 18:53 UTC. The evidence worker did not re-run the test suite after 4a377bd because no src/ or tests/ file changed since fd63c7f; GitHub Actions Tests run 52587357607 passed on 4a377bd."
+    "docs_note": "README.md and docs/FEATURE-GUIDE.md state 114 tests in 8 files (committed 4a377bd). Commits 98dd931, 137d2bb, 08ff559 changed docs/trackers only; GitHub Actions Tests runs 52960407658 (08ff559) and 52955301912 (137d2bb) succeeded. No local re-run after 2026-12-29.",
+    "ci_4a377bd": {
+      "workflow": "Tests",
+      "run_id": "52587357607",
+      "head_commit": "4a377bd",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T18:36:24Z",
+      "updated_at": "2026-12-29T18:36:49Z",
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357607"
+    },
+    "ci_137d2bb": {
+      "workflow": "Tests",
+      "run_id": "52955301912",
+      "head_commit": "137d2bb",
+      "conclusion": "success",
+      "created_at": "2026-12-31T11:20:12Z",
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52955301912"
+    }
   },
   "build": {
     "command": "npm run build",
@@ -166,7 +209,9 @@
       "friendbot_ledger": 6507724
     },
     "external_public_url": null,
-    "status": "RECORDED from live site; committed in 4a377bd; hosted copy at the Pages URL returns HTTP 200 (6,565,602 bytes, video/mp4), verified 18:44 and 18:53 UTC; frame verification DONE; no external video-host upload"
+    "status": "RECORDED from live site; committed in 4a377bd; hosted copy at the Pages URL returns HTTP 200 (6,565,602 bytes, video/mp4), verified 18:44 and 18:53 UTC; frame verification DONE; no external video-host upload",
+    "pages_url_http_at_20261231T1701Z": 200,
+    "pages_url_bytes_20261231T1701Z": 6565602
   },
   "submission": {
     "hackathon": "Stellar Hacks: Full Orbit (DoraHacks)",
@@ -184,9 +229,34 @@
     "repo_url_in_submission": "https://github.com/glorybuilds/stellar-playbook",
     "evidence_file": "docs/submission/dorahacks-submission.json",
     "evidence_exists": true,
-    "checked_at": "2026-12-31T11:45:00Z",
-    "checked_at_note": "Verified repo in sync at 11:45 UTC; video URL still HTTP 200 at 11:45 UTC with ETag 6b363a90. Screenshot pending due to relay instability but API evidence complete (POST /api/v1/hub/buidls/v2 → 200 id 57727, POST /api/v1/hub/hackathons/2507/publish-buidl → 200 success, GET /api/v1/hub/hackathons/2507/buidls/me lists 57727 with status 4). Build 57727 confirmed visible at https://dorahacks.io/build/57727 via browser tab 6562063 in constella-proof group.",
-    "last_verified_at": "2026-12-31T11:45:00Z"
+    "checked_at": "2026-12-31T17:12:00Z",
+    "checked_at_note": "Public hackathon builds list re-verified anonymously at 17:02 UTC (row id 63488 / buidl 57727 / status 4 / submit_time 1798713287 = 10:34:47Z); build API 200; build page 200 (271,994 bytes). Screenshot still pending: shared Chrome relay navigate timed out 17:04-17:07 UTC and headless Edge hit DoraHacks' human check.",
+    "last_verified_at": "2026-12-31T17:12:00Z",
+    "submitted_at_utc": "2026-12-31T10:34:47Z",
+    "submit_time_epoch": 1798713287,
+    "build_created_utc": "2026-12-31T10:32:36Z",
+    "public_reverification": {
+      "at": "2026-12-31T17:02:00Z",
+      "method": "anonymous HTTP GET, no cookies",
+      "hackathon_builds_list_url": "https://dorahacks.io/api/v1/hub/hackathons/2507/buidls?page=1&page_size=500",
+      "count": 2075,
+      "row": {
+        "id": 63488,
+        "buidl_id": 57727,
+        "name": "Constella / Stellar Commons",
+        "status": 4,
+        "tracks": [
+          {
+            "id": 4848,
+            "name": "Default Track"
+          }
+        ],
+        "submit_time": 1798713287
+      },
+      "build_api_http": 200,
+      "build_page_http": 200,
+      "build_page_bytes": 271994
+    }
   },
   "done": [
     "Phase 1 frontend-only MVP live at https://glorybuilds.github.io/stellar-playbook/ (commit 4a377bd, Pages run 52587357548 success)",
@@ -210,10 +280,12 @@
     "Real testnet evidence: 16 distinct full transaction hashes in DONE.md (12 distinct README table + 2 Lesson 3 funding txs + 2 demo-video recording txs), all testnet only; no unknown 64-hex hashes in DONE.md or SUBMISSION.md (re-checked 18:53 UTC); the two video hashes re-confirmed on Horizon 17:49 UTC",
     "Tracker refresh: CHECKLIST, PROGRESS, STATUS.json, ROADMAP, AUDIT, SESSION_LOG, HUMAN-TASKS, STATE.json, QUEUE.md reflect HEAD 4a377bd / Pages run 52587357548 / 114 tests / hosted video 200 (updated 19:23 UTC)",
     "DoraHacks BUIDL submitted (P1.T12 DONE): Build 57727 at https://dorahacks.io/build/57727, application id 63488 in Stellar Hacks: Full Orbit (hackathon 2507), submitted 2026-12-31 ~10:33 UTC; links include repo, live site and hosted demo video; proof in docs/submission/dorahacks-submission.json; evidence commit 98dd931 pushed to origin/main",
-    "Phase 1 = 15/15 DONE (100%); overall 55% (Phase 1 of 3)"
+    "Phase 1 = 15/15 DONE (100%); overall 55% (Phase 1 of 3)",
+    "Submitted-time correction and anonymous public DoraHacks re-verification (2026-12-31 17:02 UTC): public hackathon 2507 builds list count 2,075 includes application 63488 / Build 57727 (status 4, Default Track 4848, submit_time 1798713287 = 2026-12-31T10:34:47Z); build API HTTP 200; https://dorahacks.io/build/57727 HTTP 200 (271,994 bytes)",
+    "Docs/tracker commits 98dd931, 137d2bb, 08ff559 pushed; Pages run 52960407775 success on 08ff559 and Tests run 52960407658 success on 08ff559 (2026-12-31 11:58 UTC); doc refresh 17:12 UTC records exact submit time and public verification"
   ],
   "pending": [
-    "Screenshot of the DoraHacks build/submission page under docs/submission/ — pending because the shared Chrome browse extension stopped answering after the API submission; the API responses recorded in docs/submission/dorahacks-submission.json are the direct evidence",
+    "Screenshot of the DoraHacks build/submission page under docs/submission/ - pending: shared Chrome relay navigate timed out at 2026-12-31 17:04-17:07 UTC and headless Edge hit DoraHacks' 'confirm you are human' bot check; API + public listing evidence recorded in docs/submission/dorahacks-submission.json",
     "Deadline extended: DoraHacks API timeline_end 1798822800 = 2027-01-01T17:00:00Z (was 2026-12-29T20:00:00Z). Post-submission work before the new deadline: refresh demo-video.mp4 to cover every section (Learn/Stellar Playbook, Showcase, Marketplace, Verified Handles, Opportunities, Home); add judge-visible evidence/working-now enhancements as new numbered roadmap items; run fresh tests + blind judges; keep origin/main and Pages on latest and the tree clean",
     "Phase 2/3 NOT SHIPPED: deployed contract of our own / Soroban contract lesson, full Build-on-Stellar workspace (projects/issues/bounties), community-taught classes and events, groups/DMs, real SEP-2 federation server + stellar.toml + wallet ownership proof, editable in-browser code, paid/escrowed marketplace, accounts/sign-in, backend, builder ranking, campaigns, wallet integrations, Telegram mini-app, paste-guard extension"
   ],
@@ -223,7 +295,12 @@
     "testnet_only": true,
     "browser_ui_check": "lead's 5-tab / Marketplace 6-card browser pass was on b67b5a9; bundle names/sizes unchanged in 4a377bd; evidence worker HTTP-checked 4a377bd live index + hosted video but did not re-click the UI in a browser"
   },
-  "phase1": { "done": 15, "total": 15, "overall_pct": 55, "blocked_or_pending": [] },
+  "phase1": {
+    "done": 15,
+    "total": 15,
+    "overall_pct": 55,
+    "blocked_or_pending": []
+  },
   "files_owned_by_evidence_worker": [
     "DONE.md",
     "SUBMISSION.md",
@@ -237,5 +314,17 @@
     "project-memory/BACKLOG.md",
     "project-memory/STATE.json",
     "project-memory/QUEUE.md"
-  ]
+  ],
+  "commit_note": "13 commits at 08ff559 (= origin/main before this doc-only refresh). Code/live bundle commit remains 4a377bd.",
+  "live_bundle_commit": "4a377bd",
+  "pages_run_4a377bd": {
+    "id": "52587357548",
+    "name": "Deploy to GitHub Pages",
+    "status": "completed",
+    "conclusion": "success",
+    "head_commit": "4a377bd",
+    "created_at": "2026-12-29T18:36:24Z",
+    "updated_at": "2026-12-29T18:37:06Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357548"
+  }
 }

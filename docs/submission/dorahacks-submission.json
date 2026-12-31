@@ -54,17 +54,22 @@
     "buidl_id": 57727,
     "status_code": 4,
     "tracks": [
-      { "id": 4848, "name": "Default Track" }
+      {
+        "id": 4848,
+        "name": "Default Track"
+      }
     ],
     "answer": "[]",
     "bounty_ids": [],
     "how_submitted": "POST /api/v1/hub/hackathons/2507/publish-buidl with body {\"buidl_id\":57727,\"answer\":\"[]\",\"bounty_ids\":[],\"track_ids\":[4848]} from the signed-in dorahacks.io tab. Response: HTTP 200 {\"success\":true,\"msg\":\"\",\"result\":{\"id\":63488,\"buidl\":{\"id\":57727,...}}}.",
     "confirmed_by": "GET /api/v1/hub/hackathons/2507/buidls/me returned the row {id:63488, buidl.id:57727, name:'Constella / Stellar Commons', status:4, tracks:[{id:4848,name:'Default Track'}]} at 2026-12-31 10:3x UTC, alongside the account's two earlier submissions (OrbitPay 57508/63276 and Proofgate 55387/61205, both status 4).",
-    "status_note": "status_code 4 is the same value the API returns for this account's two previously submitted builds; review_status 1 on the build is the same value as the earlier OrbitPay build. No public-approval claim is made."
+    "status_note": "status_code 4 is the same value the API returns for this account's two previously submitted builds; review_status 1 on the build is the same value as the earlier OrbitPay build. No public-approval claim is made.",
+    "submit_time_epoch": 1798713287,
+    "submit_time_utc": "2026-12-31T10:34:47Z",
+    "submit_time_source": "public GET /api/v1/hub/hackathons/2507/buidls?page=1&page_size=500 returned application id 63488 with submit_time 1798713287"
   },
   "submitted": true,
-  "submitted_at_approx_utc": "2026-12-31T10:33:00Z",
-  "checked_at_utc": "2026-12-31T10:40:00Z",
+  "checked_at_utc": "2026-12-31T17:12:00Z",
   "evidence": {
     "api_observations": [
       "POST /api/v1/hub/buidls/v2 -> HTTP 200, id 57727, created 2026-12-31T18:32:36 platform time",
@@ -73,9 +78,63 @@
       "GET /api/v1/hub/buidls/57727 -> HTTP 200: name, vision, description (2063 chars), links (repo, live, video), github_url, demo_url, demo_video_url, telegram_username, discord, is_private false, review_status 1"
     ],
     "screenshots": [],
-    "screenshot_note": "Screenshot pending: the shared Chrome browse extension stopped answering after the submission (ERR_PROXY_CONNECTION_FAILED / tab not responding) while several other sessions were driving the same browser. The API responses above are the direct evidence; a screenshot will be added if the browser recovers before the deadline."
+    "screenshot_note": "Screenshot pending. The shared Chrome browse extension timed out on navigate at 17:04-17:07 UTC (other sessions were using the same browser); a separate headless Edge render at 17:08 UTC landed on DoraHacks' 'Let's confirm you are human' bot check, which is not proof and was deleted. The API responses above are the direct evidence; a screenshot will be added only if the real page can be captured.",
+    "public_reverification": [
+      "2026-12-31 17:02 UTC anonymous GET /api/v1/hub/hackathons/2507/buidls?page=1&page_size=500 -> HTTP 200, count 2075, row id 63488 / buidl.id 57727 / status 4 / Default Track 4848 / submit_time 1798713287 (= 2026-12-31T10:34:47Z)",
+      "2026-12-31 17:02 UTC anonymous GET /api/v1/hub/buidls/57727 -> HTTP 200, review_status 1, is_private false, repo + live + video links present",
+      "2026-12-31 17:01 UTC GET https://dorahacks.io/build/57727 -> HTTP 200, 271,994 bytes, title 'Constella / Stellar Commons | Buidls | DoraHacks'"
+    ]
   },
   "project_repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
-  "video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
+  "video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+  "build_created_utc": "2026-12-31T10:32:36Z",
+  "submitted_at_utc": "2026-12-31T10:34:47Z",
+  "submit_time_epoch": 1798713287,
+  "public_reverification": {
+    "checked_at_utc": "2026-12-31T17:02:00Z",
+    "method": "anonymous HTTP GETs without cookies (no login used)",
+    "hackathon_builds_list": {
+      "url": "https://dorahacks.io/api/v1/hub/hackathons/2507/buidls?page=1&page_size=500",
+      "http": 200,
+      "count": 2075,
+      "row": {
+        "id": 63488,
+        "buidl.id": 57727,
+        "buidl.name": "Constella / Stellar Commons",
+        "status": 4,
+        "tracks": [
+          {
+            "id": 4848,
+            "name": "Default Track"
+          }
+        ],
+        "bounties": [],
+        "answer": null,
+        "submit_time": 1798713287
+      }
+    },
+    "build_api": {
+      "url": "https://dorahacks.io/api/v1/hub/buidls/57727",
+      "http": 200,
+      "name": "Constella / Stellar Commons",
+      "review_status": 1,
+      "is_private": false,
+      "github_url": "https://github.com/glorybuilds/stellar-playbook",
+      "demo_url": "https://glorybuilds.github.io/stellar-playbook/",
+      "demo_video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+      "links": [
+        "https://github.com/glorybuilds/stellar-playbook",
+        "https://glorybuilds.github.io/stellar-playbook/",
+        "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
+      ],
+      "team_description": "Constella / Stellar Commons is built by the glorybuilds team (GitHub: glorybuilds). Everything is public, open source, and runnable by judges with npm install and npm run dev."
+    },
+    "build_page_html": {
+      "url": "https://dorahacks.io/build/57727",
+      "http": 200,
+      "bytes": 271994,
+      "title": "Constella / Stellar Commons | Buidls | DoraHacks"
+    }
+  }
 }
