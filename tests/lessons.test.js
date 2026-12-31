@@ -9,6 +9,7 @@ import { LESSONS } from '../src/lesson/lessons.js'
 import { lesson1 } from '../src/lesson/lesson1.js'
 import { lesson2, ASSET_CODE } from '../src/lesson/lesson2.js'
 import { lesson3 } from '../src/lesson/lesson3.js'
+import { lesson4, MINT_AMOUNT } from '../src/lesson/lesson4.js'
 import {
   clearAllProgress,
   completedLessonCount,
@@ -17,9 +18,9 @@ import {
 } from '../src/lesson/progress.js'
 
 describe('lessons structure', () => {
-  it('ships three lessons numbered 1, 2 and 3 with unique ids', () => {
-    expect(LESSONS.map((l) => l.id)).toEqual(['lesson-1', 'lesson-2', 'lesson-3'])
-    expect(LESSONS.map((l) => l.number)).toEqual([1, 2, 3])
+  it('ships four lessons numbered 1, 2, 3 and 4 with unique ids', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual(['lesson-1', 'lesson-2', 'lesson-3', 'lesson-4'])
+    expect(LESSONS.map((l) => l.number)).toEqual([1, 2, 3, 4])
     expect(new Set(LESSONS.map((l) => l.id)).size).toBe(LESSONS.length)
   })
 
@@ -121,6 +122,47 @@ describe('Lesson 3 — pay with a memo', () => {
     expect(byId('step-4').code).toContain('server')
     expect(byId('step-4').code).toContain('.transaction(txHash)')
     expect(byId('step-4').code).toContain('record.memo')
+  })
+})
+
+describe('Lesson 4 — Soroban Stellar Asset Contract', () => {
+  const byId = (id) => lesson4.steps.find((s) => s.id === id)
+
+  it('has five steps: keys, funding, trustline, deploy SAC, mint + read', () => {
+    expect(lesson4.steps).toHaveLength(5)
+    expect(lesson4.steps.map((s) => s.id)).toEqual([
+      'step-1',
+      'step-2',
+      'step-3',
+      'step-4',
+      'step-5',
+    ])
+    expect(lesson4.number).toBe(4)
+  })
+
+  it('shows the real Soroban SDK calls in the code panels', () => {
+    expect(byId('step-1').code).toContain('Keypair.random()')
+    expect(byId('step-3').code).toContain('Operation.changeTrust')
+    expect(byId('step-4').code).toContain('Operation.createStellarAssetContract')
+    expect(byId('step-4').code).toContain('server.prepareTransaction(tx)')
+    expect(byId('step-4').code).toContain('server.sendTransaction(prepared)')
+    expect(byId('step-4').code).toContain('asset.contractId(Networks.TESTNET)')
+    expect(byId('step-5').code).toContain('Operation.invokeContractFunction')
+    expect(byId('step-5').code).toContain("function: 'mint'")
+    expect(byId('step-5').code).toContain('server.simulateTransaction(call)')
+    expect(byId('step-5').code).toContain('scValToNative(sim.result.retval)')
+  })
+
+  it('uses a valid asset code and 7-decimal raw mint amount', () => {
+    expect(lesson4.id).toBe('lesson-4')
+    expect(MINT_AMOUNT).toMatch(/^\d+$/)
+    expect(String(MINT_AMOUNT)).toHaveLength(10) // 100.0000000 at 7 decimals
+  })
+
+  it('Lesson 1 step 4 verifies the transaction on Horizon instead of an opaque explorer probe', () => {
+    const step4 = lesson1.steps.find((s) => s.id === 'step-4')
+    expect(step4.code).toContain('horizon-testnet.stellar.org/transactions/')
+    expect(step4.code).toContain('record.successful')
   })
 })
 

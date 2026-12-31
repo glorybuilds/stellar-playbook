@@ -34,13 +34,13 @@ describe('Constella / Stellar Commons identity', () => {
     expect(match[1]).toContain('Constella / Stellar Commons')
   })
 
-  it('App.jsx registers all five tabs (Learn, Showcase, Marketplace, Verified Handles, Opportunities) and renders each page', () => {
+  it('App.jsx registers all five tabs (Learn, Showcase, Marketplace, Handles (demo), Opportunities) and renders each page', () => {
     const app = read('../src/App.jsx')
     for (const [id, label] of [
       ['learn', 'Learn'],
       ['showcase', 'Showcase'],
       ['marketplace', 'Marketplace'],
-      ['handles', 'Verified Handles'],
+      ['handles', 'Handles (demo)'],
       ['opportunities', 'Opportunities'],
     ]) {
       expect(app, `tab entry for ${label} missing`).toContain(`{ id: '${id}', label: '${label}' }`)
@@ -63,11 +63,11 @@ describe('Constella / Stellar Commons identity', () => {
 })
 
 describe('Lessons', () => {
-  it('LESSONS is exactly 3 lessons with unique ids', () => {
-    expect(LESSONS).toHaveLength(3)
+  it('LESSONS is exactly 4 lessons with unique ids (3 classic + 1 Soroban)', () => {
+    expect(LESSONS).toHaveLength(4)
     const ids = LESSONS.map((l) => l.id)
-    expect(ids).toEqual(['lesson-1', 'lesson-2', 'lesson-3'])
-    expect(new Set(ids).size).toBe(3)
+    expect(ids).toEqual(['lesson-1', 'lesson-2', 'lesson-3', 'lesson-4'])
+    expect(new Set(ids).size).toBe(4)
   })
 
   it('every lesson step has non-empty id, title, explain, code and a run function', () => {
@@ -185,9 +185,17 @@ describe('Docs, tour and README', () => {
     expect(tourText).toContain('Constella / Stellar Commons')
   })
 
-  it('README mentions Marketplace', () => {
+  it('README mentions Marketplace and does not point at a private local path', () => {
     const readme = read('../README.md')
     expect(readme).toMatch(/Marketplace/)
     expect(readme).toContain('Constella / Stellar Commons')
+    expect(readme).not.toContain('C:\\Users\\Devine')
+    expect(readme).not.toMatch(/eight real testnet projects/i)
+  })
+
+  it('ships docs/EVIDENCE.md as the unified evidence pack', () => {
+    const evidence = root('../docs/EVIDENCE.md')
+    expect(existsSync(evidence), 'docs/EVIDENCE.md is missing').toBe(true)
+    expect(statSync(evidence).size).toBeGreaterThan(800)
   })
 })

@@ -5,7 +5,7 @@
 
 import {
   createKeypair,
-  fundWithFriendbot,
+  fundWithFriendbotRetry,
   sendPayment,
   fetchTransactionMemo,
   explorerTxUrl,
@@ -63,8 +63,8 @@ await fund(senderPublic)
 await fund(recipientPublic)`,
     run: async ({ prev }) => {
       const { sender, recipient } = prev('step-1')
-      const r1 = await fundWithFriendbot(sender.publicKey)
-      const r2 = await fundWithFriendbot(recipient.publicKey)
+      const r1 = await fundWithFriendbotRetry(sender.publicKey)
+      const r2 = await fundWithFriendbotRetry(recipient.publicKey)
       const lines = []
       if (r1.friendbotTx) lines.push({ label: 'Sender funding tx', value: r1.friendbotTx })
       if (r2.friendbotTx) lines.push({ label: 'Recipient funding tx', value: r2.friendbotTx })

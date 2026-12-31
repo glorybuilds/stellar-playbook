@@ -1,10 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { LESSONS } from './lessons.js'
 import {
+  clearLessonRun,
   completedLessonCount,
   isLessonCompleted,
+  loadLessonRun,
   loadProgress,
   markLessonCompleted,
+  saveLessonRun,
 } from './progress.js'
 import { copyText } from '../utils/clipboard.js'
 import { beginRun, settleRun } from './runnerState.js'
@@ -76,19 +79,37 @@ function StepResult({ result }) {
           {result.link.label} ↗
         </a>
       )}
+      {(result.extraLinks ?? []).map((link, i) => (
+        <a
+          key={`${link.href}-${i}`}
+          href={link.href}
+          target="_blank"
+          rel="noreferrer"
+          className="lesson-link"
+        >
+          {link.label} ↗
+        </a>
+      ))}
     </div>
   )
 }
 
 function LessonRunner({ lesson, onCompleted }) {
   const { steps } = lesson
+  // Restore finished steps + inputs for this lesson from sessionStorage so
+  // switching tabs or lessons does not lose an in-progress run.
+  const initialRun = useRef(null)
+  if (!initialRun.current) initialRun.current = loadLessonRun(lesson.id)
   // per-step state: { status: idle|running|done|error, data, error }
-  const [state, setState] = useState({})
+  const [state, setState] = useState(initialRun.current.state)
   const [openCode, setOpenCode] = useState({})
   // editable per-step inputs, e.g. { 'step-3': { amount: '25', memo: '…' } }
-  const [inputs, setInputs] = useState({})
+  const [inputs, setInputs] = useState(initialRun.current.inputs)
   // Mirror of state that async run() functions can read for the latest results.
   const stateRef = useRef(state)
+  useEffect(() => {
+    saveLessonRun(lesson.id, state, inputs)
+  }, [lesson.id, state, inputs])
   useEffect(() => {
     stateRef.current = state
   }, [state])
@@ -162,6 +183,7 @@ function LessonRunner({ lesson, onCompleted }) {
 
   const reset = () => {
     runTokenRef.current += 1 // discard any in-flight step result
+    clearLessonRun(lesson.id)
     setState({})
     setOpenCode({})
     setInputs({})
@@ -196,8 +218,9 @@ function LessonRunner({ lesson, onCompleted }) {
             Step {Math.min(doneCount + 1, steps.length)} of {steps.length}
           </span>
           <span className="muted">
-            {doneCount}/{steps.length} steps done · every step does real work — local key
-            generation, a live testnet transaction or a network read
+            {doneCount}/{steps.length} steps done · finished steps are kept for this browser tab ·
+            every step does real work — local key generation, a live testnet transaction or a
+            network read
           </span>
           <button
             type="button"
@@ -291,7 +314,9 @@ function LessonRunner({ lesson, onCompleted }) {
         Lesson runs 100% in your browser against Stellar&apos;s public testnet — no API keys, no
         backend. Re-run it as many times as you like; a full run creates fresh accounts and new
         transactions you can verify on the explorer. Key generation happens locally in your
-        browser; funding, payments, trustlines and reads are live calls to Stellar testnet.
+        browser; funding, payments, trustlines, Horizon reads and Soroban contract calls are live
+        calls to Stellar testnet. Finished steps are kept for this browser tab only (sessionStorage),
+        so switching tabs or lessons does not lose your run.
       </p>
     </div>
   )
@@ -314,8 +339,9 @@ export default function LessonPage() {
         <h1 className="lesson-title">Learn Stellar by building</h1>
         <p className="muted lesson-summary">
           Real classes, not slideshows. Pick a lesson — keys are generated in your browser, and
-          funding, payments, trustlines and reads are live calls to Stellar&apos;s public testnet.
-          Every step shows the core code it runs (trimmed of UI plumbing).
+          funding, payments, trustlines, Horizon reads and Soroban contract calls are live calls to
+          Stellar&apos;s public testnet. Every step shows the core code it runs (trimmed of UI
+          plumbing).
         </p>
       </div>
 

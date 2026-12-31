@@ -6,9 +6,9 @@
 
 import {
   createKeypair,
-  fundWithFriendbot,
+  fundWithFriendbotRetry,
   sendPayment,
-  checkExplorerUrl,
+  verifyTransactionOnHorizon,
   explorerTxUrl,
 } from './stellar.js'
 
@@ -60,7 +60,7 @@ const body = await res.json()
 console.log(body.hash) // the funding transaction on testnet`,
     run: async ({ prev }) => {
       const { publicKey } = prev('step-1')
-      const r = await fundWithFriendbot(publicKey)
+      const r = await fundWithFriendbotRetry(publicKey)
       return {
         ok: r.alreadyFunded
           ? 'Account already existed on testnet.'
@@ -101,7 +101,7 @@ console.log(submitted.hash) // your real tx hash`,
       // A payment needs an existing destination, so we create + fund a
       // recipient account first (a second real Friendbot transaction).
       const recipient = createKeypair()
-      await fundWithFriendbot(recipient.publicKey)
+      await fundWithFriendbotRetry(recipient.publicKey)
       const payment = await sendPayment(secret, recipient.publicKey, '10')
       return {
         state: { hash: payment.hash }, // handed to step 4 via prev('step-3')
@@ -118,20 +118,34 @@ console.log(submitted.hash) // your real tx hash`,
     id: 'step-4',
     title: 'Verify it on the explorer',
     explain:
-      'Every settled transaction is public and permanent. The explorer shows your payment inside a testnet ledger — status success, 1 operation, 10 XLM moved. Anyone, anywhere, can verify it with just the transaction hash. This is the proof your payment really happened.',
-    code: `// Paste the hash into the testnet explorer, or open:
-const url = \`https://testnet.steexp.com/tx/\${txHash}\`
+      'Every settled transaction is public and permanent. This step asks Horizon — Stellar’s own API — for the transaction record by hash, and shows what the network reports: whether it succeeded, which ledger it landed in and which operations it contains. Then open the explorer to see the same thing rendered for humans. This is the proof your payment really happened.',
+    code: `// Horizon is Stellar's API — CORS-enabled, so your browser can ask directly.
+const res = await fetch(
+  \`https://horizon-testnet.stellar.org/transactions/\${txHash}\`
+)
+const record = await res.json()
+console.log(record.successful)       // true
+console.log(record.ledger)           // e.g. 6507729
+console.log(record.operation_types)  // ['payment']
 
-// You should see on the page:
-//   status: success · 1 operation · payment of 10.0000000 XLM`,
+// The human-readable explorer page for the same hash:
+const url = \`https://testnet.steexp.com/tx/\${txHash}\``,
     run: async ({ prev }) => {
       const { hash } = prev('step-3')
       const url = explorerTxUrl(hash)
-      const explorerStatus = await checkExplorerUrl(url)
+      const record = await verifyTransactionOnHorizon(hash)
       return {
-        ok: `Explorer responded: ${explorerStatus}`,
+        ok: record.successful
+          ? `Horizon confirms the transaction succeeded in ledger ${record.ledger}.`
+          : `Horizon reports the transaction did not succeed${record.ledger ? ` (ledger ${record.ledger})` : ''}.`,
+        lines: [
+          { label: 'Horizon status', value: record.successful ? 'successful ✓' : 'not successful' },
+          { label: 'Ledger', value: String(record.ledger ?? 'unknown') },
+          { label: 'Operations', value: record.operationTypes.join(', ') || 'none' },
+          { label: 'Tx hash', value: hash },
+        ],
+        note: record.createdAt ? `Settled at ${record.createdAt} (from Horizon).` : undefined,
         link: { href: url, label: 'Open your transaction on testnet.steexp.com' },
-        lines: [{ label: 'Explorer URL', value: url }],
       }
     },
   },

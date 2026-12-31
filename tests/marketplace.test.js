@@ -89,6 +89,24 @@ describe('MARKETPLACE seed data', () => {
   it('records the date the listings were checked', () => {
     expect(MARKETPLACE_CHECKED).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   })
+
+  it('keeps quick-start commands PowerShell 5.1 safe (no POSIX-only &&)', () => {
+    MARKETPLACE.forEach((item, i) => {
+      expect(item.quickstart, `MARKETPLACE[${i}].quickstart contains &&`).not.toContain('&&')
+    })
+  })
+
+  it('discloses listing ownership honestly (5 by eleven-smg, 1 by Soro-merge)', () => {
+    const owners = MARKETPLACE.map((m) => m.by)
+    expect(owners.filter((o) => o === 'eleven-smg')).toHaveLength(5)
+    expect(owners.filter((o) => o === 'Soro-merge')).toHaveLength(1)
+    const page = read('../src/pages/Marketplace.jsx')
+    expect(page).toContain('five by')
+    expect(page).toContain('eleven-smg')
+    expect(page).toContain('Soro-merge')
+    expect(page).toContain('static')
+    expect(page).toContain('no accounts, checkout or payments')
+  })
 })
 
 describe('Marketplace tab wiring', () => {

@@ -1,0 +1,78 @@
+{
+  "startedAt": "2026-12-31T17:12:34.816Z",
+  "assetCode": "CENT",
+  "amount": "1000",
+  "rpcHealth": {
+    "status": "healthy",
+    "latestLedger": 6542698,
+    "latestLedgerCloseTime": "1798737152",
+    "oldestLedger": 6421739,
+    "oldestLedgerCloseTime": "1798132354",
+    "ledgerRetentionWindow": 120960
+  },
+  "issuer": "GALVB6W3U464G64GOPHUBBTKB7V5USMSJZ4O7UTQD2J3URDR7VTBU237",
+  "recipient": "GAHEHLWIWH5HC4EXK45FOWEOY5OU7RH4N4RMUFAGMWOAGN3P4UNVBMIB",
+  "trustline": {
+    "hash": "7d638d101f77afcc3fb0d47022cb0f2d28704a793e74c0933e44cc510bad6131",
+    "ledger": 6542702,
+    "asset": "CENT:GALVB6W3U464G64GOPHUBBTKB7V5USMSJZ4O7UTQD2J3URDR7VTBU237"
+  },
+  "contractId": "CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3",
+  "deploy": {
+    "hash": "6dc582a1f744ea4d74681f65bf88f84ec620b128394a507dbae713d93d7099a8",
+    "ledger": 6542703,
+    "status": "SUCCESS",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/6dc582a1f744ea4d74681f65bf88f84ec620b128394a507dbae713d93d7099a8",
+    "contractId": "CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3",
+    "asset": "CENT:GALVB6W3U464G64GOPHUBBTKB7V5USMSJZ4O7UTQD2J3URDR7VTBU237"
+  },
+  "mint": {
+    "hash": "4806614c122f24813b216d00791e0b3d3e21314b4df2644f4fb983803e28f61e",
+    "ledger": 6542705,
+    "status": "SUCCESS",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4806614c122f24813b216d00791e0b3d3e21314b4df2644f4fb983803e28f61e",
+    "contractId": "CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3",
+    "to": "GAHEHLWIWH5HC4EXK45FOWEOY5OU7RH4N4RMUFAGMWOAGN3P4UNVBMIB",
+    "amount": "1000"
+  },
+  "info": {
+    "name": "CENT:GALVB6W3U464G64GOPHUBBTKB7V5USMSJZ4O7UTQD2J3URDR7VTBU237",
+    "symbol": "CENT",
+    "decimals": 7,
+    "latestLedger": 6542705
+  },
+  "sacBalance": "1000",
+  "classicBalance": "0.0001000",
+  "horizonChecks": {
+    "deploy": {
+      "http": 200,
+      "successful": true,
+      "ledger": 6542703,
+      "operationTypes": "",
+      "createdAt": "2026-12-31T17:12:57Z"
+    },
+    "mint": {
+      "http": 200,
+      "successful": true,
+      "ledger": 6542705,
+      "operationTypes": "",
+      "createdAt": "2026-12-31T17:13:07Z"
+    }
+  },
+  "rpcChecks": {
+    "deploy": {
+      "http": 200,
+      "status": "SUCCESS",
+      "ledger": 6542703,
+      "hasReturnValue": false
+    },
+    "mint": {
+      "http": 200,
+      "status": "SUCCESS",
+      "ledger": 6542705,
+      "hasReturnValue": false
+    }
+  },
+  "ok": true,
+  "finishedAt": "2026-12-31T17:13:25.546Z"
+}

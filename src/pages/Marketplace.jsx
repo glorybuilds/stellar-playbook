@@ -1,7 +1,9 @@
-// Marketplace — free listings from sibling Stellar Hacks: Full Orbit builds (P1.T14).
-// Every listing is a real, public repository with four labelled parts: what it
-// is, how it was built, how to integrate, where to reach out — plus an honest
-// status note. Data and its verification log live in marketplace.js.
+// Marketplace — free, hand-curated static listings of other Stellar Hacks:
+// Full Orbit builds (P1.T14). Every listing is a real, public repository with
+// four labelled parts: what it is, how it was built, how to integrate, where
+// to reach out — plus an honest status note. No accounts, checkout or payments
+// yet. Five of six listings are by eleven-smg (same team as this project) and
+// one by Soro-merge. Data and its verification log live in marketplace.js.
 import React from 'react'
 import { MARKETPLACE, MARKETPLACE_CHECKED } from './marketplace.js'
 import CopyButton from '../components/CopyButton.jsx'
@@ -27,12 +29,14 @@ export default function Marketplace() {
     <section>
       <h1 className="page-title">Marketplace</h1>
       <p className="lede">
-        Free listings from sibling Stellar Hacks: Full Orbit builds. Every card says what it is, how
-        it was built, how to integrate it and where to reach out.
+        A free, hand-curated static list of six other Stellar Hacks: Full Orbit builds — five by
+        eleven-smg (the same team as this project) and one by Soro-merge. Every card says what it
+        is, how it was built, how to integrate it and where to reach out.
       </p>
       <p className="muted marketplace-meta">
-        {MARKETPLACE.length} listings · links and facts checked {MARKETPLACE_CHECKED} · free to list,
-        no paid placement · each listing is a public GitHub repository.
+        {MARKETPLACE.length} listings · links and facts checked {MARKETPLACE_CHECKED} · free,
+        hand-curated static list — no accounts, checkout or payments yet · no paid placement · each
+        listing is a public GitHub repository · not an audit or endorsement.
       </p>
       <div className="grid marketplace-grid">
         {MARKETPLACE.map((item) => (

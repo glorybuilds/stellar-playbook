@@ -108,15 +108,51 @@ export async function sendPayment(fromSecret, toPublic, amount = '10', memo = ''
   }
 }
 
-// ---------- Step 4 helper: check the explorer page actually responds ----------
-export async function checkExplorerUrl(url) {
+// ---------- Step 4 helper: confirm the transaction on Horizon ----------
+// Horizon's /transactions/<hash> endpoint is CORS-enabled and returns the
+// authoritative record: successful, ledger, operation_types, memo. A 404 means
+// the network has not seen the hash (so this never fakes "reachable").
+export async function verifyTransactionOnHorizon(hash) {
+  let res
   try {
-    const res = await fetch(url, { mode: 'no-cors' })
-    // no-cors returns an opaque response with status 0; treat "no throw" as reachable
-    return res.status === 0 ? 'reachable (opaque response)' : `HTTP ${res.status}`
+    res = await fetch(`${HORIZON_URL}/transactions/${hash}`)
   } catch {
-    return 'could not check from the browser (CORS) — open the link directly'
+    throw new Error('Could not reach Horizon — check your internet connection and try again.')
   }
+  if (res.status === 404) {
+    throw new Error(
+      'Horizon has not seen this transaction yet — wait a second and press Run again.',
+    )
+  }
+  if (!res.ok) throw new Error(`Horizon transaction lookup failed (HTTP ${res.status}).`)
+  const body = await res.json()
+  return {
+    hash: body.hash ?? hash,
+    successful: body.successful === true,
+    ledger: body.ledger ?? null,
+    memo: body.memo ?? '',
+    memoType: body.memo_type ?? 'none',
+    operationTypes: Array.isArray(body.operation_types) ? body.operation_types : [],
+    createdAt: body.created_at ?? null,
+  }
+}
+
+// Friendbot allows a handful of requests per IP per minute, so funding two
+// accounts in one lesson can hit HTTP 429 on the second call. This helper
+// retries only rate-limited calls (each account independently, so an account
+// that was already funded is never lost) and gives up after `attempts`.
+export async function fundWithFriendbotRetry(publicKey, { attempts = 4, delayMs = 3000 } = {}) {
+  let lastErr
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fundWithFriendbot(publicKey)
+    } catch (e) {
+      lastErr = e
+      if (e?.kind !== 'rate-limit' || i === attempts - 1) throw e
+      await new Promise((resolve) => setTimeout(resolve, delayMs))
+    }
+  }
+  throw lastErr
 }
 
 export function explorerTxUrl(hash) {

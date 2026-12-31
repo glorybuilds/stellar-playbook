@@ -1,6 +1,9 @@
 // marketplace.js — seed data for the Marketplace page (P1.T14, manager scope 2026-12-29 11:45 UTC).
-// Every listing is a real, public sibling Stellar Hacks: Full Orbit repository, listed free.
-// No invented products, stats, contacts or links; each card carries an honest status note.
+// Every listing is a real, public Stellar Hacks: Full Orbit repository, listed free. Five are by
+// eleven-smg (the same team as this project) and one by Soro-merge — hand-curated static list,
+// no accounts, checkout or payments yet. No invented products, stats, contacts or links; each
+// card carries an honest status note. Quick-start commands use `;` so they work in both Windows
+// PowerShell 5.1 and POSIX shells (`&&` is a parser error in PowerShell 5.1).
 //
 // ---------------------------------------------------------------------------
 // VERIFICATION LOG — checked 2026-12-29 ~12:15–12:25 UTC from this machine:
@@ -36,7 +39,7 @@ export const MARKETPLACE = [
     built: "Rust/Soroban contracts (escrow, policy, plus a test-only TUSD demo token) and a TypeScript backend (Hono, node:sqlite, zod, Node 24) with an event indexer, canonical receipt hashing with ed25519 signature checks, and RFC 4180 CSV export. Deployed on Stellar testnet. A full job lifecycle (create → fund → deliver → approve) was driven through the HTTP API: four confirmed transactions, receipts served, listed in the repo's README and docs/EVIDENCE.md.",
     integrate:
       "Requires Node 24 or newer (uses built-in node:sqlite). Run the backend locally and call its REST API (/api/jobs for the job lifecycle, receipts and CSV; /api/policies for policies and the dry-run simulator). Contract IDs, deploy/init hashes and the testnet deployment manifest live in deployments/testnet.json; the README documents the routes that exist and the lifecycle proof.",
-    quickstart: 'npm install && npm run dev:api   # backend on http://127.0.0.1:8787',
+    quickstart: 'npm install; npm run dev:api   # backend on http://127.0.0.1:8787',
     reach: 'Open an issue on GitHub (eleven-smg/trustlayer)',
     reachUrl: 'https://github.com/eleven-smg/trustlayer/issues',
     honesty:
@@ -53,7 +56,7 @@ export const MARKETPLACE = [
     built: "Rust/Soroban policy contract (policies, plans, subscriptions; entry points including create_policy and charge) plus an npm-workspaces TypeScript repo: sdk (typed client), server (Fastify event indexer, REST API, faucet and fee-bump relayer) and app (Vite + React + Tailwind UI with a Judge Mode). Deployed to Stellar testnet: policy contract CBXDUQIFG7MUQ3B7ZKI7WEHHYKNAH7DPE5XDOMHJIAS5SV4W5N5LPIBL and Test USDC (TUSD) CBHJCT32QTBFTCW7MMUV4UYRHFYYWCFRVTXPGR3FFY6X2W3SGFMJOGYQ; IDs and deploy hashes are in SUBMISSION.md.",
     integrate:
       "Install the workspace, then run the contract tests and the SDK/server tests, or start the web app: npm run dev (app), npm run test:contracts (Rust), npm test (sdk + server). Reuse the typed SDK in sdk/ or call the deployed contract; the entry points and data model are listed in MAP.md, with deployment facts in SUBMISSION.md.",
-    quickstart: 'npm install && npm run test:contracts && npm test',
+    quickstart: 'npm install; npm run test:contracts; npm test',
     reach: 'Open an issue on GitHub (eleven-smg/guardrail)',
     reachUrl: 'https://github.com/eleven-smg/guardrail/issues',
     honesty:
@@ -70,7 +73,7 @@ export const MARKETPLACE = [
     built: "A pnpm monorepo: @payperpage/core (x402 v2 types, 402 builder, pricing, paywall JWTs, receipts/stats), @payperpage/middleware (paywall() for Express, withPaywall() for Next.js), @payperpage/agent (paid-fetch client, CLI and an MCP tool fetch_paid_url), a self-hosted x402 facilitator (apps/verifier: /verify, /settle, /supported) and a demo blog + publisher dashboard (apps/web). 56 unit/integration tests, and an e2e script that settles real testnet payments (README).",
     integrate:
       "Clone the repo, then run setup (generates testnet-only keys, deploys the TUSD asset, seeds articles) and the judge launcher (boots the verifier + demo blog and prints the URL). Drop paywall() or withPaywall() into your own routes; agents can call pnpm agent fetch <url> --json or add the MCP server. Needs Node 22 or newer.",
-    quickstart: 'pnpm install && pnpm run setup && pnpm run judge',
+    quickstart: 'pnpm install; pnpm run setup; pnpm run judge',
     reach: 'Open an issue on GitHub (eleven-smg/payperpage)',
     reachUrl: 'https://github.com/eleven-smg/payperpage/issues',
     honesty:
@@ -87,7 +90,7 @@ export const MARKETPLACE = [
     built: "Vite + React Mini App (keypair kept in the browser, signs client-side with @stellar/stellar-sdk), a Fastify server (REST API, grammY bot handlers, Horizon indexer, x402 verifier, JSON store) and a Soroban username-registry contract. On testnet: registry CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75 and Test USDC (TUSD) SAC CA2QB5IPABPJSPKQSFNVQEU45Y6KN2SL457QPEZUNJU5FHNWJCM74V72. Tip, split, payment-request and x402 receipts are listed with hashes in docs/EVIDENCE.md, and Demo Mode simulates the chat without a bot token.",
     integrate:
       "Clone the repo and run the three commands below, open http://localhost:5173, then use Judge Mode → Seed demo to see the tip, split, request and x402 receipts. Architecture, the registry interface and the demo script are in MAP.md, SUBMISSION.md and docs/EVIDENCE.md. The registry contract ID above is the on-chain piece another app can read.",
-    quickstart: 'pnpm install && pnpm setup && pnpm dev   # then open http://localhost:5173',
+    quickstart: 'pnpm install; pnpm setup; pnpm dev   # then open http://localhost:5173',
     reach: 'Open an issue on GitHub (eleven-smg/telegram-stellar-pay)',
     reachUrl: 'https://github.com/eleven-smg/telegram-stellar-pay/issues',
     honesty:
@@ -104,7 +107,7 @@ export const MARKETPLACE = [
     built: "Soroban campaign and factory contracts plus a test TUSD asset, a Fastify + node:sqlite backend (REST API, event indexer, evidence store, demo signer) and a React + Vite + Tailwind web app (dashboard, campaign pages, NGO / auditor / donor consoles, metadata browser). The README reports 43/43 campaign contract tests, 8/8 factory tests and 28/28 backend tests. Live on testnet: campaign vault CAROMWAS77CBKEW34Y2ENUWCTB7PNS6GXI4FH6F2PXPXEFXRSGVXVVRL and factory CCK5ICAYUH4W5PJSBPDIYPS47VC4Y3NUVYNG3NUCGT66PVYCVLQHMVFZ, with two seeded demo campaigns and 19 real testnet transactions listed in the README.",
     integrate:
       "Requires Node 22.6 or newer. One launcher sets up and starts everything: pnpm judge runs setup if needed, then the API on 127.0.0.1:8787 and the web app on http://localhost:5173. Run pnpm test for the contract + backend tests. Deployment IDs are in DEPLOYMENTS.md and data/deploy.json; the step-by-step judge walkthrough is in JUDGE_GUIDE.md.",
-    quickstart: 'pnpm install && pnpm judge   # then open http://localhost:5173',
+    quickstart: 'pnpm install; pnpm judge   # then open http://localhost:5173',
     reach: 'Open an issue on GitHub (eleven-smg/proof-of-impact)',
     reachUrl: 'https://github.com/eleven-smg/proof-of-impact/issues',
     honesty:

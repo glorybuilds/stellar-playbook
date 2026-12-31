@@ -1,4 +1,4 @@
-// Verified Handles demo — Phase 1, client-side only (see ./registry.js for the
+// Handles (demo) — the Phase 1 client-side "Verified Handles" demo (see ./registry.js for the
 // honest scope: not on-chain, not server-backed). Four modes: register a
 // handle, resolve handle → address (SEP-2 semantics), reverse-verify
 // address → handle (the anti-spoof core), and a one-time payment tag.
@@ -336,17 +336,18 @@ export default function HandleDemo() {
   return (
     <section className="hd">
       <div className="hd-head">
-        <h1>Verified Handles</h1>
-        <span className="pill">Phase 1: client-side demo registry</span>
+        <h1>Handles (demo)</h1>
+        <span className="pill">Verified Handles — Phase 1 client-side demo registry</span>
         <span className="pill">Phase 2: real federation server (SEP-2)</span>
       </div>
       <p className="muted">
-        Stellar addresses are long, and scammers swap them. Verified Handles is a Phase 1{' '}
-        <strong>demo</strong> of that idea: one unique username mapped to a G… address with SEP-2
-        federation-shaped lookups — pay <code>stella*{DOMAIN}</code> instead of a 56-character
+        Stellar addresses are long, and scammers swap them. &ldquo;Verified Handles&rdquo; here is a
+        Phase 1 <strong>demo</strong> of that idea: one unique username mapped to a G… address with
+        SEP-2 federation-shaped lookups — pay <code>stella*{DOMAIN}</code> instead of a 56-character
         string. Everything below runs in your browser: the registry is localStorage only, not
         on-chain and not server-backed, and registrations are self-declared (no wallet signature is
-        checked yet — Phase 2).
+        checked yet — Phase 2). The tab is labelled &ldquo;Handles (demo)&rdquo; so the name never
+        overstates what is delivered.
       </p>
       <div className="hd-tabs" role="tablist" aria-label="Handle demo modes">
         {MODES.map((m) => (

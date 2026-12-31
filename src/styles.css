@@ -47,7 +47,25 @@ body {
 :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
 .accent { color: var(--accent); }
 .lede { color: var(--muted); font-size: 18px; max-width: 760px; }
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 34px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 14px; }
+.home-links { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 22px; font-size: 14px; }
+.home-links a { color: var(--accent2); text-decoration: none; }
+.home-links a:hover { text-decoration: underline; }
+.proof-strip { margin: 0 0 18px; }
+.proof-head h2 { margin: 0 0 4px; font-size: 17px; }
+.proof-head p { margin: 0 0 10px; font-size: 13.5px; }
+.proof-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.proof-list li {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline;
+  font-size: 13px; border-top: 1px solid var(--line); padding-top: 6px;
+}
+.proof-list li:first-child { border-top: 0; padding-top: 0; }
+.proof-list li > span:first-child { min-width: 240px; color: var(--text); }
+.proof-list code { color: var(--accent2); }
+.soroban-proof { margin: 0 0 18px; }
+.soroban-proof h3 { margin: 8px 0 6px; }
+.soroban-proof-list { margin: 10px 0; padding-left: 18px; font-size: 13px; display: grid; gap: 6px; }
+.soroban-proof-list code { word-break: break-all; }
 
 .btn {
   background: var(--card); color: var(--text); border: 1px solid var(--line);

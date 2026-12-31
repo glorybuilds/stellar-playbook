@@ -6,7 +6,7 @@
 
 import {
   createKeypair,
-  fundWithFriendbot,
+  fundWithFriendbotRetry,
   createTrustline,
   issueAsset,
   fetchAssetBalance,
@@ -71,8 +71,8 @@ await fund(issuerPublic)
 await fund(distributorPublic)`,
     run: async ({ prev }) => {
       const { issuer, distributor } = prev('step-1')
-      const r1 = await fundWithFriendbot(issuer.publicKey)
-      const r2 = await fundWithFriendbot(distributor.publicKey)
+      const r1 = await fundWithFriendbotRetry(issuer.publicKey)
+      const r2 = await fundWithFriendbotRetry(distributor.publicKey)
       const lines = []
       if (r1.friendbotTx) lines.push({ label: 'Issuer funding tx', value: r1.friendbotTx })
       if (r2.friendbotTx) lines.push({ label: 'Distributor funding tx', value: r2.friendbotTx })

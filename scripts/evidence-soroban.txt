@@ -1,0 +1,55 @@
+# Constella / Stellar Commons — Soroban Stellar Asset Contract smoke test
+# UTC time : 2026-12-31T17:12:34.821Z
+# Node     : v24.18.0
+# RPC      : https://soroban-testnet.stellar.org
+# Code path: src/lesson/soroban.js (same functions the browser panel calls)
+
+RPC health: {"status":"healthy","latestLedger":6542698,"latestLedgerCloseTime":"1798737152","oldestLedger":6421739,"oldestLedgerCloseTime":"1798132354","ledgerRetentionWindow":120960}
+
+Step 1 — keypairs (secret keys never printed)
+  issuer public:    GALVB6W3U464G64GOPHUBBTKB7V5USMSJZ4O7UTQD2J3URDR7VTBU237
+  recipient public: GAHEHLWIWH5HC4EXK45FOWEOY5OU7RH4N4RMUFAGMWOAGN3P4UNVBMIB
+
+Step 2 — Friendbot funding
+  issuer funded — friendbot tx 6c131159bce8b6feaf41e9b1c64be506f11f9a93a653b0c90863d177b8de1ad4
+  recipient funded — friendbot tx 8798b072f933733e1720641ffc9f6ce72f487c51f83f4c6916959f7ee1a2d54c
+
+Step 3 — classic trustline CENT:issuer (changeTrust, signed by recipient)
+  tx hash: 7d638d101f77afcc3fb0d47022cb0f2d28704a793e74c0933e44cc510bad6131
+  ledger:  6542702
+
+Step 4 — deploy Stellar Asset Contract for CENT:issuer
+  expected contract id (Asset.contractId): CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3
+  tx hash:      6dc582a1f744ea4d74681f65bf88f84ec620b128394a507dbae713d93d7099a8
+  ledger:       6542703
+  status:       SUCCESS
+  contract id:  CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3
+  explorer:     https://stellar.expert/explorer/testnet/contract/CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3
+  tx explorer:  https://stellar.expert/explorer/testnet/tx/6dc582a1f744ea4d74681f65bf88f84ec620b128394a507dbae713d93d7099a8
+
+Step 5 — invoke mint(recipient, 1000) on the contract (signed by issuer)
+  tx hash:      4806614c122f24813b216d00791e0b3d3e21314b4df2644f4fb983803e28f61e
+  ledger:       6542705
+  status:       SUCCESS
+  tx explorer:  https://stellar.expert/explorer/testnet/tx/4806614c122f24813b216d00791e0b3d3e21314b4df2644f4fb983803e28f61e
+
+Step 6 — read contract name/symbol/decimals and balance (simulation only)
+  name:     CENT:GALVB6W3U464G64GOPHUBBTKB7V5USMSJZ4O7UTQD2J3URDR7VTBU237
+  symbol:   CENT
+  decimals: 7
+  balance:  1000 (raw i128)
+  latestLedger: 6542707
+
+Step 7 — classic balance read from Horizon
+  classic balance: 0.0001000 CENT
+
+Independent check — Horizon transactions (deploy + mint)
+  deploy: HTTP 200 successful=true ledger=6542703 ops=
+  mint: HTTP 200 successful=true ledger=6542705 ops=
+
+Independent check — raw Soroban RPC getTransaction + getContractData
+  deploy: HTTP 200 rpc.status=SUCCESS ledger=6542703
+  mint: HTTP 200 rpc.status=SUCCESS ledger=6542705
+  getHealth: {"status":"healthy","latestLedger":6542708,"latestLedgerCloseTime":"1798737202","oldestLedger":6421749,"oldestLedgerCloseTime":"1798132404","ledgerRetentionWindow":120960}
+
+# RESULT: SOROBAN SAC SMOKE TEST PASSED — contract CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3 deployed + minted on Stellar testnet; balance 1000.

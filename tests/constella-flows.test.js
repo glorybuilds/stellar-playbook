@@ -27,10 +27,14 @@ import {
 } from '../src/handles/registry.js'
 import {
   clearAllProgress,
+  clearLessonRun,
   completedLessonCount,
   isLessonCompleted,
+  loadLessonRun,
   loadProgress,
   markLessonCompleted,
+  sanitizeRunState,
+  saveLessonRun,
 } from '../src/lesson/progress.js'
 import { beginRun, settleRun } from '../src/lesson/runnerState.js'
 
@@ -60,13 +64,14 @@ beforeEach(() => {
   originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
   originalLocalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
   const storage = makeStorage()
+  const session = makeStorage()
   Object.defineProperty(globalThis, 'localStorage', {
     value: storage,
     configurable: true,
     writable: true,
   })
   Object.defineProperty(globalThis, 'window', {
-    value: { localStorage: storage },
+    value: { localStorage: storage, sessionStorage: session },
     configurable: true,
     writable: true,
   })
@@ -284,6 +289,68 @@ describe('lesson progress (load / mark / completed count)', () => {
     expect(completedLessonCount(progress)).toBe(1)
     expect(completedLessonCount(null)).toBe(0)
     expect(completedLessonCount({})).toBe(0)
+  })
+})
+
+// --- In-progress lesson run persistence (sessionStorage) --------------------
+describe('lesson run persistence (sessionStorage, per tab)', () => {
+  it('sanitizeRunState keeps only completed steps and string inputs', () => {
+    const raw = {
+      state: {
+        'step-1': { status: 'done', data: { publicKey: 'G…' }, view: { ok: 'keypair' } },
+        'step-2': { status: 'running', data: null, view: null },
+        'step-3': { status: 'error', error: { message: 'boom' } },
+      },
+      inputs: {
+        'step-3': { amount: '25', memo: 'invoice-1', bad: 42 },
+        nope: 'not-an-object',
+      },
+    }
+    const clean = sanitizeRunState(raw)
+    expect(Object.keys(clean.state)).toEqual(['step-1'])
+    expect(clean.state['step-1']).toEqual({
+      status: 'done',
+      data: { publicKey: 'G…' },
+      view: { ok: 'keypair' },
+    })
+    expect(clean.inputs).toEqual({ 'step-3': { amount: '25', memo: 'invoice-1' } })
+    expect(sanitizeRunState(null)).toEqual({ state: {}, inputs: {} })
+    expect(sanitizeRunState([1, 2])).toEqual({ state: {}, inputs: {} })
+  })
+
+  it('round-trips finished steps and inputs through saveLessonRun/loadLessonRun', () => {
+    const state = {
+      'step-1': { status: 'done', data: { publicKey: 'GPUB' }, view: { ok: 'made a key' } },
+      'step-2': { status: 'awaiting-user-click' },
+    }
+    const inputs = { 'step-3': { amount: '12.5', memo: 'hello' } }
+    expect(saveLessonRun('lesson-4', state, inputs)).toBe(true)
+    expect(loadLessonRun('lesson-4')).toEqual({
+      state: { 'step-1': { status: 'done', data: { publicKey: 'GPUB' }, view: { ok: 'made a key' } } },
+      inputs,
+    })
+    // Stored in sessionStorage, never localStorage.
+    expect(globalThis.window.sessionStorage.getItem('stellarplaybook.run.v1.lesson-4')).toBeTruthy()
+    expect(globalThis.localStorage.getItem('stellarplaybook.run.v1.lesson-4')).toBeNull()
+
+    clearLessonRun('lesson-4')
+    expect(loadLessonRun('lesson-4')).toEqual({ state: {}, inputs: {} })
+  })
+
+  it('ignores corrupt stored runs and returns empty when storage is unavailable', () => {
+    globalThis.window.sessionStorage.setItem('stellarplaybook.run.v1.lesson-1', '{not json')
+    expect(loadLessonRun('lesson-1')).toEqual({ state: {}, inputs: {} })
+
+    const saved = globalThis.window
+    Object.defineProperty(globalThis, 'window', {
+      value: {},
+      configurable: true,
+      writable: true,
+    })
+    expect(loadLessonRun('lesson-1')).toEqual({ state: {}, inputs: {} })
+    expect(saveLessonRun('lesson-1', {}, {})).toBe(false)
+    expect(() => clearLessonRun('lesson-1')).not.toThrow()
+    Object.defineProperty(globalThis, 'window', { value: saved, configurable: true, writable: true })
   })
 })
 
