@@ -1,21 +1,31 @@
 {
-  "updated": "2026-12-31T17:12:00Z",
+  "updated": "2027-01-01T01:00:00Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_extended": true,
-  "commit": "08ff559",
-  "commit_full": "08ff559f8ad5032015f00f5d9e8ba16860848468",
-  "commit_subject": "Evidence refresh 11:45Z: update STATE.json HEAD/checks, QUEUE.md header; Phase 1 complete, DoraHacks DONE, video 200 verified",
-  "commit_date_utc": "2026-12-31T11:52:06Z",
-  "origin_main": "08ff559",
-  "commit_count": 13,
-  "live_commit": "08ff559",
+  "commit": "9a542e3",
+  "commit_full": "9a542e34e4fb4fb0f55114c6ae0e1ad971a4f331",
+  "commit_subject": "Phase 1.5: ignore contract build output, commit Cargo.lock, document Bun proof run",
+  "commit_date_utc": "2027-01-01T00:49:15Z",
+  "origin_main": "9a542e3",
+  "commit_count": 21,
+  "live_commit": "9a542e3",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
   "pages_run": {
+    "id": "53064762274",
+    "name": "Deploy to GitHub Pages",
+    "status": "completed",
+    "conclusion": "success",
+    "head_commit": "9a542e3",
+    "created_at": "2027-01-01T00:49:28Z",
+    "updated_at": "2027-01-01T00:50:01Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064762274"
+  },
+  "pages_run_previous": {
     "id": "52960407775",
     "name": "Deploy to GitHub Pages",
     "status": "completed",
@@ -24,15 +34,6 @@
     "created_at": "2026-12-31T11:58:04Z",
     "updated_at": "2026-12-31T11:58:45Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52960407775"
-  },
-  "pages_run_previous": {
-    "id": "52568021498",
-    "head_commit": "fd63c7f",
-    "conclusion": "success",
-    "created_at": "2026-12-29T16:50:39Z",
-    "updated_at": "2026-12-29T16:51:21Z",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52568021498",
-    "note": "test rename + constella tests build"
   },
   "pages_run_marketplace": {
     "id": "52533840044",
@@ -43,139 +44,94 @@
     "note": "Marketplace + rename build, browser-verified live by lead (5 tabs, Marketplace 6 cards)"
   },
   "live_bundle": {
-    "js": "assets/index-BFZkLT1z.js",
-    "js_bytes": 199465,
-    "js_kb": 199.36,
-    "js_gzip_kb": 65.05,
-    "css": "assets/index-C_7dRMV1.css",
-    "css_bytes": 4972,
-    "css_kb": 4.97,
+    "js": "assets/index-XDdmefeB.js",
+    "js_bytes": 214853,
+    "js_kb": 214.85,
+    "css": "assets/index-Cq24tt4M.css",
+    "css_bytes": 5838,
     "lazy": {
-      "LessonPage-Nt_2l5jF.js": "28.31 kB",
-      "HandleDemo-Cr0NXUDG.js": "14.18 kB",
-      "stellar-sdk.min-BxGQKCie.js": "941.39 kB"
+      "HandleDemo-ehQ27n1P.js": "17.30 kB",
+      "HandleDemo-BVZ9mdjb.css": "1.65 kB",
+      "LessonPage-65oRUj_I.js": "46.11 kB",
+      "LessonPage-CI0GRDYx.css": "3.35 kB",
+      "soroban-BZjfBm1X.js": "946.70 kB"
     },
     "live_check": {
-      "at": "2026-12-29T18:53:00Z",
+      "at": "2027-01-01T00:52:00Z",
       "index_http": 200,
       "title": "Constella / Stellar Commons - Learn Stellar by building",
       "assets_referenced": [
-        "assets/index-BFZkLT1z.js",
-        "assets/index-C_7dRMV1.css"
+        "assets/index-XDdmefeB.js",
+        "assets/index-Cq24tt4M.css"
       ],
-      "js_http_at_1658Z": 200,
-      "js_bytes_at_1658Z": 199465,
-      "css_http_at_1658Z": 200,
-      "css_bytes_at_1658Z": 4972,
-      "hosted_video": {
-        "url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
-        "http": 200,
-        "bytes": 6565602,
-        "content_type": "video/mp4",
-        "etag": "\"6b33fdcc-642ee2\"",
-        "checked_at": "2026-12-29T18:53:00Z"
+      "js_http": 200,
+      "js_checked_bytes": 214853,
+      "css_http": 200,
+      "css_checked_bytes": 5838,
+      "new_chunks_http": {
+        "assets/HandleDemo-ehQ27n1P.js": 200,
+        "assets/LessonPage-65oRUj_I.js": 200,
+        "assets/soroban-BZjfBm1X.js": 200
       },
-      "note": "Bundle names/sizes identical across b67b5a9 -> fd63c7f -> 4a377bd because no src/ file changed; live index checked 18:44 and 18:53 UTC; video URL returned 404 at 17:30 UTC (before commit 4a377bd) and 200 at 18:44 and 18:53 UTC. Evidence worker did not re-click the UI in a browser after 4a377bd; the lead's browser pass was on b67b5a9 (same bundle).",
-      "at_20261231T1701Z": {
-        "at": "2026-12-31T17:01:00Z",
-        "index_http": 200,
-        "hosted_video_http": 200,
-        "hosted_video_bytes": 6565602,
-        "hosted_video_content_type": "video/mp4",
-        "dorahacks_build_page_http": 200,
-        "dorahacks_build_page_bytes": 271994,
-        "note": "Pages run 52960407775 deployed 08ff559; bundle files identical to 4a377bd (no src/ change since b67b5a9)"
-      }
+      "live_js_contains": [
+        "Learn â€” 5 lessons",
+        "completion-cert",
+        "handle-registry",
+        "bounty-registry"
+      ],
+      "live_handledemo_contains": [
+        "On-chain registry"
+      ],
+      "note": "HTTP fetch (not a browser click-through) of the live index + bundles after Pages run 53064762274; index-XDdmefeB.js contains the 5-lesson card and custom-contract links, HandleDemo chunk contains the on-chain registry panel."
     }
   },
   "tests": {
-    "command": "npx vitest run (same suite as npm test)",
+    "command": "npx vitest run",
     "runner": "vitest v2.1.9",
-    "passed": 114,
+    "passed": 156,
     "failed": 0,
-    "files": 8,
-    "verified_at": "2026-12-29T16:47:39Z",
-    "duration_s": 24.67,
-    "confirmation_run": {
-      "started_local": "18:12:59",
-      "finished_utc": "2026-12-29T17:13:51Z",
-      "passed": 114,
-      "files": 8,
-      "duration_s": 52.02
-    },
+    "files": 11,
+    "verified_at": "2027-01-01T00:39:00Z",
+    "duration_s": 10.32,
     "breakdown": {
-      "tests/constella.test.js": 15,
-      "tests/constella-flows.test.js": 16,
       "tests/handles-registry.test.js": 29,
-      "tests/marketplace.test.js": 9,
-      "tests/unit-state.test.js": 10,
-      "tests/lessons.test.js": 13,
+      "tests/lessons.test.js": 20,
+      "tests/constella-flows.test.js": 19,
+      "tests/constella.test.js": 16,
+      "tests/stellar-helpers.test.js": 16,
+      "tests/marketplace.test.js": 11,
       "tests/seed-data.test.js": 12,
-      "tests/stellar-helpers.test.js": 10
+      "tests/unit-state.test.js": 10,
+      "tests/soroban.test.js": 8,
+      "tests/render.test.js": 10,
+      "tests/commons-proof.test.js": 5
     },
     "ci": {
       "workflow": "Tests",
-      "run_id": "52960407658",
-      "head_commit": "08ff559",
-      "status": "completed",
+      "run_id": "53064760704",
+      "head_commit": "9a542e3",
       "conclusion": "success",
-      "created_at": "2026-12-31T11:58:04Z",
-      "updated_at": "2026-12-31T11:58:25Z",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52960407658"
-    },
-    "ci_previous": {
-      "workflow": "Tests",
-      "run_id": "52568021587",
-      "head_commit": "fd63c7f",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-29T16:50:39Z",
-      "updated_at": "2026-12-29T16:51:15Z",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52568021587"
-    },
-    "previous_milestones": [
-      {
-        "commit": "b67b5a9",
-        "passed": 83,
-        "files": 6
-      },
-      {
-        "commit": "eed9e84",
-        "passed": 74,
-        "files": 5
-      },
-      {
-        "note": "before judge #3",
-        "passed": 54,
-        "files": 3
-      }
-    ],
-    "docs_note": "README.md and docs/FEATURE-GUIDE.md state 114 tests in 8 files (committed 4a377bd). Commits 98dd931, 137d2bb, 08ff559 changed docs/trackers only; GitHub Actions Tests runs 52960407658 (08ff559) and 52955301912 (137d2bb) succeeded. No local re-run after 2026-12-29.",
-    "ci_4a377bd": {
-      "workflow": "Tests",
-      "run_id": "52587357607",
-      "head_commit": "4a377bd",
-      "status": "completed",
-      "conclusion": "success",
-      "created_at": "2026-12-29T18:36:24Z",
-      "updated_at": "2026-12-29T18:36:49Z",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357607"
-    },
-    "ci_137d2bb": {
-      "workflow": "Tests",
-      "run_id": "52955301912",
-      "head_commit": "137d2bb",
-      "conclusion": "success",
-      "created_at": "2026-12-31T11:20:12Z",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52955301912"
+      "created_at": "2027-01-01T00:49:27Z",
+      "updated_at": "2027-01-01T00:50:06Z",
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064760704"
     }
   },
   "build": {
     "command": "npm run build",
     "status": "success",
-    "duration_s": 44.91,
-    "run_by": "lead",
-    "note": "local build not re-run by the evidence worker; dist/ artifacts on disk match the live bundle; GitHub Actions Tests run 52587357607 (npm ci, npm test, npm run build) and Pages run 52587357548 both succeeded on 4a377bd (which includes public/demo-video.mp4)"
+    "duration_s": 46.16,
+    "verified_at": "2027-01-01T00:45:00Z",
+    "output": {
+      "dist/index.html": "1.01 kB",
+      "dist/assets/index-XDdmefeB.js": "214.65 kB (gzip 69.55 kB)",
+      "dist/assets/index-Cq24tt4M.css": "5.84 kB (gzip 1.87 kB)",
+      "dist/assets/soroban-BZjfBm1X.js": "946.70 kB (gzip 257.56 kB)",
+      "dist/assets/LessonPage-65oRUj_I.js": "46.11 kB (gzip 13.10 kB)",
+      "dist/assets/LessonPage-CI0GRDYx.css": "3.35 kB (gzip 0.97 kB)",
+      "dist/assets/HandleDemo-ehQ27n1P.js": "17.30 kB (gzip 5.91 kB)",
+      "dist/assets/HandleDemo-BVZ9mdjb.css": "1.65 kB (gzip 0.61 kB)"
+    },
+    "note": "Local build green after Lesson 5 + custom-contract UI changes; CI Tests run 53064760704 also ran npm run build; Pages run 53064762274 deployed the same bundle live."
   },
   "video": {
     "path": "demo-video.mp4",
@@ -282,18 +238,27 @@
     "DoraHacks BUIDL submitted (P1.T12 DONE): Build 57727 at https://dorahacks.io/build/57727, application id 63488 in Stellar Hacks: Full Orbit (hackathon 2507), submitted 2026-12-31 ~10:33 UTC; links include repo, live site and hosted demo video; proof in docs/submission/dorahacks-submission.json; evidence commit 98dd931 pushed to origin/main",
     "Phase 1 = 15/15 DONE (100%); overall 55% (Phase 1 of 3)",
     "Submitted-time correction and anonymous public DoraHacks re-verification (2026-12-31 17:02 UTC): public hackathon 2507 builds list count 2,075 includes application 63488 / Build 57727 (status 4, Default Track 4848, submit_time 1798713287 = 2026-12-31T10:34:47Z); build API HTTP 200; https://dorahacks.io/build/57727 HTTP 200 (271,994 bytes)",
-    "Docs/tracker commits 98dd931, 137d2bb, 08ff559 pushed; Pages run 52960407775 success on 08ff559 and Tests run 52960407658 success on 08ff559 (2026-12-31 11:58 UTC); doc refresh 17:12 UTC records exact submit time and public verification"
+    "Docs/tracker commits 98dd931, 137d2bb, 08ff559 pushed; Pages run 52960407775 success on 08ff559 and Tests run 52960407658 success on 08ff559 (2026-12-31 11:58 UTC); doc refresh 17:12 UTC records exact submit time and public verification",
+    "2027-01-01: custom Rust/Soroban contracts (completion-cert, handle-registry, bounty-registry) compiled to WASM, deployed + exercised on testnet by scripts/soroban-commons-proof.mjs under Bun: 14/14 transactions confirmed SUCCESS via raw Soroban RPC getTransaction (ledgers 6547920-6547937); evidence scripts/evidence-commons.txt/.json; COMMONS_PROOF in src/pages/evidence.js",
+    "2027-01-01: Lesson 5 â€” Issue a completion certificate on Soroban (4 steps) wired into LESSONS; Learn picker 5 cards + N/5 lessons; Home ProofStrip custom-contract links; Showcase custom Rust/Soroban contracts block; HandleDemo read-only on-chain registry panel (resolve orbitdev/constella); hero/footer/cards updated",
+    "2027-01-01: npx vitest run 156/156 tests in 11 files (handles-registry 29, lessons 20, constella-flows 19, constella 16, stellar-helpers 16, marketplace 11, seed-data 12, unit-state 10, soroban 8, render 10, commons-proof 5); npm run build green; commits 30fb5b9 + 9a542e3 pushed; GitHub Actions Tests 53064760704 success and Pages 53064762274 success on 9a542e3; live bundles HTTP 200 with new content",
+    "2027-01-01: docs updated for the increment â€” docs/EVIDENCE.md (1a SAC, 1b custom contracts, 3 tests 156/11, 4 rerun, 5 status matrix), README, FEATURE-GUIDE, DONE.md update section, ROADMAP/QUEUE/STATE/STATUS/PROGRESS/SESSION_LOG/AUDIT",
+    "2027-01-01: hygiene â€” .gitignore now ignores contracts/target/ and contracts/*.log; contracts/Cargo.lock committed for reproducible builds; removed stale scripts/evidence-commons-run.log and local contracts/*.log; proof script header documents Bun requirement"
   ],
   "pending": [
-    "Screenshot of the DoraHacks build/submission page under docs/submission/ - pending: shared Chrome relay navigate timed out at 2026-12-31 17:04-17:07 UTC and headless Edge hit DoraHacks' 'confirm you are human' bot check; API + public listing evidence recorded in docs/submission/dorahacks-submission.json",
-    "Deadline extended: DoraHacks API timeline_end 1798822800 = 2027-01-01T17:00:00Z (was 2026-12-29T20:00:00Z). Post-submission work before the new deadline: refresh demo-video.mp4 to cover every section (Learn/Stellar Playbook, Showcase, Marketplace, Verified Handles, Opportunities, Home); add judge-visible evidence/working-now enhancements as new numbered roadmap items; run fresh tests + blind judges; keep origin/main and Pages on latest and the tree clean",
-    "Phase 2/3 NOT SHIPPED: deployed contract of our own / Soroban contract lesson, full Build-on-Stellar workspace (projects/issues/bounties), community-taught classes and events, groups/DMs, real SEP-2 federation server + stellar.toml + wallet ownership proof, editable in-browser code, paid/escrowed marketplace, accounts/sign-in, backend, builder ranking, campaigns, wallet integrations, Telegram mini-app, paste-guard extension"
+    "DoraHacks Build 57727 screenshot under docs/submission/ (P1.5.1 BLOCKED: shared Chrome relay timeouts; headless Edge hit human check) â€” API proof in docs/submission/dorahacks-submission.json",
+    "P1.5.2 refresh demo-video.mp4 to cover every section incl. Lesson 4/5 and custom contracts (current video 2026-12-29 covers Home/Marketplace/Showcase/Handles/Opportunities/Lesson 1)",
+    "P1.5.4 recorded end-to-end browser proof of every flow on the live site + screenshots; 2027-01-01 increment verified by tests, build and live HTTP fetch, not by a new browser click-through",
+    "P1.5.7 fresh blind judges on the current build; P1.5.8 tour onboarding.html not regenerated (guides updated; tour predates Lesson 4/5)",
+    "P1.5.9 confirm DoraHacks Build 57727 read-back via public API once reachable (URLs unchanged)",
+    "Phase 2/3 NOT SHIPPED: real SEP-2 federation server + wallet-signed on-chain handle/bounty writes, in-browser WASM deploy, editable in-browser code, paid/escrowed marketplace, accounts/sign-in, backend, community sections"
   ],
   "honest_labelling": {
-    "verified_handles": "client-side localStorage demo; not on-chain; self-declared; no wallet signature checked",
+    "verified_handles": "client-side localStorage demo; self-declared; no wallet signature checked; read-only resolve against deployed testnet handle-registry contract (browser cannot write on-chain)",
     "marketplace": "free static informational listings linking to sibling repos; not audited by us; no payments/escrow/accounts",
     "testnet_only": true,
-    "browser_ui_check": "lead's 5-tab / Marketplace 6-card browser pass was on b67b5a9; bundle names/sizes unchanged in 4a377bd; evidence worker HTTP-checked 4a377bd live index + hosted video but did not re-click the UI in a browser"
+    "custom_contracts": "three Rust/Soroban contracts deployed on testnet (not mainnet), no audit; the browser calls the pre-deployed completion-cert contract in Lesson 5 and reads the handle-registry contract read-only; in-browser upload/deploy and wallet-signed writes are not built",
+    "browser_ui_check": "2027-01-01 increment verified by npx vitest run (156/11), npm run build, the real Bun proof run, CI Tests/Pages runs and live HTTP fetches of the new bundles; no new browser click-through was recorded for this increment"
   },
   "phase1": {
     "done": 15,
@@ -315,8 +280,8 @@
     "project-memory/STATE.json",
     "project-memory/QUEUE.md"
   ],
-  "commit_note": "13 commits at 08ff559 (= origin/main before this doc-only refresh). Code/live bundle commit remains 4a377bd.",
-  "live_bundle_commit": "4a377bd",
+  "commit_note": "21 commits at 9a542e3 (= origin/main, pushed 2027-01-01); feature commit 30fb5b9 + hygiene commit 9a542e3; code bundle live via Pages run 53064762274.",
+  "live_bundle_commit": "9a542e3",
   "pages_run_4a377bd": {
     "id": "52587357548",
     "name": "Deploy to GitHub Pages",
@@ -326,5 +291,67 @@
     "created_at": "2026-12-29T18:36:24Z",
     "updated_at": "2026-12-29T18:37:06Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52587357548"
+  },
+  "contracts_proof": {
+    "generated_at": "2027-01-01T00:29:22Z",
+    "runner": "Bun 1.3.14 (Node 24.18.0 silently exits -1 after repeated rpc.Server calls; documented in script header)",
+    "script": "scripts/soroban-commons-proof.mjs",
+    "evidence_files": [
+      "scripts/evidence-commons.txt",
+      "scripts/evidence-commons.json"
+    ],
+    "apply_script": "scripts/apply-commons-evidence.mjs",
+    "contracts": {
+      "completionCert": "CBOEI7NGOGP2E4XRT3ER5U4NDI7EMMV6ROKVIJCD4QJRCSW4OGCD5YWB",
+      "handleRegistry": "CDI3NGOMNWTEUZ5DX4PKRQFLIDPIMEI6CLP3MWE37U5DGYZRBNSTXQKR",
+      "bountyRegistry": "CAYMZ6SZFPEB3KH6S553B6NQCZABGWHFCHAQ6UI54GS4VRTNA2XHT5KX"
+    },
+    "transactions": 14,
+    "confirmed_success": 14,
+    "all_confirmed": true,
+    "ledgers": "6547920-6547937",
+    "sources": [
+      "contracts/completion-cert/src/lib.rs",
+      "contracts/handle-registry/src/lib.rs",
+      "contracts/bounty-registry/src/lib.rs"
+    ],
+    "lesson": "src/lesson/lesson5.js (Lesson 5 â€” Issue a completion certificate on Soroban, 4 steps)",
+    "surface": [
+      "src/App.jsx ProofStrip",
+      "src/pages/Showcase.jsx custom contracts block",
+      "src/handles/HandleDemo.jsx read-only on-chain registry panel",
+      "src/lesson/lesson5.js CERT_CONTRACT_ID"
+    ],
+    "note": "Host Rust unit tests: run with MSVC toolchain; result tracked in docs/EVIDENCE.md Â§1b / SESSION_LOG."
+  },
+  "phase1_5": {
+    "P1.5.1": "BLOCKED (DoraHacks page screenshot; shared relay timeouts / human check)",
+    "P1.5.2": "NOT DONE (video refresh)",
+    "P1.5.3": "DONE 2027-01-01 (3 custom Rust contracts, 14/14 confirmed txs, Lesson 5, proof strip, Showcase block, read-only handle registry)",
+    "P1.5.4": "NOT DONE (new recorded browser proof/screenshots)",
+    "P1.5.5": "DONE 2027-01-01 (156 tests in 11 files; CI Tests 53064760704 success)",
+    "P1.5.6": "DONE 2027-01-01 (docs/EVIDENCE.md updated, linked from README/guide)",
+    "P1.5.7": "NOT DONE (no fresh blind judges)",
+    "P1.5.8": "PARTIAL 2027-01-01 (FEATURE-GUIDE refreshed; tour onboarding.html not regenerated)",
+    "P1.5.9": "NOT DONE / pending public API read-back; URLs unchanged so no Build 57727 edit needed"
+  },
+  "pages_run_9a542e3": {
+    "id": "53064762274",
+    "name": "Deploy to GitHub Pages",
+    "status": "completed",
+    "conclusion": "success",
+    "head_commit": "9a542e3",
+    "created_at": "2027-01-01T00:49:28Z",
+    "updated_at": "2027-01-01T00:50:01Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064762274"
+  },
+  "tests_ci_9a542e3": {
+    "workflow": "Tests",
+    "run_id": "53064760704",
+    "head_commit": "9a542e3",
+    "conclusion": "success",
+    "created_at": "2027-01-01T00:49:27Z",
+    "updated_at": "2027-01-01T00:50:06Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064760704"
   }
 }
