@@ -26,7 +26,7 @@
     "id": 57727,
     "url": "https://dorahacks.io/build/57727",
     "name": "Constella / Stellar Commons",
-    "vision": "A frontend-only interactive Stellar learning platform: three click-to-run lessons that submit real testnet payments and trustlines from the browser, a verified handles demo, an honest showcase, and a free marketplace of sibling hackathon tools.",
+    "vision": "A frontend-only interactive Stellar learning platform with five click-to-run lessons (three classic and two Soroban), three custom Rust/Soroban contracts proven on testnet, a read-only on-chain handle registry, an eight-project showcase and a free marketplace of sibling hackathon tools.",
     "image_url": "#7b6cff",
     "github_url": "https://github.com/glorybuilds/stellar-playbook",
     "demo_url": "https://glorybuilds.github.io/stellar-playbook/",
@@ -36,17 +36,25 @@
       "https://glorybuilds.github.io/stellar-playbook/",
       "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
     ],
-    "description_length": 2063,
+    "description_length": 3140,
     "team_description": "Constella / Stellar Commons is built by the glorybuilds team (GitHub: glorybuilds). Everything is public, open source, and runnable by judges with npm install and npm run dev.",
     "telegram_username": "jaero_yt",
     "discord": "dhillic",
     "is_private": false,
     "review_status": 1,
     "created_at_platform": "2026-12-31T18:32:36",
-    "updated_at_platform": "2026-12-31T18:32:37",
+    "updated_at_platform": "2027-01-02T00:39:51",
     "edit_time_epoch": 1798713156,
     "edit_time_utc": "2026-12-31T10:32:36Z",
-    "how_created": "POST /api/v1/hub/buidls/v2 from the signed-in dorahacks.io tab (same-origin fetch with the session cookie and x-csrf-token header) after the UI Create-Build modal froze repeatedly in the shared browser. Response: HTTP 200 with the created build object id 57727."
+    "how_created": "POST /api/v1/hub/buidls/v2 from the signed-in dorahacks.io tab (same-origin fetch with the session cookie and x-csrf-token header) after the UI Create-Build modal froze repeatedly in the shared browser. Response: HTTP 200 with the created build object id 57727.",
+    "vision_length": 287,
+    "description_headings": [
+      "## The opportunity",
+      "## What this addresses",
+      "## Production readiness",
+      "## Links"
+    ],
+    "video_status": "STALE - demo-video.mp4 recorded 2026-12-29, 163.21 s, 6,565,602 bytes, predates Lessons 4-5 and the custom Rust contracts; hosted URL HTTP 200 video/mp4; stale-video gap stated in the live BUIDL description and DONE.md; refresh NOT DONE before deadline."
   },
   "application": {
     "id": 63488,
@@ -157,5 +165,98 @@
       "bytes": 271995
     },
     "note": "Read-back after the 2027-01-01 Phase 1.5 increment. Repo, live site and video URLs are unchanged, so no Build 57727 field edit was needed."
+  },
+  "live_update_2027_01_01": {
+    "checked_at_utc": "2027-01-01T16:42:02Z",
+    "method": "Signed-in Chrome tab (handle eleven-smg) same-origin fetch PATCH /api/v1/hub/buidls/57727 with session cookie + x-csrf-token header; then signed-in GET /api/v1/hub/hackathons/2507/buidls/me and anonymous public GETs.",
+    "patch": {
+      "url": "https://dorahacks.io/api/v1/hub/buidls/57727",
+      "method": "PATCH",
+      "http": 200,
+      "fields": [
+        "description",
+        "vision"
+      ],
+      "description_length": 3140,
+      "vision_length": 287,
+      "headings": [
+        "The opportunity",
+        "What this addresses",
+        "Production readiness",
+        "Links"
+      ],
+      "removed": [
+        "The problem",
+        "Honest limitations",
+        "stale 114 tests / 3 lessons claims",
+        "open-limitation claims for shipped tour and custom contracts"
+      ],
+      "response_updated_at_platform": "2027-01-02T00:39:51",
+      "note": "Platform updated_at is UTC+8; corresponds to 2027-01-01T16:39:51Z."
+    },
+    "readback_signed_in": {
+      "endpoint": "GET /api/v1/hub/hackathons/2507/buidls/me",
+      "http": 200,
+      "application": {
+        "id": 63488,
+        "buidl_id": 57727,
+        "status": 4,
+        "tracks": [
+          {
+            "id": 4848,
+            "name": "Default Track"
+          }
+        ],
+        "submit_time": 1798713287
+      }
+    },
+    "readback_public_build_api": {
+      "http": 200,
+      "id": 57727,
+      "name": "Constella / Stellar Commons",
+      "description_length": 3140,
+      "vision_length": 287,
+      "updated_at_platform": "2027-01-02T00:39:51",
+      "headings": [
+        "## The opportunity",
+        "## What this addresses",
+        "## Production readiness",
+        "## Links"
+      ],
+      "has_problem_heading": false,
+      "github_url": "https://github.com/glorybuilds/stellar-playbook",
+      "demo_url": "https://glorybuilds.github.io/stellar-playbook/",
+      "demo_video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
+    },
+    "readback_public_build_page": {
+      "url": "https://dorahacks.io/build/57727",
+      "http": 200,
+      "bytes": 274868,
+      "contains_the_opportunity": true,
+      "contains_production_readiness": true,
+      "contains_the_problem": false
+    },
+    "public_urls_at_check": {
+      "repo": {
+        "url": "https://github.com/glorybuilds/stellar-playbook",
+        "http": 200
+      },
+      "live_demo": {
+        "url": "https://glorybuilds.github.io/stellar-playbook/",
+        "http": 200
+      },
+      "onboarding": {
+        "url": "https://glorybuilds.github.io/stellar-playbook/onboarding.html",
+        "http": 200,
+        "content_length": 1381077
+      },
+      "demo_video": {
+        "url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+        "http": 200,
+        "content_type": "video/mp4",
+        "content_length": 6565602
+      }
+    },
+    "video_gap": "Demo video still recorded 2026-12-29 (predates Lessons 4-5 and custom contracts); not re-recorded before the 17:00 UTC deadline. Live BUIDL description and repo docs state the exact gap; not claimed current."
   }
 }

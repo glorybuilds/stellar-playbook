@@ -154,7 +154,7 @@ Asset used: **CENT** (asset code), minted amount **1000000000** raw i128 base un
 | 4. Deploy the Stellar Asset Contract | The issuer submits `Operation.createStellarAssetContract({ asset })` through `rpc.Server.prepareTransaction` → `sendTransaction`, polls raw JSON-RPC `getTransaction` until `SUCCESS`, and derives the deterministic contract id with `new Asset(code, issuer).contractId(Networks.TESTNET)`. | "Stellar Asset Contract deployed in ledger <n>.", **Contract id**, **Deploy tx**, **Ledger**, the offline-derivation note, the link **Open the contract on stellar.expert ↗**, and **Open the deploy transaction ↗**. |
 | 5. Mint through the contract and read it back | Invokes `mint(recipient, 1000000000)` via `Operation.invokeContractFunction` (signed by the issuer, the SAC admin), then reads `name()`, `symbol()`, `decimals()` and `balance()` with read-only `simulateTransaction` calls (no signature, nothing submitted). | "mint() confirmed in ledger <n>; the contract reports balance 100.0000000 CENT.", **Mint tx**, **Ledger**, **Contract**, **name()**, **symbol()**, **decimals()**, **balance() raw i128** (`1000` was used for the recorded smoke asset — the lesson mints 1000000000; both are reported exactly as returned), **balance() formatted**, a read-only simulation ledger note, the link **Open the mint transaction on stellar.expert ↗** and **Open the contract on stellar.expert ↗**. |
 
-**Honest limits of Lesson 4:** it deploys the built-in Stellar Asset Contract (no WASM upload in this lesson — Lesson 5 calls our own pre-deployed Rust contract instead; in-browser contract deployment is not built). The step poll reads raw JSON-RPC `getTransaction` because the SDK 13.3.0 parsed `getTransaction` throws "Bad union switch" on some host-function result metas; the raw response carries the same status and ledger. A known real proof run (contract `CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3`, deploy ledger 6542703, mint ledger 6542705) is in `docs/EVIDENCE.md` §1a and `scripts/evidence-soroban.txt`.
+**Scope of Lesson 4:** it deploys the built-in Stellar Asset Contract (no WASM upload in this lesson — Lesson 5 calls our own pre-deployed Rust contract instead; in-browser contract deployment is not built). The step poll reads raw JSON-RPC `getTransaction` because the SDK 13.3.0 parsed `getTransaction` throws "Bad union switch" on some host-function result metas; the raw response carries the same status and ledger. A known real proof run (contract `CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3`, deploy ledger 6542703, mint ledger 6542705) is in `docs/EVIDENCE.md` §1a and `scripts/evidence-soroban.txt`.
 
 ### 3.7 Lesson 5 — Issue a completion certificate on Soroban (4 steps)
 
@@ -167,7 +167,7 @@ Uses our own Rust contract `contracts/completion-cert`, already deployed on Stel
 | 3. Issue the `stellar_basics` certificate | The issuer signs a real Soroban transaction calling `issue(issuer, learner, "stellar_basics")` on the `completion-cert` contract via `Operation.invokeContractFunction` → `rpc.Server.prepareTransaction` (simulation + auth) → `sendTransaction`; the contract checks `require_auth()` on the issuer, stores the certificate, increments the learner's count, returns the new id. The lesson reads `total_issued()` back to learn the certificate id. | Certificate id (#1 on a fresh contract instance, higher on repeats), **Issue tx**, **Ledger**, **Contract**, link to the transaction and contract on stellar.expert, and "Certificate #N issued and stored by the contract in ledger L." |
 | 4. Read the certificate back from the contract | Read-only `simulateTransaction` calls (nothing signed, nothing submitted): `get_certificate(id)` returns `{ id, issuer, learner, course, awarded_at }`, and `certificate_count(learner)` returns how many certificates the learner holds. The step fails honestly if the returned issuer/learner do not match this run's keys. | "The contract confirms certificate #N: “stellar_basics” for the learner, issued by the issuer.", **certificate id**, **issuer**, **learner**, **course**, **awarded_at (unix)**, **certificate_count(learner)**, **Contract**, the simulation ledger note and a contract link. |
 
-**Honest limits of Lesson 5:** the contract is already deployed (the browser does not upload WASM or deploy contracts); the certificate id is derived from `total_issued()` after the call, so a concurrent issuer on the same shared testnet instance could theoretically race (the step-4 read then fails honestly if the issuer/learner do not match). It runs on testnet only.
+**Scope of Lesson 5:** the contract is already deployed (the browser does not upload WASM or deploy contracts); the certificate id is derived from `total_issued()` after the call, so a concurrent issuer on the same shared testnet instance could theoretically race (the step-4 read then fails honestly if the issuer/learner do not match). It runs on testnet only.
 
 ### 3.8 Not built in Learn
 
@@ -347,7 +347,7 @@ npm run preview  # serve the production build locally
 
 ---
 
-## 9. Known limits and honest gaps
+## 9. Production readiness
 
 | Area | Status |
 |---|---|

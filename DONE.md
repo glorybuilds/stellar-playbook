@@ -1,17 +1,18 @@
 # Constella / Stellar Commons — Phase 1 Completion Evidence (DONE)
 
-**What this is:** the verified completion record for the Phase 1 submission of **Constella / Stellar Commons** (formerly *Stellar Playbook*; "Stellar Playbook" is now only the name of the Learn section). Phase 1 is a **frontend-only** Vite + React + `@stellar/stellar-sdk` MVP: no backend, no database, no API keys. Everything below was checked against the real repository, real test output and real Stellar testnet transactions. Nothing here is planned work — planned and unbuilt features are listed under [Honest remaining gaps](#honest-remaining-gaps-phase-23--not-shipped).
+**What this is:** the verified completion record for the Phase 1 submission of **Constella / Stellar Commons** (formerly *Stellar Playbook*; "Stellar Playbook" is now only the name of the Learn section). Phase 1 is a **frontend-only** Vite + React + `@stellar/stellar-sdk` MVP: no backend, no database, no API keys. Everything below was checked against the real repository, real test output and real Stellar testnet transactions. Nothing here is planned work — planned and unbuilt features are listed under [Remaining roadmap gaps](#remaining-roadmap-gaps-phase-23--not-shipped).
 
 - **Repository:** <https://github.com/glorybuilds/stellar-playbook> (public, `main`, MIT)
 - **Live app:** <https://glorybuilds.github.io/stellar-playbook/>
 - **Guided tour (offline, self-contained):** [`docs/tour/onboarding.html`](docs/tour/onboarding.html) — double-click to open
 - **Feature guide:** [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)
-- **Recorded demo video (in repo + hosted on GitHub Pages):** [`demo-video.mp4`](demo-video.mp4) · <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4> (HTTP 200, verified 18:53 UTC)
+- **Recorded demo video (in repo + hosted on GitHub Pages):** [`demo-video.mp4`](demo-video.mp4) · <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4> (HTTP 200; verified 2027-01-01 16:5x UTC; recorded 2026-12-29 and predates Lessons 4-5 and the custom contracts - exact gap stated below)
 - **DoraHacks BUIDL submission:** **SUBMITTED** — **Build 57727** <https://dorahacks.io/build/57727>, application id **63488**, *Stellar Hacks: Full Orbit* (hackathon 2507), Default Track, submitted 2026-12-31 10:34:47 UTC; links include repo, live site and hosted demo video; proof [`docs/submission/dorahacks-submission.json`](docs/submission/dorahacks-submission.json) (API observations; screenshot pending) — see [`SUBMISSION.md`](SUBMISSION.md) and [`project-memory/STATE.json`](project-memory/STATE.json)
 - **Snapshot time of this document:** 2026-12-31 11:00 UTC (first written 2026-12-29 16:50–17:52 UTC, refreshed 18:58 and 19:23 UTC on 2026-12-29, then 2026-12-31 10:40–11:00 UTC after the DoraHacks submission; deadline extended to 2027-01-01 17:00 UTC). **Phase 1.5 update (2026-12-31 evening UTC, refreshed 2027-01-01 13:05 UTC — see “Final verification — 2027-01-01” below):** see the new section [Phase 1.5 — post-submission hardening](#phase-15--post-submission-hardening-2026-12-31) below; Sections 1–9 are the Phase 1 record as of 11:00 UTC and are kept for history.
 
-### Final verification — 2027-01-01 (13:05 UTC)
+### Final verification - 2027-01-01 (13:05 UTC)
 
+- **Live DoraHacks BUIDL 57727 updated 2027-01-01 16:39 UTC:** description now 3,140 chars with headings **The opportunity**, **What this addresses**, **Production readiness** and **Links** (no "The problem" / "Honest limitations"); vision refreshed. PATCH `/api/v1/hub/buidls/57727` returned HTTP 200 from the signed-in tab; signed-in `GET /api/v1/hub/hackathons/2507/buidls/me` returned application 63488 status 4, Default Track 4848; public build API HTTP 200 (desc 3,140 chars, headings match, links present) and public build page HTTP 200 (274,868 bytes, contains The opportunity + Production readiness, no The problem). Proof in [`docs/submission/dorahacks-submission.json`](docs/submission/dorahacks-submission.json) `live_update_2027_01_01`.
 - **Repository / live:** <https://github.com/glorybuilds/stellar-playbook> · <https://glorybuilds.github.io/stellar-playbook/> (HTTP 200; serves `assets/index-XDdmefeB.js` 214,651 bytes, HTTP 200; `demo-video.mp4` HTTP 200, 6,565,602 bytes — checked 2027-01-01 13:04 UTC by `fetch`).
 - **Tests:** `npx vitest run` -> **11 files passed, 156 tests passed** (2027-01-01).
 - **Build:** `npm run build` (vite 5.4.21) -> green; 68 modules; `dist/assets/index-XDdmefeB.js` 214.65 kB, `soroban-BZjfBm1X.js` 946.70 kB.
@@ -45,7 +46,7 @@
 
 - Full logs: [`scripts/evidence-commons.txt`](scripts/evidence-commons.txt), [`scripts/evidence-commons.json`](scripts/evidence-commons.json), [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §1b.
 - **DoraHacks:** Build 57727 <https://dorahacks.io/build/57727>, application 63488, *Stellar Hacks: Full Orbit*, status 4 (submitted 2026-12-31 10:34:47 UTC); proof [`docs/submission/dorahacks-submission.json`](docs/submission/dorahacks-submission.json).
-- **Honest gaps still open:** DoraHacks page screenshot (blocked by shared-Chrome relay timeouts / human check), demo video refresh (current video recorded 2026-12-29, predates Lesson 4/5 and the custom contracts), guided tour `docs/tour/onboarding.html` **DONE** — full rebuild 2027-01-01 13:27 UTC → 13:35 UTC (docs/tour/slides.json created), 15 slides (7 fresh live captures + 8 2026-12-29 carries), 55 callouts, 2.2 MB, served live at `/onboarding.html` via Pages (tested 13:35 UTC, HTTP 200, 1,381,077 bytes); slide 7 updated with live Lesson 5 run screenshot (4/4 steps done, tx hashes to ledger 6557213); verified via Playwright `file://` test (0 external requests, 0 page errors). Live Lesson 5 e2e verified: 4/4 steps done, real tx hashes, no secrets exposed. fresh blind judges not re-run. None of these are claimed as done.
+- **Remaining gaps (not claimed done):** DoraHacks page screenshot blocked (shared-Chrome relay navigation timeouts / human check; live BUIDL fields updated and read back via the signed-in tab, proof in `docs/submission/dorahacks-submission.json`); demo video refresh NOT DONE (`demo-video.mp4` recorded 2026-12-29, 163.21 s, 6,565,602 bytes, predates Lesson 4/5 and the three custom contracts - stated in the live BUIDL description); fresh blind judges not re-run (P1.5.7); fresh recorded browser click-through of every flow not done (P1.5.4). DONE and verified 2027-01-01: 15-slide / 55-callout guided tour, live Lesson 5 browser run (4/4 steps, tx `dcd06eb7...`, ledger 6557213), live BUIDL 57727 description updated with "The opportunity", "What this addresses" and "Production readiness" (read back via API).
 
 ---
 
@@ -323,24 +324,23 @@ npm run preview  # serve the production build locally
 
 ---
 
-## 10. Honest remaining gaps (Phase 2/3 — NOT shipped)
+## 10. Remaining roadmap gaps (Phase 2/3 - NOT shipped)
 
-These are **not** in the build and are not claimed anywhere in the UI, README or this document:
+These are **not** in the build and are not claimed anywhere in the UI, README or this document. Solved Phase 1 items (custom Rust contracts, the Soroban contract lessons, the guided tour) were removed from this list on 2027-01-01.
 
-- **No deployed smart contract of our own and no Soroban contract lesson.** (The Showcase links to Stellar's Soroban docs and example contracts; we wrote no contract.)
-- **No full Build-on-Stellar section**: project pages (public/private), issue boards, bounties, applications, guides are not built.
+- **No full Build-on-Stellar section**: project pages (public/private), issue boards, bounties, applications and guides are not built.
 - **No community-taught classes or events.**
 - **No groups, DMs, chat or payments between users.**
 - **No accounts or sign-in**, no backend/database, nothing syncs across devices or browsers.
-- **Verified Handles is a demo only**: `localStorage` registry, self-declared mappings, **no wallet signature / ownership proof**, no real SEP-2 federation server, no `stellar.toml`, no on-chain registry, one-time tags do not actually expire server-side. Demo seed keys are sample data whose secrets were discarded (never send funds to them).
+- **Verified Handles is a demo plus a read-only on-chain registry panel**: the client-side registry is `localStorage` and self-declared, **no wallet signature / ownership proof** is checked, there is no real SEP-2 federation server or `stellar.toml`, and the deployed `handle-registry` contract is only read from the browser (writing handles on-chain needs a wallet and is Phase 2). One-time tags do not expire server-side. Demo seed keys are sample data whose secrets were discarded (never send funds to them).
 - **No editable in-browser code**: "Show me the code" panels are read-only; only Lesson 3 has editable amount/memo inputs.
+- **No in-browser contract deployment or on-chain writes**: Lessons 4-5 and the three custom contracts were deployed by the proof script and call the deployed contracts; uploading WASM or deploying from the browser is not built.
 - **Marketplace is static and free**: no paid listings, checkout, payments, escrow, accounts, search or submission form; external sibling projects are curated by hand and **not audited by us**; their links can change after 2026-12-29.
 - **Showcase and Opportunities are static link lists** verified 2026-12-29; no live data fetching and no deadline tracking.
 - **No builder ranking, campaigns, Telegram mini-app, paste-guard extension or wallet integrations.**
-- **Demo video has no external video-host upload**: it is recorded, committed (`4a377bd`) and hosted at the GitHub Pages URL (HTTP 200, 6,565,602 bytes, video/mp4); no YouTube/other external upload exists, and none is needed while that URL returns 200.
-- **Working tree / commit history:** the 2026-12-29 evidence refresh was committed and pushed as `98dd931` (2026-12-31 09:50:46 UTC); the submission tracker update + `docs/submission/dorahacks-submission.json` was committed as `137d2bb` (11:19:45 UTC); the STATE/QUEUE evidence refresh as `08ff559` (11:52:06 UTC). `origin/main` = `08ff559` with 13 commits before this doc-only refresh; the code/live bundle is still the `4a377bd` build. This refresh commits only the doc corrections; a parallel worker's uncommitted Soroban-proof edits in `src/lesson/` and `scripts/` remain untouched in the working tree.
-- **DoraHacks screenshot pending** (see §9): the submission is proven by the API responses in `docs/submission/dorahacks-submission.json` and the public hackathon builds list (anonymous re-check 17:02 UTC), not by a captured page screenshot.
-- **Browser click-through note**: the lead's browser pass (5 tabs, Marketplace 6 cards) was on `b67b5a9`; `4a377bd` serves the identical bundle names/sizes (`assets/index-BFZkLT1z.js` + `assets/index-C_7dRMV1.css`, no `src/` change). The evidence worker HTTP-checked `4a377bd` live (index 200, hosted video 200) at 18:44 and 18:53 UTC but did not re-click the UI in a browser after the final commit.
+- **Demo video refresh NOT DONE**: `demo-video.mp4` (1920x1080, 163.21 s, 6,565,602 bytes) was recorded 2026-12-29 from the live site and covers Lesson 1 plus the then-current Home, Marketplace, Showcase, Handles and Opportunities; it predates Lessons 4-5, the three custom Rust contracts, the on-chain handle registry panel and the Home proof strip. It is hosted at the GitHub Pages URL (HTTP 200, video/mp4) with no external video-host upload. The live site and the rebuilt 15-slide guided tour show the current build; the stale-video gap is stated in the live BUIDL description.
+- **DoraHacks page screenshot pending / blocked**: browser navigation to the BUIDL page timed out through the shared Chrome relay and a headless attempt hit the human check. The live BUIDL description and fields were updated and read back through the signed-in DoraHacks tab (same-origin API, recorded in `docs/submission/dorahacks-submission.json`) and verified anonymously; no page screenshot is claimed.
+- **Recorded browser passes (2027-01-01)**: the rebuilt guided tour passed a Playwright `file://` navigation test (15 slides, 55 callouts, 0 external requests, 0 page errors); Lesson 5 passed a live browser end-to-end run (4/4 steps done, real completion-certificate tx `dcd06eb7...` ledger 6557213, no secrets exposed, redacted screenshot `docs/screenshots/live-2027-01-01-lesson5-run.jpg`). A fresh recorded click-through of **every** tab/flow (P1.5.4) and fresh blind judges (P1.5.7) are NOT DONE.
 
 ---
 
