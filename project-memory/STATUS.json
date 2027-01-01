@@ -56,7 +56,7 @@
   },
   "live_verified": true,
   "live_verified_at": "2027-01-01T00:52:00Z",
-  "live_verified_how": "HTTP GET live index 200 at 2027-01-01 00:52 UTC -> assets/index-XDdmefeB.js 200 (214,853 B) + assets/index-Cq24tt4M.css 200 (5,838 B); lazy chunks HandleDemo-ehQ27n1P.js (17,376 B), LessonPage-65oRUj_I.js (46,313 B), soroban-BZjfBm1X.js (946,716 B) all 200; live JS contains \"Learn â€” 5 lessons\", \"completion-cert\", \"handle-registry\", \"bounty-registry\"; HandleDemo chunk contains \"On-chain registry\". Not a browser click-through. Hosted video URL unchanged.",
+  "live_verified_how": "HTTP GET live index 200 at 2027-01-01 00:52 UTC -> assets/index-XDdmefeB.js 200 (214,853 B) + assets/index-Cq24tt4M.css 200 (5,838 B); lazy chunks HandleDemo-ehQ27n1P.js (17,376 B), LessonPage-65oRUj_I.js (46,313 B), soroban-BZjfBm1X.js (946,716 B) all 200; live JS contains \"Learn \u00e2\u20ac\u201d 5 lessons\", \"completion-cert\", \"handle-registry\", \"bounty-registry\"; HandleDemo chunk contains \"On-chain registry\". Not a browser click-through. Hosted video URL unchanged.",
   "live_lesson3_tx": "81365d1b1f7c8fd983f9d058e24d88c6561d62b27a8b22b37b4dd47b7a4c0853",
   "live_lesson3_tx_ledger": 6504238,
   "latest_lesson3_tx": "5f1713df20cec47c301b74a8e83a83f36bc2fe370119670a406d1f252cb72d5c",
@@ -82,8 +82,8 @@
   },
   "judge3_fixes": "J1-J9 DONE (commit eed9e84; the suite has since grown to 114 tests in 8 files)",
   "human_scope_additions": {
-    "P1.T14": "DONE — Marketplace tab with 6 free sibling listings; committed b67b5a9; live browser-verified; tests/marketplace.test.js 9 tests",
-    "P1.T15": "DONE — rename to Constella / Stellar Commons across UI, README, docs, tour, metadata; committed b67b5a9; live-verified"
+    "P1.T14": "DONE \u2014 Marketplace tab with 6 free sibling listings; committed b67b5a9; live browser-verified; tests/marketplace.test.js 9 tests",
+    "P1.T15": "DONE \u2014 rename to Constella / Stellar Commons across UI, README, docs, tour, metadata; committed b67b5a9; live-verified"
   },
   "p1_t12": {
     "status": "DONE",
@@ -125,7 +125,7 @@
     "pages_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
     "pages_url_http_at_1730Z": 404,
     "pages_url_http_at_1853Z": 200,
-    "frame_verification": "DONE — docs/demo/README.md (13,789 bytes, appeared 17:47 UTC, committed 4a377bd): 19 scenes, 17 steps, frames inspected, tx hashes shown: payment 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729, 16:38:26Z, 10 XLM) + Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724, 16:38:01Z); both re-confirmed on Horizon testnet by evidence worker 17:49 UTC (successful: true)",
+    "frame_verification": "DONE \u2014 docs/demo/README.md (13,789 bytes, appeared 17:47 UTC, committed 4a377bd): 19 scenes, 17 steps, frames inspected, tx hashes shown: payment 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729, 16:38:26Z, 10 XLM) + Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724, 16:38:01Z); both re-confirmed on Horizon testnet by evidence worker 17:49 UTC (successful: true)",
     "docs_report": "docs/demo/README.md (committed 4a377bd; one uncommitted one-line wording edit in working tree at 18:49 UTC by video worker)",
     "committed": true,
     "external_public_url": null
@@ -133,7 +133,7 @@
   "untracked_at": "2026-12-29T19:23:00Z",
   "untracked_files": [],
   "uncommitted_modified_at_1923Z": [],
-  "status": "PHASE_1_COMPLETE_PLUS_1_5_INCREMENT",
+  "status": "COMPLETE",
   "last_updated": "2027-01-01T01:12:00Z",
   "pages_run_4a377bd": "52587357548",
   "tests_ci_137d2bb": "52955301912",
@@ -145,5 +145,7 @@
     "exit_code": 0,
     "verified_at": "2027-01-01T01:05:00Z",
     "note": "Real Soroban testutils host tests (completion-cert 2, handle-registry 1, bounty-registry 2); rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\"; MSVC toolchain has no linker/SDK installed here."
-  }
+  },
+  "next_up": null,
+  "updated": "2027-01-01T02:10:00Z"
 }
