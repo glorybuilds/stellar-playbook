@@ -356,7 +356,9 @@
     "P1.5.6": "DONE 2027-01-01 (docs/EVIDENCE.md updated, linked from README/guide)",
     "P1.5.7": "NOT DONE (no fresh blind judges)",
     "P1.5.8": "PARTIAL 2027-01-01 (FEATURE-GUIDE refreshed; tour onboarding.html not regenerated)",
-    "P1.5.9": "DONE 2027-01-01 \u2014 anonymous GET /api/v1/hub/buidls/57727 HTTP 200 (id 57727, name, review_status 1, github/demo/demo_video URLs) + build page HTTP 200 (271,995 bytes); URLs unchanged so no Build 57727 edit; recorded in docs/submission/dorahacks-submission.json readback_2027_01_01"
+    "P1.5.9": "DONE 2027-01-01 \u2014 anonymous GET /api/v1/hub/buidls/57727 HTTP 200 (id 57727, name, review_status 1, github/demo/demo_video URLs) + build page HTTP 200 (271,995 bytes); URLs unchanged so no Build 57727 edit; recorded in docs/submission/dorahacks-submission.json readback_2027_01_01",
+    "C6_Rust_host_unit_tests": "DONE",
+    "C8_Remaining_Phase_1_5_items": "PARTIAL (DoraHacks screenshot pending, video refresh pending)"
   },
   "pages_run_9a542e3": {
     "id": "53064762274",
