@@ -1,39 +1,38 @@
 {
-  "updated": "2027-01-01T01:05:00Z",
+  "updated": "2027-01-01T01:12:00Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_extended": true,
-  "commit": "1c070e5",
-  "commit_full": "1c070e5806c5cf541781a6685ebef2220af56532",
-  "commit_subject": "Phase 1.5 final: Update docs/EVIDENCE.md with actual contract IDs and proofs",
-  "commit_date_utc": "2027-01-01T00:56:27Z",
-  "origin_main": "1c070e5",
-  "commit_count": 22,
-  "live_commit": "1c070e5",
+  "commit": "32aff2e",
+  "commit_full": "32aff2e7c72c55918c54b95b6901aa772519729b",
+  "commit_subject": "Phase 1.5: 2027-01-01 refresh - contract host tests 5/5 (test-contracts.mjs), trackers, EVIDENCE/README/FEATURE-GUIDE/DONE, untrack dist",
+  "commit_date_utc": "2027-01-01T01:08:52Z",
+  "origin_main": "32aff2e",
+  "commit_count": 23,
+  "live_commit": "32aff2e",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
   "pages_run": {
+    "id": "53067047356",
+    "name": "Deploy to GitHub Pages",
+    "status": "completed",
+    "conclusion": "success",
+    "head_commit": "32aff2e",
+    "created_at": "2027-01-01T01:09:14Z",
+    "updated_at": "2027-01-01T01:09:45Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356"
+  },
+  "pages_run_previous": {
     "id": "53065648391",
     "name": "Deploy to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
     "head_commit": "1c070e5",
-    "created_at": "2027-01-01T00:56:5xZ",
     "updated_at": "2027-01-01T00:58:00Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648391"
-  },
-  "pages_run_previous": {
-    "id": "52960407775",
-    "name": "Deploy to GitHub Pages",
-    "status": "completed",
-    "conclusion": "success",
-    "head_commit": "08ff559",
-    "created_at": "2026-12-31T11:58:04Z",
-    "updated_at": "2026-12-31T11:58:45Z",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/52960407775"
   },
   "pages_run_marketplace": {
     "id": "52533840044",
@@ -108,11 +107,12 @@
     },
     "ci": {
       "workflow": "Tests",
-      "run_id": "53065648442",
-      "head_commit": "1c070e5",
+      "run_id": "53067047310",
+      "head_commit": "32aff2e",
       "conclusion": "success",
-      "updated_at": "2027-01-01T00:57:26Z",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648442"
+      "created_at": "2027-01-01T01:09:14Z",
+      "updated_at": "2027-01-01T01:09:35Z",
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047310"
     }
   },
   "build": {
@@ -244,7 +244,8 @@
     "2027-01-01: docs updated for the increment â€” docs/EVIDENCE.md (1a SAC, 1b custom contracts, 3 tests 156/11, 4 rerun, 5 status matrix), README, FEATURE-GUIDE, DONE.md update section, ROADMAP/QUEUE/STATE/STATUS/PROGRESS/SESSION_LOG/AUDIT",
     "2027-01-01: hygiene â€” .gitignore now ignores contracts/target/ and contracts/*.log; contracts/Cargo.lock committed for reproducible builds; removed stale scripts/evidence-commons-run.log and local contracts/*.log; proof script header documents Bun requirement",
     "2027-01-01: 1c070e5 pushed (docs/EVIDENCE.md + FEATURE-GUIDE refresh; note: also force-added gitignored dist/ — untracked again in the following hygiene commit). CI on 1c070e5: Tests 53065648442 success, Pages 53065648391 success. DoraHacks API + build page read-back 2027-01-01: HTTP 200, URLs unchanged (recorded in docs/submission/dorahacks-submission.json)",
-    "2027-01-01: Rust contract host tests — `node scripts/test-contracts.mjs` (new script; rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\") ran cargo test on real Soroban testutils: 5/5 passed, exit 0 (completion-cert 2, handle-registry 1, bounty-registry 2); docs/EVIDENCE.md §1b, README, FEATURE-GUIDE, DONE.md updated with the real result and the corrected note that the MSVC toolchain has no linker installed here"
+    "2027-01-01: Rust contract host tests — `node scripts/test-contracts.mjs` (new script; rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\") ran cargo test on real Soroban testutils: 5/5 passed, exit 0 (completion-cert 2, handle-registry 1, bounty-registry 2); docs/EVIDENCE.md §1b, README, FEATURE-GUIDE, DONE.md updated with the real result and the corrected note that the MSVC toolchain has no linker installed here",
+    "2027-01-01: 32aff2e pushed (= origin/main, 23 commits): adds scripts/test-contracts.mjs (5/5 Rust host tests, exit 0), untracks the gitignored dist/ force-added in 1c070e5, refreshes docs/EVIDENCE.md (corrected host-test note, §1b 5/5 result), README, FEATURE-GUIDE, DONE.md, dorahacks-submission.json readback_2027_01_01, and all project-memory trackers. CI on 32aff2e: Tests 53067047310 success, Pages 53067047356 success. Live re-checked after deploy: index 200, assets/index-XDdmefeB.js 200 (214,853 B), assets/index-Cq24tt4M.css 200 (5,838 B), demo-video.mp4 HEAD 200 (6,565,602 B)."
   ],
   "pending": [
     "DoraHacks Build 57727 screenshot under docs/submission/ (P1.5.1 BLOCKED: shared Chrome relay timeouts; headless Edge hit human check) â€” API proof in docs/submission/dorahacks-submission.json",
@@ -280,8 +281,8 @@
     "project-memory/STATE.json",
     "project-memory/QUEUE.md"
   ],
-  "commit_note": "22 commits at 1c070e5 (= origin/main, pushed 2027-01-01 00:56Z); docs/tracker refresh commit follows. dist/ was force-added in 1c070e5 and is untracked again by the hygiene commit (dist/ is gitignored; Pages workflow builds it).",
-  "live_bundle_commit": "9a542e3",
+  "commit_note": "23 commits at 32aff2e (= origin/main, pushed 2027-01-01 01:08Z); docs/tracker refresh commit follows. dist/ was force-added in 1c070e5 and removed from tracking in 32aff2e (dist/ stays gitignored; Pages workflow rebuilds it).",
+  "live_bundle_commit": "32aff2e",
   "pages_run_4a377bd": {
     "id": "52587357548",
     "name": "Deploy to GitHub Pages",
@@ -393,5 +394,24 @@
     "created_at": "2027-01-01T00:56:5xZ",
     "updated_at": "2027-01-01T00:58:00Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648391"
+  },
+  "tests_ci_32aff2e": {
+    "workflow": "Tests",
+    "run_id": "53067047310",
+    "head_commit": "32aff2e",
+    "conclusion": "success",
+    "created_at": "2027-01-01T01:09:14Z",
+    "updated_at": "2027-01-01T01:09:35Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047310"
+  },
+  "pages_run_32aff2e": {
+    "id": "53067047356",
+    "name": "Deploy to GitHub Pages",
+    "status": "completed",
+    "conclusion": "success",
+    "head_commit": "32aff2e",
+    "created_at": "2027-01-01T01:09:14Z",
+    "updated_at": "2027-01-01T01:09:45Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356"
   }
 }
