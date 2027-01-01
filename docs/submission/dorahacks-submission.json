@@ -312,6 +312,31 @@
         "docs/demo/storyboard.json",
         "docs/demo/poster.jpg"
       ]
+    },
+    "pages_deploy": {
+      "final_head": "c275cb1",
+      "pages_run": 53169755566,
+      "pages_conclusion": "success",
+      "pages_url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53169755566",
+      "tests_run": 53169755611,
+      "tests_conclusion": "success",
+      "tests_url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53169755611",
+      "live_video": {
+        "url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+        "http": 200,
+        "content_type": "video/mp4",
+        "content_length": 4444478,
+        "range_mp4_ftyp": true
+      },
+      "live_index": {
+        "http": 200,
+        "content_length": 610
+      },
+      "live_onboarding": {
+        "http": 200,
+        "slides": 15
+      },
+      "checked_at_utc": "2027-01-01T17:01:53Z"
     }
   }
 }

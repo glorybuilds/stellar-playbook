@@ -1,27 +1,27 @@
 {
-  "updated": "2027-01-01T16:59:04Z",
+  "updated": "2027-01-01T17:01:53Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_extended": true,
-  "commit": "9d76215",
-  "commit_full": "9d762151aaa337f1335a6e2663c4006ec49ef49c",
-  "commit_subject": "docs: live BUIDL 57727 description refreshed (The opportunity / What this addresses / Production readiness); docs gaps corrected",
-  "commit_date_utc": "2027-01-01T16:42:14Z",
-  "origin_main": "9d76215",
-  "commit_count": 33,
-  "live_commit": "a793736",
+  "commit": "c275cb1",
+  "commit_full": "c275cb17a9b536af41f42090138fa91515ce158b",
+  "commit_subject": "docs: correct live video byte count and remove last stale pending screenshot entry",
+  "commit_date_utc": "2027-01-01T16:59:34Z",
+  "origin_main": "c275cb1",
+  "commit_count": 37,
+  "live_commit": "c275cb1",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
   "pages_run": {
-    "id": "53169384984",
+    "id": "53169755566",
     "name": "Deploy to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_commit": "a793736",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53169384984"
+    "head_commit": "c275cb1",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53169755566"
   },
   "pages_run_previous": {
     "id": "53065648391",
@@ -104,11 +104,11 @@
       "tests/commons-proof.test.js": 5
     },
     "ci": {
-      "run_id": "53169385058",
+      "run_id": "53169755611",
       "workflow": "Tests",
-      "commit": "a793736",
+      "commit": "c275cb1",
       "conclusion": "success",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53169385058"
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53169755611"
     }
   },
   "build": {
@@ -152,7 +152,7 @@
     "pages_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
     "pages_url_bytes": 4444478,
     "pages_url_content_type": "video/mp4",
-    "pages_url_etag": "\"6b37dadb-43d13e\"",
+    "pages_url_etag": "\"6b37dbab-43d13e\"",
     "docs_report": "docs/demo/README.md (refreshed 2027-01-01)",
     "frame_verification": "DONE - recorder log: 10 scenes, all 10 narrated, 8/8 steps okay; frames inspected frame-03 (proof strip/custom contracts), frame-07 (Handles on-chain resolve), frame-09 (outro), no error state. Recording navigates live site and runs read-only on-chain resolve; does not claim new testnet txs.",
     "tx_hashes": null,
@@ -408,7 +408,7 @@
     "updated_at": "2027-01-01T01:09:45Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356"
   },
-  "next_up": "True remaining gaps only: P1.5.4 fresh recorded browser click-through of every tab/flow NOT DONE; P1.5.7 fresh blind judges NOT DONE. Resolved 2027-01-01: demo video refresh DONE + live at Pages HTTP 200 4,444,478 bytes; DoraHacks page screenshots DONE (71,343 + 149,743 bytes); live BUIDL 57727 description updated 16:53 UTC (3,100 chars) with current-video note; Pages run 53169384984 + Tests 53169385058 success on a793736.",
+  "next_up": "Only true remaining gaps: P1.5.4 fresh recorded browser click-through of every tab/flow NOT DONE; P1.5.7 fresh blind judges NOT DONE. Resolved 2027-01-01: refreshed demo video live (4,444,478 B, 100.69 s, 10 scenes; HTTP 200 video/mp4 from Pages run 53169755566 on c275cb1); DoraHacks public page screenshots captured (71,343 + 149,743 B); live BUIDL 57727 description updated 16:53 UTC (3,100 chars) with current-video note; Pages + Tests success.",
   "final_verification_2027_01_01": {
     "verified_at_utc": "2027-01-01T13:04:00Z",
     "vitest": "11 files passed, 156 tests passed (npx vitest run)",
@@ -418,8 +418,8 @@
     "hash_counts": "DONE.md 39 distinct 64-hex values (36 tx hashes + 3 WASM SHA-256); docs/EVIDENCE.md 26 distinct 64-hex values",
     "tour_verification": "2027-01-01 13:30 UTC: file:// Playwright test — title \"Constella / Stellar Commons — guided tour\", 1/15, arrow navigation, dot navigation, End->Finish, Back, 0 external requests, 0 page errors"
   },
-  "live_verified_at": "2027-01-01T16:59:04Z",
-  "live_verified_how": "Live HTTP checks 2027-01-01 16:58 UTC: index HTTP 200 (610 bytes); onboarding.html HTTP 200 (15 slides, 55 callouts); demo-video.mp4 HTTP 200 video/mp4 4,444,478 bytes (etag \"6b37dadb-43d13e\"), range MP4 ftyp; Pages run 53169384984 success + Tests run 53169385058 success on a793736 (media + docs commit that deployed refreshed video and screenshots).",
+  "live_verified_at": "2027-01-01T17:01:53Z",
+  "live_verified_how": "Live HTTP checks 2027-01-01 17:01 UTC on c275cb1: index 200 (610 B); onboarding.html 200 (15 slides); demo-video.mp4 HEAD 200 video/mp4 4,444,478 B, Range 206 MP4 ftyp; Pages run 53169755566 success + Tests run 53169755611 success on c275cb1.",
   "live_update_2027_01_01": {
     "checked_at_utc": "2027-01-01T16:59:04Z",
     "buidl_id": 57727,
