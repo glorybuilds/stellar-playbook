@@ -136,5 +136,26 @@
       "bytes": 271994,
       "title": "Constella / Stellar Commons | Buidls | DoraHacks"
     }
+  },
+  "readback_2027_01_01": {
+    "checked_at_utc": "2027-01-01T00:45:00Z",
+    "method": "anonymous HTTP GETs (no cookies/login)",
+    "build_api": {
+      "url": "https://dorahacks.io/api/v1/hub/buidls/57727",
+      "http": 200,
+      "id": 57727,
+      "name": "Constella / Stellar Commons",
+      "review_status": 1,
+      "is_private": false,
+      "github_url": "https://github.com/glorybuilds/stellar-playbook",
+      "demo_url": "https://glorybuilds.github.io/stellar-playbook/",
+      "demo_video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
+    },
+    "build_page": {
+      "url": "https://dorahacks.io/build/57727",
+      "http": 200,
+      "bytes": 271995
+    },
+    "note": "Read-back after the 2027-01-01 Phase 1.5 increment. Repo, live site and video URLs are unchanged, so no Build 57727 field edit was needed."
   }
 }

@@ -23,10 +23,10 @@
   "next_task": "2027-01-01 increment shipped (commits 30fb5b9 + 9a542e3; 156/11 tests; CI/Pages green on 9a542e3; 3 custom Rust contracts with 14/14 confirmed testnet txs; Lesson 5; on-chain registry panel). Remaining before 17:00 UTC deadline: P1.5.1 screenshot BLOCKED; P1.5.2 video refresh NOT DONE; P1.5.4 e2e browser proof NOT DONE; P1.5.7 blind judges NOT DONE; P1.5.8 tour not regenerated (guide updated); P1.5.9 API read-back pending/reachability. Keep tree clean and origin/main + Pages on latest.",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "deploy_url": "https://glorybuilds.github.io/stellar-playbook/",
-  "live_commit": "9a542e3",
-  "live_commit_note": "Pages run 53064762274 completed/success on 9a542e3 (created 2027-01-01T00:49:28Z, updated 00:50:01Z); live index 200 references assets/index-XDdmefeB.js (214,853 B) + assets/index-Cq24tt4M.css (5,838 B); lazy chunks HandleDemo-ehQ27n1P.js / LessonPage-65oRUj_I.js / soroban-BZjfBm1X.js all 200; live JS contains \"Learn â€” 5 lessons\", \"completion-cert\", \"handle-registry\", \"bounty-registry\", \"On-chain registry\". Verified by HTTP fetch 2027-01-01 00:52 UTC (not a browser click-through).",
-  "pages_run": "53064762274",
-  "pages_run_url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064762274",
+  "live_commit": "1c070e5",
+  "live_commit_note": "Pages run 53065648391 success on 1c070e5 (updated 2027-01-01T00:58:00Z); Tests run 53065648442 success on 1c070e5. dist/ was force-added to git in 1c070e5 and is removed from tracking again in the next commit (dist/ is gitignored and rebuilt by the Pages workflow).",
+  "pages_run": "53065648391",
+  "pages_run_url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648391",
   "pages_run_conclusion": "success",
   "pages_run_previous": {
     "id": "52960407775",
@@ -46,13 +46,11 @@
     "note": "Marketplace + rename build; live browser-verified (5 tabs, Marketplace 6 cards, all Free)"
   },
   "tests_ci": {
-    "run_id": "53064760704",
+    "run_id": "53065648442",
     "workflow": "Tests",
-    "commit": "9a542e3",
+    "commit": "1c070e5",
     "conclusion": "success",
-    "created_at": "2027-01-01T00:49:27Z",
-    "updated_at": "2027-01-01T00:50:06Z",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064760704"
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648442"
   },
   "live_verified": true,
   "live_verified_at": "2027-01-01T00:52:00Z",
@@ -134,8 +132,15 @@
   "untracked_files": [],
   "uncommitted_modified_at_1923Z": [],
   "status": "PHASE_1_COMPLETE_PLUS_1_5_INCREMENT",
-  "last_updated": "2027-01-01T01:00:00Z",
+  "last_updated": "2027-01-01T01:05:00Z",
   "pages_run_4a377bd": "52587357548",
   "tests_ci_137d2bb": "52955301912",
-  "uncommitted_note": "2026-12-29/31 working-tree updates were committed in 98dd931, 137d2bb and 08ff559; this doc-only refresh (DONE/SUBMISSION/STATE/STATUS/trackers + proof JSON) committed on top of 08ff559."
+  "uncommitted_note": "2026-12-29/31 working-tree updates were committed in 98dd931, 137d2bb and 08ff559; this doc-only refresh (DONE/SUBMISSION/STATE/STATUS/trackers + proof JSON) committed on top of 08ff559.",
+  "contracts_host_tests": {
+    "command": "node scripts/test-contracts.mjs",
+    "passed": 5,
+    "failed": 0,
+    "exit_code": 0,
+    "note": "Real Soroban testutils host tests; rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\"; MSVC toolchain has no linker/SDK installed here."
+  }
 }

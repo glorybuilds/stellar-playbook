@@ -118,11 +118,17 @@ through `COMMONS_PROOF` in [`src/pages/evidence.js`](../src/pages/evidence.js) (
 by `node scripts/apply-commons-evidence.mjs`), which powers the Home proof strip, the Showcase
 custom-contracts block, Lesson 5 (`CERT_CONTRACT_ID`) and the Handles on-chain registry panel.
 
+**Host unit tests (2027-01-01):** `node scripts/test-contracts.mjs` → **5/5 passed, exit 0**:
+`completion-cert` — `issue_and_read_back`, `issue_requires_issuer_auth`; `handle-registry` —
+`register_resolve_reverse_release`; `bounty-registry` — `escrow_claim_and_pay`,
+`cancel_refunds_and_rejects_bad_states`. (Compiler warnings only: deprecated
+`soroban_sdk::events::Events::publish`; no failures.)
+
 **How to re-run it yourself:**
 
 ```powershell
 cargo build --manifest-path contracts/Cargo.toml --release --target wasm32v1-none
-rustup run stable-x86_64-pc-windows-msvc cargo test --manifest-path contracts/Cargo.toml
+node scripts/test-contracts.mjs
 bun scripts/soroban-commons-proof.mjs
 node scripts/apply-commons-evidence.mjs
 ```
@@ -130,9 +136,15 @@ node scripts/apply-commons-evidence.mjs
 - **Run the proof script with Bun, not Node.** On this machine Node v24.18.0 silently exits with
   code `-1` / `4294967295` after repeated `@stellar/stellar-sdk` `rpc.Server` calls (reproduced with
   a `getLatestLedger` loop; plain `fetch` loops and Bun 1.3.14 work). The script header documents this.
-- **Run the Rust host tests with the MSVC toolchain on Windows.** The default GNU toolchain's
-  linker fails with `export ordinal too large` when linking the Soroban test harness; the MSVC
-  toolchain links and runs the inline `#[cfg(test)]` tests.
+- **Run the Rust host tests through `scripts/test-contracts.mjs`, not plain `cargo test`.** The
+  contract crates are `cdylib` + `rlib`; on Windows `cargo test` tries to link the `cdylib` DLL and
+  the GNU linker fails with `export ordinal too large` (`collect2.exe: ld returned 1 exit status`).
+  The MSVC Rust toolchain is installed but this machine has no MSVC linker / Windows SDK (and
+  `RUSTUP_TOOLCHAIN` pins the GNU toolchain), so it cannot link either. The script copies the
+  workspace to a temp directory, switches the members to `crate-type = ["rlib"]` for the host test
+  build, shares `contracts/target` and runs `cargo test` there — the real `#[cfg(test)]` tests run
+  against the Soroban SDK testutils. The WASM build command above (`--target wasm32v1-none`) is
+  unaffected and works with the default toolchain.
 - Soroban `Symbol` values cannot contain hyphens, so the contract arguments use `stellar_basics`,
   `orbit_docs`, `orbit_audit`.
 
@@ -190,7 +202,7 @@ node scripts/lesson3-smoke.mjs       # memo payment path
 
 # Our own Rust/Soroban contracts (Lesson 5 + handle registry + bounty escrow):
 cargo build --manifest-path contracts/Cargo.toml --release --target wasm32v1-none
-rustup run stable-x86_64-pc-windows-msvc cargo test --manifest-path contracts/Cargo.toml
+node scripts/test-contracts.mjs         # Rust host unit tests (5/5; rlib workaround for Windows GNU ld)
 bun scripts/soroban-commons-proof.mjs   # 3 deploys + 8 calls, 14/14 confirmed (writes scripts/evidence-commons.*)
 node scripts/apply-commons-evidence.mjs # copy the fresh evidence into src/pages/evidence.js
 ```

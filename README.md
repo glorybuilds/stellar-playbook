@@ -40,12 +40,12 @@ node scripts/lesson3-smoke.mjs       # memo payment + Horizon read-back
 
 # Our own Rust/Soroban contracts (Lesson 5 + handle registry + bounty escrow):
 cargo build --manifest-path contracts/Cargo.toml --release --target wasm32v1-none
-rustup run stable-x86_64-pc-windows-msvc cargo test --manifest-path contracts/Cargo.toml
+node scripts/test-contracts.mjs
 bun scripts/soroban-commons-proof.mjs   # 3 deploys + 8 calls, 14/14 confirmed on Soroban RPC
 node scripts/apply-commons-evidence.mjs # copy the fresh evidence into src/pages/evidence.js
 ```
 
-Run `soroban-commons-proof.mjs` with **Bun**, not Node: Node v24.18.0 silently exits with code -1 after repeated `@stellar/stellar-sdk` `rpc.Server` calls on this machine (Bun 1.3.14 completes the whole proof). On Windows, run the Rust contract tests with the MSVC toolchain (the GNU linker fails with `export ordinal too large` when linking the Soroban test harness).
+Run `soroban-commons-proof.mjs` with **Bun**, not Node: Node v24.18.0 silently exits with code -1 after repeated `@stellar/stellar-sdk` `rpc.Server` calls on this machine (Bun 1.3.14 completes the whole proof). Run the Rust contract host tests with `node scripts/test-contracts.mjs` — plain `cargo test` on Windows fails because the GNU linker hits `export ordinal too large` linking the `cdylib` DLL, so the script tests the crates as `rlib` in a temp copy (real tests, real Soroban testutils; **5/5 pass**).
 
 You can also open the deployed site: **<https://glorybuilds.github.io/stellar-playbook/>** (GitHub Pages, built from `main` by `.github/workflows/pages.yml`). Continuous integration runs `npm test` and `npm run build` on every push (`.github/workflows/test.yml`).
 
@@ -123,7 +123,7 @@ Details and step-by-step status live in [`project-memory/ROADMAP.md`](project-me
 - `src/pages/` — Showcase, Marketplace and Opportunities pages; the seeded/verified data and the full link-verification logs live in `src/pages/seed.js` (Showcase, Opportunities), `src/pages/evidence.js` (the six classic proof transactions, the deployed SAC proof `SOROBAN_PROOF`, and the custom-contract proof `COMMONS_PROOF` shown on Home, Showcase, Lesson 5 and Handles) and `src/pages/marketplace.js` (six Marketplace listings, checked 2026-12-29, PowerShell-safe quick starts).
 - `src/components/CopyButton.jsx` — one Copy button component (Clipboard API + textarea fallback, honest Copy/Copied/Copy failed state, aria-live) used by Showcase and Marketplace; `src/utils/clipboard.js` is the shared helper underneath, shared by every Copy button.
 - `tests/` — vitest suite (all `tests/*.test.js`). Run `npm test`; `docs/EVIDENCE.md` §3 lists the current file count and what each file covers. Includes real network-helper behaviour with mocked `fetch` (Friendbot 429 retry, Horizon transaction confirmation), Soroban helper behaviour against a mocked JSON-RPC endpoint, `sessionStorage` run persistence, and server-rendered React component tests (`react-dom/server`) for Home, Showcase and Marketplace, alongside the existing registry, lesson, seed-data, Marketplace and runner-state tests.
-- `scripts/` — `testnet-smoke.mjs`, `lesson2-smoke.mjs`, `lesson3-smoke.mjs`, `soroban-sac-smoke.mjs`, `soroban-commons-proof.mjs` (run with Bun; deploys + exercises the three custom contracts) and `apply-commons-evidence.mjs` (copies `evidence-commons.json` into `src/pages/evidence.js`), plus their evidence logs (`evidence*.txt`, `evidence-soroban.json`, `evidence-commons.json/.txt`).
+- `scripts/` — `testnet-smoke.mjs`, `lesson2-smoke.mjs`, `lesson3-smoke.mjs`, `soroban-sac-smoke.mjs`, `soroban-commons-proof.mjs` (run with Bun; deploys + exercises the three custom contracts), `test-contracts.mjs` (Rust host unit tests, 5/5) and `apply-commons-evidence.mjs` (copies `evidence-commons.json` into `src/pages/evidence.js`), plus their evidence logs (`evidence*.txt`, `evidence-soroban.json`, `evidence-commons.json/.txt`).
 - `docs/` — feature guide (`docs/FEATURE-GUIDE.md`), evidence pack (`docs/EVIDENCE.md`), screenshots (`docs/screenshots/`), a self-contained guided tour with real screenshots (`docs/tour/onboarding.html`), and demo-video assets (`docs/demo/` — storyboard, poster, recording notes).
 - `demo-video.mp4` — the recorded, narrated demo of the live site (also served from `public/demo-video.mp4` on GitHub Pages).
 - `DONE.md`, `SUBMISSION.md` — the verified completion record and the DoraHacks submission record.

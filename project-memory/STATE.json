@@ -1,29 +1,29 @@
 {
-  "updated": "2027-01-01T01:00:00Z",
+  "updated": "2027-01-01T01:05:00Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_extended": true,
-  "commit": "9a542e3",
-  "commit_full": "9a542e34e4fb4fb0f55114c6ae0e1ad971a4f331",
-  "commit_subject": "Phase 1.5: ignore contract build output, commit Cargo.lock, document Bun proof run",
-  "commit_date_utc": "2027-01-01T00:49:15Z",
-  "origin_main": "9a542e3",
-  "commit_count": 21,
-  "live_commit": "9a542e3",
+  "commit": "1c070e5",
+  "commit_full": "1c070e5806c5cf541781a6685ebef2220af56532",
+  "commit_subject": "Phase 1.5 final: Update docs/EVIDENCE.md with actual contract IDs and proofs",
+  "commit_date_utc": "2027-01-01T00:56:27Z",
+  "origin_main": "1c070e5",
+  "commit_count": 22,
+  "live_commit": "1c070e5",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
   "pages_run": {
-    "id": "53064762274",
+    "id": "53065648391",
     "name": "Deploy to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_commit": "9a542e3",
-    "created_at": "2027-01-01T00:49:28Z",
-    "updated_at": "2027-01-01T00:50:01Z",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064762274"
+    "head_commit": "1c070e5",
+    "created_at": "2027-01-01T00:56:5xZ",
+    "updated_at": "2027-01-01T00:58:00Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648391"
   },
   "pages_run_previous": {
     "id": "52960407775",
@@ -108,12 +108,11 @@
     },
     "ci": {
       "workflow": "Tests",
-      "run_id": "53064760704",
-      "head_commit": "9a542e3",
+      "run_id": "53065648442",
+      "head_commit": "1c070e5",
       "conclusion": "success",
-      "created_at": "2027-01-01T00:49:27Z",
-      "updated_at": "2027-01-01T00:50:06Z",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064760704"
+      "updated_at": "2027-01-01T00:57:26Z",
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648442"
     }
   },
   "build": {
@@ -243,14 +242,15 @@
     "2027-01-01: Lesson 5 â€” Issue a completion certificate on Soroban (4 steps) wired into LESSONS; Learn picker 5 cards + N/5 lessons; Home ProofStrip custom-contract links; Showcase custom Rust/Soroban contracts block; HandleDemo read-only on-chain registry panel (resolve orbitdev/constella); hero/footer/cards updated",
     "2027-01-01: npx vitest run 156/156 tests in 11 files (handles-registry 29, lessons 20, constella-flows 19, constella 16, stellar-helpers 16, marketplace 11, seed-data 12, unit-state 10, soroban 8, render 10, commons-proof 5); npm run build green; commits 30fb5b9 + 9a542e3 pushed; GitHub Actions Tests 53064760704 success and Pages 53064762274 success on 9a542e3; live bundles HTTP 200 with new content",
     "2027-01-01: docs updated for the increment â€” docs/EVIDENCE.md (1a SAC, 1b custom contracts, 3 tests 156/11, 4 rerun, 5 status matrix), README, FEATURE-GUIDE, DONE.md update section, ROADMAP/QUEUE/STATE/STATUS/PROGRESS/SESSION_LOG/AUDIT",
-    "2027-01-01: hygiene â€” .gitignore now ignores contracts/target/ and contracts/*.log; contracts/Cargo.lock committed for reproducible builds; removed stale scripts/evidence-commons-run.log and local contracts/*.log; proof script header documents Bun requirement"
+    "2027-01-01: hygiene â€” .gitignore now ignores contracts/target/ and contracts/*.log; contracts/Cargo.lock committed for reproducible builds; removed stale scripts/evidence-commons-run.log and local contracts/*.log; proof script header documents Bun requirement",
+    "2027-01-01: 1c070e5 pushed (docs/EVIDENCE.md + FEATURE-GUIDE refresh; note: also force-added gitignored dist/ — untracked again in the following hygiene commit). CI on 1c070e5: Tests 53065648442 success, Pages 53065648391 success. DoraHacks API + build page read-back 2027-01-01: HTTP 200, URLs unchanged (recorded in docs/submission/dorahacks-submission.json)",
+    "2027-01-01: Rust contract host tests — `node scripts/test-contracts.mjs` (new script; rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\") ran cargo test on real Soroban testutils: 5/5 passed, exit 0 (completion-cert 2, handle-registry 1, bounty-registry 2); docs/EVIDENCE.md §1b, README, FEATURE-GUIDE, DONE.md updated with the real result and the corrected note that the MSVC toolchain has no linker installed here"
   ],
   "pending": [
     "DoraHacks Build 57727 screenshot under docs/submission/ (P1.5.1 BLOCKED: shared Chrome relay timeouts; headless Edge hit human check) â€” API proof in docs/submission/dorahacks-submission.json",
     "P1.5.2 refresh demo-video.mp4 to cover every section incl. Lesson 4/5 and custom contracts (current video 2026-12-29 covers Home/Marketplace/Showcase/Handles/Opportunities/Lesson 1)",
     "P1.5.4 recorded end-to-end browser proof of every flow on the live site + screenshots; 2027-01-01 increment verified by tests, build and live HTTP fetch, not by a new browser click-through",
     "P1.5.7 fresh blind judges on the current build; P1.5.8 tour onboarding.html not regenerated (guides updated; tour predates Lesson 4/5)",
-    "P1.5.9 confirm DoraHacks Build 57727 read-back via public API once reachable (URLs unchanged)",
     "Phase 2/3 NOT SHIPPED: real SEP-2 federation server + wallet-signed on-chain handle/bounty writes, in-browser WASM deploy, editable in-browser code, paid/escrowed marketplace, accounts/sign-in, backend, community sections"
   ],
   "honest_labelling": {
@@ -280,7 +280,7 @@
     "project-memory/STATE.json",
     "project-memory/QUEUE.md"
   ],
-  "commit_note": "21 commits at 9a542e3 (= origin/main, pushed 2027-01-01); feature commit 30fb5b9 + hygiene commit 9a542e3; code bundle live via Pages run 53064762274.",
+  "commit_note": "22 commits at 1c070e5 (= origin/main, pushed 2027-01-01 00:56Z); docs/tracker refresh commit follows. dist/ was force-added in 1c070e5 and is untracked again by the hygiene commit (dist/ is gitignored; Pages workflow builds it).",
   "live_bundle_commit": "9a542e3",
   "pages_run_4a377bd": {
     "id": "52587357548",
@@ -322,7 +322,29 @@
       "src/handles/HandleDemo.jsx read-only on-chain registry panel",
       "src/lesson/lesson5.js CERT_CONTRACT_ID"
     ],
-    "note": "Host Rust unit tests: run with MSVC toolchain; result tracked in docs/EVIDENCE.md Â§1b / SESSION_LOG."
+    "note": "Host Rust unit tests: node scripts/test-contracts.mjs -> 5/5 passed, exit 0 on 2027-01-01 (see docs/EVIDENCE.md §1b).",
+    "host_tests": {
+      "command": "node scripts/test-contracts.mjs",
+      "script": "scripts/test-contracts.mjs",
+      "passed": 5,
+      "failed": 0,
+      "exit_code": 0,
+      "verified_at": "2027-01-01T01:05:00Z",
+      "breakdown": {
+        "completion-cert": [
+          "issue_and_read_back",
+          "issue_requires_issuer_auth"
+        ],
+        "handle-registry": [
+          "register_resolve_reverse_release"
+        ],
+        "bounty-registry": [
+          "escrow_claim_and_pay",
+          "cancel_refunds_and_rejects_bad_states"
+        ]
+      },
+      "note": "Plain `cargo test` on Windows fails linking the cdylib DLL with GNU ld \"export ordinal too large\"; the MSVC toolchain has no linker / Windows SDK installed here (and RUSTUP_TOOLCHAIN pins GNU). The script copies the workspace to a temp dir, switches members to crate-type [\"rlib\"], shares contracts/target and runs cargo test; real Soroban testutils tests, 5/5 passed, exit 0, compiler warnings only (deprecated Events::publish)."
+    }
   },
   "phase1_5": {
     "P1.5.1": "BLOCKED (DoraHacks page screenshot; shared relay timeouts / human check)",
@@ -333,7 +355,7 @@
     "P1.5.6": "DONE 2027-01-01 (docs/EVIDENCE.md updated, linked from README/guide)",
     "P1.5.7": "NOT DONE (no fresh blind judges)",
     "P1.5.8": "PARTIAL 2027-01-01 (FEATURE-GUIDE refreshed; tour onboarding.html not regenerated)",
-    "P1.5.9": "NOT DONE / pending public API read-back; URLs unchanged so no Build 57727 edit needed"
+    "P1.5.9": "DONE 2027-01-01 — anonymous GET /api/v1/hub/buidls/57727 HTTP 200 (id 57727, name, review_status 1, github/demo/demo_video URLs) + build page HTTP 200 (271,995 bytes); URLs unchanged so no Build 57727 edit; recorded in docs/submission/dorahacks-submission.json readback_2027_01_01"
   },
   "pages_run_9a542e3": {
     "id": "53064762274",
@@ -353,5 +375,23 @@
     "created_at": "2027-01-01T00:49:27Z",
     "updated_at": "2027-01-01T00:50:06Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53064760704"
+  },
+  "tests_ci_1c070e5": {
+    "workflow": "Tests",
+    "run_id": "53065648442",
+    "head_commit": "1c070e5",
+    "conclusion": "success",
+    "updated_at": "2027-01-01T00:57:26Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648442"
+  },
+  "pages_run_1c070e5": {
+    "id": "53065648391",
+    "name": "Deploy to GitHub Pages",
+    "status": "completed",
+    "conclusion": "success",
+    "head_commit": "1c070e5",
+    "created_at": "2027-01-01T00:56:5xZ",
+    "updated_at": "2027-01-01T00:58:00Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53065648391"
   }
 }
