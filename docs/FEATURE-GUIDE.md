@@ -370,21 +370,27 @@ Nothing in the UI claims a capability that is not in this table: demo features a
 
 ## 10. Guided tour
 
-Open **`docs/tour/onboarding.html`** by double-clicking it. It is a single self-contained file (screenshots embedded as data URIs, no external requests, no scripts that save or post anything) with 9 numbered slides and 32 numbered callouts, in tab order:
+Open **`docs/tour/onboarding.html`** by double-clicking it (or click the Home link, which serves the same file at `/onboarding.html` from `public/onboarding.html`). It is a single self-contained file (screenshots embedded as data URIs, no external requests, no scripts that save or post anything) with **15 numbered slides** and **55 numbered callouts**, rebuilt 2027-01-01 from `docs/tour/slides.json` + `docs/tour/shots/` by `python scripts/build_tour.py`, in tab order:
 
-1. The landing page — 5 tabs and the new Marketplace card (4 callouts)
-2. Lesson 1 — a real testnet payment, with the code panel and tx hash called out (3 callouts)
-3. Lesson 3 — editable amount and memo inputs (4 callouts)
-4. Lesson 3 — the memo read back from Horizon (4 callouts)
-5. Showcase — 8 projects with copyable snippets (3 callouts)
-6. Marketplace — six free sibling hackathon builds, with the four parts and reach-out link called out (4 callouts)
-7. Marketplace — honest status, quick start, Copy button and repository link (4 callouts)
-8. Verified Handles — reverse verification with StrKey checksum validation and the demo/ownership disclaimer (4 callouts)
-9. Opportunities — 8 verified programmes (2 callouts)
+1. The landing page — 5 tabs, the proof strip (real testnet transactions, Lesson 4 Stellar Asset Contract and the three custom Rust contracts) and links (5 callouts) — screenshot 2027-01-01
+2. Lesson 1 — a real testnet payment, with the code panel and tx hash called out (3 callouts) — 2026-12-29 screenshot
+3. Lesson 3 — editable amount and memo inputs (4 callouts) — 2026-12-29 screenshot
+4. Lesson 3 — the memo read back from Horizon (4 callouts) — 2026-12-29 screenshot
+5. Learn — five lessons, including two Soroban lessons (Lesson 4 SAC, Lesson 5 completion-cert) (4 callouts) — screenshot 2027-01-01
+6. Lesson 4 — put your asset on Soroban (3 callouts) — screenshot 2027-01-01
+7. Lesson 5 — issue a completion certificate on Soroban (4 callouts) — screenshot 2027-01-01
+8. Showcase — built-in and custom Soroban contracts (2 callouts) — screenshot 2027-01-01
+9. Showcase — contract ids and proof transactions for completion-cert, handle-registry and bounty-registry (5 callouts) — screenshot 2027-01-01
+10. Showcase — 8 Stellar projects with copyable snippets (3 callouts) — 2026-12-29 screenshot
+11. Marketplace — six free sibling hackathon builds, with the four parts and reach-out link called out (4 callouts) — 2026-12-29 screenshot
+12. Marketplace — honest status, quick start, Copy button and repository link (4 callouts) — 2026-12-29 screenshot
+13. Handles — read-only on-chain registry resolve against the deployed `handle-registry` contract (4 callouts) — screenshot 2027-01-01
+14. Verified Handles — reverse verification with StrKey checksum validation and the demo/ownership disclaimer (4 callouts) — 2026-12-29 screenshot
+15. Opportunities — 8 verified programmes (2 callouts) — 2026-12-29 screenshot
 
-Navigate with **Next → / ← Back**, the arrow keys (**←** / **→**), **Home / End**, the dot buttons, or the numbered callouts listed under each screenshot. Every screenshot was captured from the production build on 2026-12-29 (renamed tour recaptured at ~12:23 UTC), and the transactions shown in them are real testnet transactions (Lesson 1 payment tx `0e820432…d01f51e60`, ledger 6504660; Lesson 3 memo tx `5f1713df…52cb72d5c`, ledger 6504670, settled `2026-12-29T12:23:31Z`). Earlier evidence runs are listed in the README table.
+Navigate with **Next → / ← Back**, the arrow keys (**←** / **→**), **Home / End**, the dot buttons, or the numbered callouts listed under each screenshot. The 7 screenshots captured 2027-01-01 come from the live site (<https://glorybuilds.github.io/stellar-playbook/>); the 8 carried-over screenshots come from the 2026-12-29 production build (Lesson 1 payment tx `0e820432…d01f51e60`, ledger 6504660; Lesson 3 memo tx `5f1713df…52cb72d5c`, ledger 6504670, settled `2026-12-29T12:23:31Z`). All transactions shown are real testnet transactions; earlier evidence runs are listed in the README table.
 
-**Honest limit:** the tour was built before Lesson 4, Lesson 5, the custom-contract proof blocks and the on-chain handle registry panel were added, so it documents the 2026-12-29 surfaces (the original Lesson 1/3 flows, the five tabs and the Marketplace). Those newer surfaces are documented in this guide and `docs/EVIDENCE.md` rather than in the tour.
+**Verified 2027-01-01:** opened from `file://` in headless Chrome via Playwright — title “Constella / Stellar Commons — guided tour”, `1 of 15`; ArrowRight × 6 → slide 7 (Lesson 5); dot 13 → slide 13 (Handles); End → slide 15 with the button reading “Finish”; Back → slide 14; 0 external requests, 0 page errors.
 
 ---
 

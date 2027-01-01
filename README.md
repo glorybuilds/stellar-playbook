@@ -13,7 +13,7 @@
   <img src="docs/screenshots/lesson1-payment.jpg" alt="Lesson 1 step 3 — a real 10 XLM testnet payment" width="49%">
 </p>
 
-More screenshots (all captured from the production build on 2026-12-29) are in [`docs/screenshots/`](docs/screenshots/) and in the 9-step guided tour: open [`docs/tour/onboarding.html`](docs/tour/onboarding.html) by double-clicking it. The recorded demo video is described under [Demo video](#demo-video).
+More screenshots (the 2026-12-29 production build plus live captures from 2027-01-01 in `docs/screenshots/live-2027-01-01-*.jpg`) are in [`docs/screenshots/`](docs/screenshots/) and in the 15-step guided tour (Lesson 4, Lesson 5, the custom Rust contracts and the on-chain handle lookup included): open [`docs/tour/onboarding.html`](docs/tour/onboarding.html) by double-clicking it, or use the Home link (`/onboarding.html`). The recorded demo video is described under [Demo video](#demo-video).
 
 The full platform scope - Stellar Playbook (Learn), Build on Stellar, Marketplace, Handles, Opportunities, plus proposed sections - is in [`project-memory/VISION.md`](project-memory/VISION.md) and the roadmap below. This README, the feature guide and the evidence pack are self-contained; nothing links to a private local file.
 
