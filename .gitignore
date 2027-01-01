@@ -4,3 +4,8 @@ dist-*/
 .demo-video-work/
 *.local
 .DS_Store
+
+# Rust/Soroban build output and local logs
+contracts/target/
+contracts/*.log
+scripts/evidence-commons-run.log

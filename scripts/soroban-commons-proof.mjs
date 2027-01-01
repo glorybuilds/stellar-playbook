@@ -3,7 +3,11 @@
 //
 // Run from the repo root after building the contracts:
 //   cargo build --manifest-path contracts/Cargo.toml --release --target wasm32v1-none
-//   node scripts/soroban-commons-proof.mjs
+//   bun scripts/soroban-commons-proof.mjs
+//
+// Run it with Bun, not Node. On this machine Node v24.18.0 silently exits with
+// code -1 / 4294967295 after repeated @stellar/stellar-sdk rpc.Server calls
+// (reproduced with a getLatestLedger loop); Bun 1.3.14 runs the whole proof.
 //
 // It uses the same helpers as the browser lessons (src/lesson/soroban.js) for
 // invoking and reading, deploys the WASM with Operation.uploadContractWasm +
