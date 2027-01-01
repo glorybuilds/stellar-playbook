@@ -1,50 +1,36 @@
-# Demo video — Constella / Stellar Commons
+# Demo video - Constella / Stellar Commons
 
-Verified on 2026-12-29 (video-worker check).
+Refreshed and verified on **2027-01-01** (UTC) against the **live site** <https://glorybuilds.github.io/stellar-playbook/>.
 
-## File facts (ffprobe / SHA-256)
-
-| Item | Value |
+| Field | Value |
 |---|---|
-| File | `demo-video.mp4` (repo root) and identical copy `public/demo-video.mp4` (served by GitHub Pages after commit + deploy) |
-| Size | 6,565,602 bytes (6.6 MB) |
-| Duration | 163.21 s (163.214713 s) |
-| Video | H.264, 1920×1080, 30 fps |
-| Audio | AAC (narrated, Windows SAPI voice "Zira") |
-| Scenes | intro + 17 storyboard steps + outro = 19 scenes (`docs/demo/storyboard.json`) |
-| SHA-256 | `36e2138e825d9b17d490086741fdb54e83a114eb514ea726d76ea8a50abdd9d6` (both copies identical) |
-| Poster | `docs/demo/poster.jpg` — frame at storyboard step 13/17 (Lesson 1, 10 XLM payment step), 207,587 bytes |
-| Recorded from | live site <https://glorybuilds.github.io/stellar-playbook/> |
+| File | `demo-video.mp4` (repo root) and byte-identical copy `public/demo-video.mp4` (served by GitHub Pages) |
+| Size | **4,444,478 bytes** (4.4 MB) |
+| Duration | **100.69 s** (`ffprobe` format duration 100.691341 s) |
+| Format | MP4, H.264 video 1920×1080, 30 fps + AAC audio |
+| SHA-256 | `E5D634CAAD42E5EF65F66353248E72835033C22B01183AB157A1034A3743D7E0` |
+| Scenes | intro + **8 storyboard steps** + outro = **10 scenes**, all narrated with Windows SAPI voice Zira |
+| Poster | `docs/demo/poster.jpg` (270,054 bytes, extracted from the refreshed video at 32 s) |
+| Storyboard | `docs/demo/storyboard.json` (source: `.demo-video-work/storyboard.json`) |
+| Recording command | `python <demo-video skill>/scripts/make_demo.py record .demo-video-work/storyboard.json --out demo-video.mp4` |
+| Hosted URL | <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4> |
 
-## Real testnet transactions shown in the video
+## What the refreshed video shows (in order)
 
-The Lesson 1 run in the video happened on the live site at **2026-12-29 16:38 UTC**. Both hashes shown on screen were checked against Stellar **testnet** Horizon (`horizon-testnet.stellar.org`) and confirmed `successful: true`:
+1. Intro card - Constella / Stellar Commons, five click-to-run Stellar lessons, three custom Rust contracts and a read-only on-chain handle registry.
+2. Home - the five-lesson platform.
+3. Home proof strip - real testnet transactions plus the three custom Rust Soroban contracts: completion-cert, handle-registry and bounty-registry.
+4. Showcase - the three custom Rust contracts with live contract ids and deploy transactions.
+5. Showcase - scrolled proof block: 14 confirmed testnet transactions.
+6. Learn - five lessons (three classic + two Soroban).
+7. Learn - Lesson 5: issue a completion certificate on the deployed `completion-cert` contract.
+8. Handles (demo) - read-only on-chain registry panel against the deployed `handle-registry` contract.
+9. Handles (demo) - Resolve on-chain simulates resolve on the deployed contract and returns the Stellar address; nothing is signed or submitted.
+10. Outro card - the live URL.
 
-| What | Transaction hash | Horizon result |
-|---|---|---|
-| Friendbot funding (step 2) | `499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7` | successful, ledger **6507724**, created `2026-12-29T16:38:01Z`; funded account `GAVIIQRLXUJG3ZGCQHVT5CXFGOUKDZKFGVW36KWMT6ZCAS6YYPNEIVVZ` |
-| Lesson 1 payment, 10 XLM (step 3) | `4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427` | successful, ledger **6507729**, created `2026-12-29T16:38:26Z`; source `GAVIIQRLXUJG3ZGCQHVT5CXFGOUKDZKFGVW36KWMT6ZCAS6YYPNEIVVZ` |
+## Recording provenance and scope
 
-Explorer links: <https://testnet.steexp.com/tx/499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7> and <https://testnet.steexp.com/tx/4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427>.
-
-This run is separate from the earlier README/DONE.md runs (12:23 UTC etc.); its hashes are listed here and are also referenced in `DONE.md` §6.
-
-## Frame verification (extracted frames inspected)
-
-- `f20` (20 s, "STEP 2 / 17"): Marketplace tab active; six listing cards visible (TrustLayer, Guardrail, …), caption "Open the Marketplace…".
-- `f95` (95 s, "STEP 11 / 17"): Learn / Lesson 1; step 1 "Generate a keypair" completed with public key `GAVIIQRLXUJG3ZGCQHVT5CXFGOUKDZKFGVW36KWMT6ZCAS6YYPNEIVVZ`; caption "Step one generates a real Stellar keypair locally in your browser…".
-- `poster.jpg` ("STEP 13 / 17"): Lesson 1 step 2 Friendbot result `499c3296…d0b7`; step 3 "Send 10 XLM to a second account" completed with tx hash `4fceb767…8a427`, "Settled in testnet ledger 6507729".
-- `f140` (140 s, "STEP 16 / 17"): Lesson 1 complete banner "Lesson complete — every step ran for real: keys generated in your browser, transactions and network reads on Stellar testnet. Progress is saved in this browser."; caption "Lesson complete…".
-
-The burned-in scene counter runs 1/17 … 17/17 across the 17 storyboard steps, and the caption/subtitle bar matches the storyboard captions. Earlier/later frames were not individually audited beyond the sampled frames above.
-
-## Storyboard and recording notes
-
-- Storyboard: `docs/demo/storyboard.json` — intro, 17 steps (Home → Marketplace → Showcase → Verified Handles resolve `stella` → Opportunities → Learn Lesson 1: keypair, Friendbot, 10 XLM payment, Show me the code, explorer check, Lesson complete → back Home), outro with the live URL.
-- Red highlight box + arrow are drawn over the control used in each interactive step; captions are burned in at the bottom.
-- Nothing was mocked: all Lesson 1 transactions were submitted to Stellar testnet during the recording and are verifiable on Horizon (table above).
-
-## Hosting / public URL
-
-- <https://glorybuilds.github.io/stellar-playbook/demo-video.mp4> serves `public/demo-video.mp4` once that file is committed, pushed and GitHub Pages redeploys. Check the live URL after the final push; before the push it returns 404.
-- No external video-host upload exists; the repo file and the Pages URL are the only copies.
+- All 8 steps logged `okay` in the recorder against the live production site; 10 scenes were assembled at 1920x1080 with voice narration (Zira), captions burned in and red highlight boxes/arrows on the clicked controls.
+- Nothing is mocked. The recording navigates the real live site and runs the read-only on-chain resolve simulation; it does **not** claim new testnet transactions from the video itself. The transactions, hashes, contract ids and live Lesson 5 run are recorded in `docs/EVIDENCE.md`, the README evidence table and the 15-slide guided tour.
+- Frames inspected after rendering: `frame-03.png` (proof strip / custom contracts), `frame-07.png` (Handles on-chain resolve), `frame-09.png` (outro) - all showed the expected live UI, no error state.
+- The previous 2026-12-29 recording (163.21 s, 6,565,602 bytes, 19 scenes, Lesson 1 testnet run) is superseded and was replaced in the working tree, `public/demo-video.mp4`, poster and storyboard.

@@ -3,12 +3,12 @@
   "viewport": { "width": 1440, "height": 810 },
   "video": { "width": 1920, "height": 1080 },
   "voice": "Zira",
-  "rate": -1,
+  "rate": 0,
   "tts": "sapi",
   "intro": {
     "kicker": "STELLAR HACKS: FULL ORBIT",
     "title": "Constella / Stellar Commons",
-    "subtitle": "Learn Stellar by doing real testnet transactions and real Soroban contract calls"
+    "subtitle": "Five click-to-run Stellar lessons, three custom Rust contracts and a read-only on-chain handle registry"
   },
   "outro": {
     "kicker": "TRY IT",
@@ -18,386 +18,56 @@
   "steps": [
     {
       "action": "screenshot",
-      "wait": 1500,
-      "caption": "Constella / Stellar Commons is a frontend-only platform for learning Stellar by doing real testnet transactions."
+      "wait": 1600,
+      "caption": "Constella / Stellar Commons teaches Stellar by doing: five click-to-run lessons, all live on Stellar testnet."
     },
     {
       "action": "scroll",
       "selector": ".proof-strip",
       "wait": 1200,
-      "caption": "The home page lists six real testnet transactions and a deployed Soroban contract — check any hash yourself."
+      "caption": "The home page lists real testnet transactions plus our three custom Rust Soroban contracts: completion-cert, handle-registry and bounty-registry."
     },
     {
       "action": "click",
       "selector": "nav.tabs button.tab:has-text(\"Showcase\")",
-      "wait_for": "article.showcase-card",
-      "wait": 1500,
-      "caption": "The Showcase collects eight real Stellar tools, docs and example contracts with copyable snippets."
-    },
-    {
-      "action": "scroll",
-      "selector": ".soroban-proof",
+      "wait_for": "article[aria-label=\"Our custom Rust Soroban contracts\"]",
       "wait": 1200,
-      "caption": "Our own Soroban Stellar Asset Contract is shown with its contract id and two real transactions."
-    },
-    {
-      "action": "click",
-      "selector": "nav.tabs button.tab:has-text(\"Marketplace\")",
-      "wait_for": "article.market-card",
-      "wait": 1500,
-      "caption": "The Marketplace is a free, hand-curated static list of six other Full Orbit builds — five by our team, one by Soro-merge."
+      "caption": "Showcase shows our three custom Rust Soroban contracts with their live contract ids and deploy transactions."
     },
     {
       "action": "scroll",
-      "selector": "article.market-card",
-      "index": 1,
+      "selector": "article[aria-label=\"Our custom Rust Soroban contracts\"]",
       "wait": 1000,
-      "caption": "Every listing explains what it is, how it was built, how to integrate it, and where to reach the team."
-    },
-    {
-      "action": "click",
-      "selector": "nav.tabs button.tab:has-text(\"Handles (demo)\")",
-      "wait_for": ".hd-tabs",
-      "wait": 1500,
-      "caption": "Handles (demo) is a client-side, SEP-2-shaped demo of human-readable names for long Stellar addresses."
-    },
-    {
-      "action": "click",
-      "selector": "#hd-tab-resolve",
-      "wait": 900,
-      "caption": "Pick Resolve, then type a handle instead of a fifty-six character G address."
-    },
-    {
-      "action": "fill",
-      "selector": "#hd-mode-panel .hd-input",
-      "value": "stella",
-      "wait": 700,
-      "caption": "Enter the demo handle stella."
-    },
-    {
-      "action": "click",
-      "selector": "#hd-mode-panel button.btn-primary",
-      "wait_for": ".hd-okbox",
-      "wait": 1200,
-      "caption": "It resolves to a full Stellar address, the same lookup shape as SEP-2 federation."
-    },
-    {
-      "action": "click",
-      "selector": "#hd-tab-verify",
-      "wait": 900,
-      "caption": "Reverse verify checks an address before you send — the anti-spoofing half."
-    },
-    {
-      "action": "fill",
-      "selector": "#hd-mode-panel .hd-input",
-      "value": "GCEXPUUKTW2MPNQLAK2WITHWSRQTIC7PKKVZHDRH6ODLZCDMZ75WOZKX",
-      "wait": 700,
-      "caption": "Paste stella's public address."
-    },
-    {
-      "action": "click",
-      "selector": "#hd-mode-panel button.btn-primary",
-      "wait_for": ".hd-okbox",
-      "wait": 1200,
-      "caption": "It finds the handle, and plainly says the mapping is self-declared — no wallet signature is checked yet."
-    },
-    {
-      "action": "click",
-      "selector": "#hd-tab-tag",
-      "wait": 900,
-      "caption": "The one-time tag mode makes a fresh payment tag and memo for shared handles."
-    },
-    {
-      "action": "fill",
-      "selector": "#hd-mode-panel .hd-input",
-      "value": "stella",
-      "wait": 700,
-      "caption": "Use the stella handle."
-    },
-    {
-      "action": "click",
-      "selector": "#hd-mode-panel button.btn-primary",
-      "wait_for": ".hd-okbox",
-      "wait": 1200,
-      "caption": "It produces a random one-time tag and memo — expiry needs a real server, which is Phase 2."
-    },
-    {
-      "action": "click",
-      "selector": "#hd-tab-register",
-      "wait": 900,
-      "caption": "Register binds one unique username to one address in this browser's demo registry."
-    },
-    {
-      "action": "fill",
-      "selector": "#hd-mode-panel .hd-input",
-      "index": 0,
-      "value": "orbit-fan",
-      "wait": 600,
-      "caption": "Type a username."
-    },
-    {
-      "action": "fill",
-      "selector": "#hd-mode-panel .hd-input",
-      "index": 1,
-      "value": "GARSXPKH4ESHUCZOOEA4367WZZI3CFFX5RXR5JPQDWHL33UHF5NPAXUY",
-      "wait": 700,
-      "caption": "Paste a checksum-valid Stellar address — typos are rejected by Stellar's built-in checksum."
-    },
-    {
-      "action": "click",
-      "selector": "#hd-mode-panel button.btn-primary",
-      "wait_for": ".hd-okbox",
-      "wait": 1300,
-      "caption": "The handle is saved only in this browser and marked self-declared, not verified."
-    },
-    {
-      "action": "click",
-      "selector": "nav.tabs button.tab:has-text(\"Opportunities\")",
-      "wait_for": "article.opp-card",
-      "wait": 1400,
-      "caption": "Opportunities collects eight verified grants, hackathons and programs for the next step."
+      "caption": "All three were compiled to WASM, deployed and exercised on testnet in one proof run of fourteen confirmed transactions."
     },
     {
       "action": "click",
       "selector": "nav.tabs button.tab:has-text(\"Learn\")",
       "wait_for": ".lesson-picker",
-      "wait": 1600,
-      "caption": "Now Learn: four lessons where every step runs for real against Stellar testnet, including Soroban."
-    },
-    {
-      "action": "screenshot",
-      "wait": 700,
-      "caption": "Pick a lesson card — Lesson 1 starts your first payment, Lesson 4 deploys a real Soroban contract."
+      "wait": 1300,
+      "caption": "Learn has five lessons: three classic Stellar lessons and two Soroban lessons."
     },
     {
       "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(1) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(1) .lesson-results .copyline",
+      "selector": "#lesson-tab-lesson-5",
+      "wait_for": "#lesson-panel-lesson-5",
+      "wait": 1300,
+      "caption": "Lesson 5 calls our deployed completion-cert contract: the issuer signs and submits a certificate, then the browser reads it back."
+    },
+    {
+      "action": "click",
+      "selector": "nav.tabs button.tab:has-text(\"Handles (demo)\")",
+      "wait_for": ".onchain-registry",
+      "wait": 1200,
+      "caption": "Handles includes a read-only on-chain registry panel backed by our deployed handle-registry contract."
+    },
+    {
+      "action": "click",
+      "selector": ".onchain-registry button.btn-primary",
+      "wait_for": ".onchain-registry .hd-okbox",
       "wait_for_timeout": 30000,
       "wait": 1400,
-      "caption": "Lesson 1 step one generates a real Stellar keypair locally in your browser."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(2) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(2) .lesson-results .ok",
-      "wait_for_timeout": 120000,
-      "wait": 1600,
-      "caption": "Step two funds the new account with Friendbot and shows the real funding hash."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(3) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(3) .lesson-results .ok",
-      "wait_for_timeout": 120000,
-      "wait": 1600,
-      "caption": "Step three sends ten XLM to a second account in a real testnet payment."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(3) .lesson-step-head button.btn-mini",
-      "wait": 1000,
-      "caption": "Show me the code opens the core code the step just ran."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(4) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(4) .lesson-results .ok",
-      "wait_for_timeout": 60000,
-      "wait": 1600,
-      "caption": "Step four asks Horizon for the transaction and confirms it succeeded in a ledger."
-    },
-    {
-      "action": "scroll",
-      "selector": ".lesson-complete",
-      "wait": 1100,
-      "caption": "Lesson 1 complete — every step ran for real and the progress is saved in this browser."
-    },
-    {
-      "action": "click",
-      "selector": "#lesson-tab-lesson-2",
-      "wait_for": ".lesson-title",
-      "wait": 1300,
-      "caption": "Lesson 2 issues your own Stellar asset: two accounts, a trustline, and one thousand PLAY."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(1) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(1) .lesson-results .copyline",
-      "wait_for_timeout": 30000,
-      "wait": 1200,
-      "caption": "Step one makes an issuer and a distributor account locally."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(2) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(2) .lesson-results .ok",
-      "wait_for_timeout": 120000,
-      "wait": 1500,
-      "caption": "Friendbot funds both accounts, retrying each one automatically if the rate limit is hit."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(3) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(3) .lesson-results .ok",
-      "wait_for_timeout": 60000,
-      "wait": 1500,
-      "caption": "Step three opens a trustline so the distributor can hold PLAY."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(4) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(4) .lesson-results .ok",
-      "wait_for_timeout": 60000,
-      "wait": 1500,
-      "caption": "Step four issues one thousand PLAY from the issuer to the distributor."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(5) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(5) .lesson-results .ok",
-      "wait_for_timeout": 60000,
-      "wait": 1500,
-      "caption": "Step five reads the balance straight back from Horizon — one thousand PLAY."
-    },
-    {
-      "action": "scroll",
-      "selector": ".lesson-complete",
-      "wait": 1100,
-      "caption": "Lesson 2 complete — issuing an asset on Stellar is a payment from the issuer."
-    },
-    {
-      "action": "click",
-      "selector": "#lesson-tab-lesson-3",
-      "wait_for": ".lesson-title",
-      "wait": 1300,
-      "caption": "Lesson 3 puts a memo on a payment — the pattern invoices and exchanges use."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(1) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(1) .lesson-results .copyline",
-      "wait_for_timeout": 30000,
-      "wait": 1200,
-      "caption": "Step one makes a sender and a recipient account."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(2) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(2) .lesson-results .ok",
-      "wait_for_timeout": 120000,
-      "wait": 1500,
-      "caption": "Both accounts are funded on testnet."
-    },
-    {
-      "action": "fill",
-      "selector": ".lesson-input",
-      "index": 0,
-      "value": "12.5",
-      "wait": 700,
-      "caption": "Type your own amount — twelve and a half XLM."
-    },
-    {
-      "action": "fill",
-      "selector": ".lesson-input",
-      "index": 1,
-      "value": "orbit-final-42",
-      "wait": 700,
-      "caption": "Type a memo, up to Stellar's twenty-eight byte limit."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(3) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(3) .lesson-results .ok",
-      "wait_for_timeout": 60000,
-      "wait": 1500,
-      "caption": "The payment is sent with the memo inside the transaction envelope."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(4) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(4) .lesson-results .ok",
-      "wait_for_timeout": 60000,
-      "wait": 1600,
-      "caption": "Step four reads the memo back from Horizon and shows it matches."
-    },
-    {
-      "action": "scroll",
-      "selector": ".lesson-complete",
-      "wait": 1100,
-      "caption": "Lesson 3 complete — the memo is stored on the public testnet ledger."
-    },
-    {
-      "action": "click",
-      "selector": "#lesson-tab-lesson-4",
-      "wait_for": ".lesson-title",
-      "wait": 1300,
-      "caption": "Lesson 4 puts an asset on Soroban by deploying a real Stellar Asset Contract."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(1) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(1) .lesson-results .copyline",
-      "wait_for_timeout": 30000,
-      "wait": 1300,
-      "caption": "Step one makes an issuer — the contract admin — and a recipient."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(2) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(2) .lesson-results .ok",
-      "wait_for_timeout": 150000,
-      "wait": 1500,
-      "caption": "Both accounts are funded on testnet."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(3) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(3) .lesson-results .ok",
-      "wait_for_timeout": 60000,
-      "wait": 1500,
-      "caption": "The recipient opens a trustline for the CENT asset."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(4) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(4) .lesson-results .ok",
-      "wait_for_timeout": 150000,
-      "wait": 1700,
-      "caption": "The issuer deploys the contract in one Soroban operation — no Rust or WASM upload needed."
-    },
-    {
-      "action": "click",
-      "selector": "ol.lesson-steps li:nth-child(5) button.btn-primary",
-      "wait_for": "ol.lesson-steps li:nth-child(5) .lesson-results .ok",
-      "wait_for_timeout": 180000,
-      "wait": 1700,
-      "caption": "Step five invokes mint on the contract, then reads its name, symbol, decimals and balance back through simulation."
-    },
-    {
-      "action": "scroll",
-      "selector": "ol.lesson-steps li:nth-child(5) .lesson-results",
-      "wait": 1200,
-      "caption": "The contract reports balance and metadata — all real, all verifiable on stellar.expert."
-    },
-    {
-      "action": "scroll",
-      "selector": ".lesson-complete",
-      "wait": 1100,
-      "caption": "All four lessons complete in this tab — each run created fresh testnet transactions you can verify."
-    },
-    {
-      "action": "click",
-      "selector": "button.brand",
-      "wait_for": ".hero",
-      "wait": 1500,
-      "caption": "Back home: no backend, no API keys, and every claim links to real testnet evidence."
-    },
-    {
-      "action": "scroll",
-      "selector": ".proof-strip",
-      "wait": 1300,
-      "caption": "Every hash is public — open one and check the network for yourself."
+      "caption": "Resolve on-chain simulates resolve on the deployed contract and returns the Stellar address, with nothing signed or submitted."
     }
   ]
 }

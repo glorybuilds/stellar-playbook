@@ -36,14 +36,14 @@
       "https://glorybuilds.github.io/stellar-playbook/",
       "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
     ],
-    "description_length": 3140,
+    "description_length": 3100,
     "team_description": "Constella / Stellar Commons is built by the glorybuilds team (GitHub: glorybuilds). Everything is public, open source, and runnable by judges with npm install and npm run dev.",
     "telegram_username": "jaero_yt",
     "discord": "dhillic",
     "is_private": false,
     "review_status": 1,
     "created_at_platform": "2026-12-31T18:32:36",
-    "updated_at_platform": "2027-01-02T00:39:51",
+    "updated_at_platform": "2027-01-02T00:53:17",
     "edit_time_epoch": 1798713156,
     "edit_time_utc": "2026-12-31T10:32:36Z",
     "how_created": "POST /api/v1/hub/buidls/v2 from the signed-in dorahacks.io tab (same-origin fetch with the session cookie and x-csrf-token header) after the UI Create-Build modal froze repeatedly in the shared browser. Response: HTTP 200 with the created build object id 57727.",
@@ -54,7 +54,7 @@
       "## Production readiness",
       "## Links"
     ],
-    "video_status": "STALE - demo-video.mp4 recorded 2026-12-29, 163.21 s, 6,565,602 bytes, predates Lessons 4-5 and the custom Rust contracts; hosted URL HTTP 200 video/mp4; stale-video gap stated in the live BUIDL description and DONE.md; refresh NOT DONE before deadline."
+    "video_status": "CURRENT - demo-video.mp4 refreshed 2027-01-01 from the live site: 100.69 s, 4,444,478 bytes, 1920x1080 30 fps H.264+AAC, 10 narrated scenes (8 steps), SHA-256 E5D634CAAD42E5EF65F66353248E72835033C22B01183AB157A1034A3743D7E0; covers Home proof strip, Showcase custom contracts, five lessons incl. Lesson 5, Handles on-chain registry resolve; live BUIDL description updated 16:53 UTC with current-video note."
   },
   "application": {
     "id": 63488,
@@ -85,8 +85,19 @@
       "GET /api/v1/hub/hackathons/2507/buidls/me -> results includes id 63488 with buidl.id 57727, status 4, track Default Track",
       "GET /api/v1/hub/buidls/57727 -> HTTP 200: name, vision, description (2063 chars), links (repo, live, video), github_url, demo_url, demo_video_url, telegram_username, discord, is_private false, review_status 1"
     ],
-    "screenshots": [],
-    "screenshot_note": "Screenshot pending. The shared Chrome browse extension timed out on navigate at 17:04-17:07 UTC (other sessions were using the same browser); a separate headless Edge render at 17:08 UTC landed on DoraHacks' 'Let's confirm you are human' bot check, which is not proof and was deleted. The API responses above are the direct evidence; a screenshot will be added only if the real page can be captured.",
+    "screenshots": [
+      {
+        "path": "docs/submission/dorahacks-buidl-57727.png",
+        "bytes": 136734,
+        "view": "public build page full page (The opportunity / What this addresses / Production readiness)"
+      },
+      {
+        "path": "docs/submission/dorahacks-buidl-57727-production.png",
+        "bytes": 234245,
+        "view": "public build page Production readiness section"
+      }
+    ],
+    "screenshot_note": "Captured 2027-01-01 from https://dorahacks.io/build/57727 in the OpenCode in-app browser (public page, title Constella / Stellar Commons | Buidls | DoraHacks), full page and Production readiness section; real screenshots, not rendered or fabricated.",
     "public_reverification": [
       "2026-12-31 17:02 UTC anonymous GET /api/v1/hub/hackathons/2507/buidls?page=1&page_size=500 -> HTTP 200, count 2075, row id 63488 / buidl.id 57727 / status 4 / Default Track 4848 / submit_time 1798713287 (= 2026-12-31T10:34:47Z)",
       "2026-12-31 17:02 UTC anonymous GET /api/v1/hub/buidls/57727 -> HTTP 200, review_status 1, is_private false, repo + live + video links present",
@@ -167,7 +178,7 @@
     "note": "Read-back after the 2027-01-01 Phase 1.5 increment. Repo, live site and video URLs are unchanged, so no Build 57727 field edit was needed."
   },
   "live_update_2027_01_01": {
-    "checked_at_utc": "2027-01-01T16:42:02Z",
+    "checked_at_utc": "2027-01-01T16:55:37Z",
     "method": "Signed-in Chrome tab (handle eleven-smg) same-origin fetch PATCH /api/v1/hub/buidls/57727 with session cookie + x-csrf-token header; then signed-in GET /api/v1/hub/hackathons/2507/buidls/me and anonymous public GETs.",
     "patch": {
       "url": "https://dorahacks.io/api/v1/hub/buidls/57727",
@@ -177,7 +188,7 @@
         "description",
         "vision"
       ],
-      "description_length": 3140,
+      "description_length": 3100,
       "vision_length": 287,
       "headings": [
         "The opportunity",
@@ -191,8 +202,8 @@
         "stale 114 tests / 3 lessons claims",
         "open-limitation claims for shipped tour and custom contracts"
       ],
-      "response_updated_at_platform": "2027-01-02T00:39:51",
-      "note": "Platform updated_at is UTC+8; corresponds to 2027-01-01T16:39:51Z."
+      "response_updated_at_platform": "2027-01-02T00:53:17",
+      "note": "Two PATCH HTTP 200 calls from the signed-in tab: 16:39 UTC (description 3,140 chars, removed old headings/labels) and 16:53 UTC (description 3,100 chars, replaced stale-video caveat with current 2027-01-01 recording note after the video refresh). Platform updated_at is UTC+8 = 2027-01-01T16:53:17Z."
     },
     "readback_signed_in": {
       "endpoint": "GET /api/v1/hub/hackathons/2507/buidls/me",
@@ -214,9 +225,9 @@
       "http": 200,
       "id": 57727,
       "name": "Constella / Stellar Commons",
-      "description_length": 3140,
+      "description_length": 3100,
       "vision_length": 287,
-      "updated_at_platform": "2027-01-02T00:39:51",
+      "updated_at_platform": "2027-01-02T00:53:17",
       "headings": [
         "## The opportunity",
         "## What this addresses",
@@ -226,7 +237,8 @@
       "has_problem_heading": false,
       "github_url": "https://github.com/glorybuilds/stellar-playbook",
       "demo_url": "https://glorybuilds.github.io/stellar-playbook/",
-      "demo_video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4"
+      "demo_video_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
+      "description_has_stale_video_note": false
     },
     "readback_public_build_page": {
       "url": "https://dorahacks.io/build/57727",
@@ -257,6 +269,47 @@
         "content_length": 6565602
       }
     },
-    "video_gap": "Demo video still recorded 2026-12-29 (predates Lessons 4-5 and custom contracts); not re-recorded before the 17:00 UTC deadline. Live BUIDL description and repo docs state the exact gap; not claimed current."
+    "video_gap": "RESOLVED 2027-01-01 - video refreshed, live BUIDL description updated to current-video note; hosted copy updated on Pages rebuild from HEAD.",
+    "screenshots": {
+      "captured_at_utc": "2027-01-01T16:55:37Z",
+      "method": "OpenCode in-app browser, public build page https://dorahacks.io/build/57727, full page and scrolled Production readiness heading",
+      "files": [
+        {
+          "path": "docs/submission/dorahacks-buidl-57727.png",
+          "bytes": 136734,
+          "view": "public build page full page (The opportunity / What this addresses / Production readiness)"
+        },
+        {
+          "path": "docs/submission/dorahacks-buidl-57727-production.png",
+          "bytes": 234245,
+          "view": "public build page Production readiness section"
+        }
+      ],
+      "title": "Constella / Stellar Commons | Buidls | DoraHacks"
+    },
+    "video_refresh": {
+      "status": "DONE",
+      "recorded_from": "https://glorybuilds.github.io/stellar-playbook/",
+      "recorded_at_utc": "2027-01-01",
+      "duration_s": 100.691341,
+      "bytes": 4444478,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "codec": "h264 + aac",
+      "scenes": 10,
+      "steps": 8,
+      "voice": "Windows SAPI Zira",
+      "sha256": "E5D634CAAD42E5EF65F66353248E72835033C22B01183AB157A1034A3743D7E0",
+      "poster_bytes": 270054,
+      "storyboard": "docs/demo/storyboard.json",
+      "notes": "docs/demo/README.md",
+      "files": [
+        "demo-video.mp4",
+        "public/demo-video.mp4",
+        "docs/demo/storyboard.json",
+        "docs/demo/poster.jpg"
+      ]
+    }
   }
 }
