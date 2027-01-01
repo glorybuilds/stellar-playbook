@@ -260,16 +260,18 @@
       "onboarding": {
         "url": "https://glorybuilds.github.io/stellar-playbook/onboarding.html",
         "http": 200,
-        "content_length": 1381077
+        "content_length": 2197288,
+        "slides": 15
       },
       "demo_video": {
         "url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
         "http": 200,
         "content_type": "video/mp4",
-        "content_length": 6565602
+        "content_length": 4444478,
+        "etag": "\"6b37dadb-43d13e\""
       }
     },
-    "video_gap": "RESOLVED 2027-01-01 - video refreshed, live BUIDL description updated to current-video note; hosted copy updated on Pages rebuild from HEAD.",
+    "video_gap": "RESOLVED 2027-01-01 - video refreshed and live at Pages HTTP 200 video/mp4 4,444,478 bytes (verified 16:58 UTC); live BUIDL description updated to current-video note.",
     "screenshots": {
       "captured_at_utc": "2027-01-01T16:55:37Z",
       "method": "OpenCode in-app browser, public build page https://dorahacks.io/build/57727, full page and scrolled Production readiness heading",

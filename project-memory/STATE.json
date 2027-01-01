@@ -241,7 +241,6 @@
     "2027-01-01 16:54 UTC: DoraHacks build 57727 public page screenshots captured in in-app browser: docs/submission/dorahacks-buidl-57727.png (71,343 bytes) + dorahacks-buidl-57727-production.png (149,743 bytes); live BUIDL description updated 16:53 UTC to 3,100 chars with current-video note and no stale-video caveat; signed-in /buidls/me app 63488 status 4 Default Track 4848"
   ],
   "pending": [
-    "DoraHacks Build 57727 screenshot under docs/submission/ (P1.5.1 BLOCKED: shared Chrome relay timeouts; headless Edge hit human check) â€” API proof in docs/submission/dorahacks-submission.json",
     "P1.5.2 refresh demo-video.mp4 to cover every section incl. Lesson 4/5 and custom contracts (current video 2026-12-29 covers Home/Marketplace/Showcase/Handles/Opportunities/Lesson 1)",
     "P1.5.4 recorded end-to-end browser proof of every flow on the live site + screenshots; 2027-01-01 increment verified by tests, build and live HTTP fetch, not by a new browser click-through",
     "P1.5.7 fresh blind judges on the current build; P1.5.8 tour onboarding.html not regenerated (guides updated; tour predates Lesson 4/5)",
@@ -445,5 +444,6 @@
       "docs/submission/dorahacks-buidl-57727-production.png (149,743 bytes)"
     ],
     "video": "demo-video.mp4 refreshed 2027-01-01: 100.69 s, 4,444,478 bytes, 10 scenes, live HTTP 200 video/mp4"
-  }
+  },
+  "live_checks": "HTTP 200 at 2027-01-01 16:58 UTC: index (610 B), onboarding.html (15 slides), demo-video.mp4 (4,444,478 B video/mp4, etag \"6b37dadb-43d13e\"); Pages run 53169384984 success on a793736"
 }
