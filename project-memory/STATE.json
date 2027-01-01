@@ -1,17 +1,17 @@
 {
-  "updated": "2027-01-01T02:10:00Z",
+  "updated": "2027-01-01T13:10:00Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_extended": true,
-  "commit": "a3d9a2e",
+  "commit": "60bea28",
   "commit_full": "a3d9a2e5ac85c16ce7445a4a0034d834f67b042b",
-  "commit_subject": "docs: finalize Phase 1.5 tracker state for ORBIT_PROJECT_COMPLETE",
+  "commit_subject": "docs: update state - Rust host tests DONE, C8 remaining items partial",
   "commit_date_utc": "2027-01-01T02:08:00Z",
-  "origin_main": "a3d9a2e",
-  "commit_count": 23,
+  "origin_main": "60bea28",
+  "commit_count": 27,
   "live_commit": "a3d9a2e",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
@@ -73,7 +73,7 @@
         "assets/soroban-BZjfBm1X.js": 200
       },
       "live_js_contains": [
-        "Learn \u00e2\u20ac\u201d 5 lessons",
+        "Learn â€” 5 lessons",
         "completion-cert",
         "handle-registry",
         "bounty-registry"
@@ -156,7 +156,7 @@
     "pages_url_bytes": 6565602,
     "pages_url_content_type": "video/mp4",
     "docs_report": "docs/demo/README.md (13,789 bytes, appeared 17:47 UTC, committed in 4a377bd; one uncommitted one-line wording edit in the working tree at 18:49 UTC, written by the video worker, not the evidence worker)",
-    "frame_verification": "DONE \u2014 video worker report docs/demo/README.md: 19 scenes / 17 steps, ffprobe output, frames inspected (no error state), all 17 steps logged okay, all 19 scenes voice=yes; tx hashes shown in the video: Lesson 1 payment 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729, 2026-12-29T16:38:26Z, 10 XLM) and Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724, 2026-12-29T16:38:01Z); both independently re-confirmed on Horizon testnet by the evidence worker at 17:49 UTC (successful: true, matching ledgers/timestamps)",
+    "frame_verification": "DONE — video worker report docs/demo/README.md: 19 scenes / 17 steps, ffprobe output, frames inspected (no error state), all 17 steps logged okay, all 19 scenes voice=yes; tx hashes shown in the video: Lesson 1 payment 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729, 2026-12-29T16:38:26Z, 10 XLM) and Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724, 2026-12-29T16:38:01Z); both independently re-confirmed on Horizon testnet by the evidence worker at 17:49 UTC (successful: true, matching ledgers/timestamps)",
     "tx_hashes": {
       "payment": "4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427",
       "payment_ledger": 6507729,
@@ -227,8 +227,8 @@
     "Docs: README.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (9 slides, 32 callouts, 9 embedded data-URI screenshots, 0 external refs, no side effects, 1,287,162 bytes), docs/screenshots/*.jpg batch 2 + live-verify-*.png, LICENSE MIT 'Constella / Stellar Commons contributors'",
     "README.md + docs/FEATURE-GUIDE.md synced and committed in 4a377bd: 114 tests in 8 files, Demo video section (repo file + Pages URL + poster), DONE.md/SUBMISSION.md links, CI note",
     "Tests: 114/114 pass in 8 files (vitest, 16:47:39 UTC; confirmation 17:12:59 UTC); 6 files renamed to .test.js; tests/constella.test.js (15) + tests/constella-flows.test.js (16) added; no src/ or tests/ change after fd63c7f",
-    "CI: GitHub Actions Tests run 52587357607 completed/success on 4a377bd (18:36:24\u201318:36:49Z); earlier run 52568021587 success on fd63c7f",
-    "Deploy: GitHub Pages run 52587357548 completed/success on 4a377bd (18:36:24\u201318:37:06Z); live HTTP 200 re-checked 18:44 and 18:53 UTC; index title and bundle names unchanged",
+    "CI: GitHub Actions Tests run 52587357607 completed/success on 4a377bd (18:36:24–18:36:49Z); earlier run 52568021587 success on fd63c7f",
+    "Deploy: GitHub Pages run 52587357548 completed/success on 4a377bd (18:36:24–18:37:06Z); live HTTP 200 re-checked 18:44 and 18:53 UTC; index title and bundle names unchanged",
     "Demo video recorded and committed in 4a377bd: demo-video.mp4, 1920x1080 H.264+AAC, 163.21 s, 6,565,602 bytes, 30 fps, 19 scenes, SAPI Zira, recorded from live site; storyboard docs/demo/storyboard.json; poster docs/demo/poster.jpg; public/demo-video.mp4 copy; hosted Pages URL 200 (video/mp4, 6,565,602 bytes) verified 18:44 and 18:53 UTC",
     "Demo video frame verification DONE per docs/demo/README.md (13,789 bytes, committed 4a377bd): 19 scenes, 17 steps, frames inspected, tx hashes 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729) + Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724), both re-confirmed on Horizon testnet by evidence worker at 17:49 UTC",
     "Completion evidence committed in 4a377bd (23 files changed): DONE.md, SUBMISSION.md, demo-video.mp4, public/demo-video.mp4, docs/demo/{README.md,storyboard.json,poster.jpg}, docs/screenshots/live-verify-{home,learn,marketplace,handles}.png, README/FEATURE-GUIDE updates, project-memory/{STATE.json,STATUS.json,QUEUE.md,CHECKLIST,PROGRESS,ROADMAP,AUDIT,SESSION_LOG,HUMAN-TASKS,BACKLOG}",
@@ -239,16 +239,16 @@
     "Submitted-time correction and anonymous public DoraHacks re-verification (2026-12-31 17:02 UTC): public hackathon 2507 builds list count 2,075 includes application 63488 / Build 57727 (status 4, Default Track 4848, submit_time 1798713287 = 2026-12-31T10:34:47Z); build API HTTP 200; https://dorahacks.io/build/57727 HTTP 200 (271,994 bytes)",
     "Docs/tracker commits 98dd931, 137d2bb, 08ff559 pushed; Pages run 52960407775 success on 08ff559 and Tests run 52960407658 success on 08ff559 (2026-12-31 11:58 UTC); doc refresh 17:12 UTC records exact submit time and public verification",
     "2027-01-01: custom Rust/Soroban contracts (completion-cert, handle-registry, bounty-registry) compiled to WASM, deployed + exercised on testnet by scripts/soroban-commons-proof.mjs under Bun: 14/14 transactions confirmed SUCCESS via raw Soroban RPC getTransaction (ledgers 6547920-6547937); evidence scripts/evidence-commons.txt/.json; COMMONS_PROOF in src/pages/evidence.js",
-    "2027-01-01: Lesson 5 \u00e2\u20ac\u201d Issue a completion certificate on Soroban (4 steps) wired into LESSONS; Learn picker 5 cards + N/5 lessons; Home ProofStrip custom-contract links; Showcase custom Rust/Soroban contracts block; HandleDemo read-only on-chain registry panel (resolve orbitdev/constella); hero/footer/cards updated",
+    "2027-01-01: Lesson 5 â€” Issue a completion certificate on Soroban (4 steps) wired into LESSONS; Learn picker 5 cards + N/5 lessons; Home ProofStrip custom-contract links; Showcase custom Rust/Soroban contracts block; HandleDemo read-only on-chain registry panel (resolve orbitdev/constella); hero/footer/cards updated",
     "2027-01-01: npx vitest run 156/156 tests in 11 files (handles-registry 29, lessons 20, constella-flows 19, constella 16, stellar-helpers 16, marketplace 11, seed-data 12, unit-state 10, soroban 8, render 10, commons-proof 5); npm run build green; commits 30fb5b9 + 9a542e3 pushed; GitHub Actions Tests 53064760704 success and Pages 53064762274 success on 9a542e3; live bundles HTTP 200 with new content",
-    "2027-01-01: docs updated for the increment \u00e2\u20ac\u201d docs/EVIDENCE.md (1a SAC, 1b custom contracts, 3 tests 156/11, 4 rerun, 5 status matrix), README, FEATURE-GUIDE, DONE.md update section, ROADMAP/QUEUE/STATE/STATUS/PROGRESS/SESSION_LOG/AUDIT",
-    "2027-01-01: hygiene \u00e2\u20ac\u201d .gitignore now ignores contracts/target/ and contracts/*.log; contracts/Cargo.lock committed for reproducible builds; removed stale scripts/evidence-commons-run.log and local contracts/*.log; proof script header documents Bun requirement",
-    "2027-01-01: 1c070e5 pushed (docs/EVIDENCE.md + FEATURE-GUIDE refresh; note: also force-added gitignored dist/ \u2014 untracked again in the following hygiene commit). CI on 1c070e5: Tests 53065648442 success, Pages 53065648391 success. DoraHacks API + build page read-back 2027-01-01: HTTP 200, URLs unchanged (recorded in docs/submission/dorahacks-submission.json)",
-    "2027-01-01: Rust contract host tests \u2014 `node scripts/test-contracts.mjs` (new script; rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\") ran cargo test on real Soroban testutils: 5/5 passed, exit 0 (completion-cert 2, handle-registry 1, bounty-registry 2); docs/EVIDENCE.md \u00a71b, README, FEATURE-GUIDE, DONE.md updated with the real result and the corrected note that the MSVC toolchain has no linker installed here",
-    "2027-01-01: 32aff2e pushed (= origin/main, 23 commits): adds scripts/test-contracts.mjs (5/5 Rust host tests, exit 0), untracks the gitignored dist/ force-added in 1c070e5, refreshes docs/EVIDENCE.md (corrected host-test note, \u00a71b 5/5 result), README, FEATURE-GUIDE, DONE.md, dorahacks-submission.json readback_2027_01_01, and all project-memory trackers. CI on 32aff2e: Tests 53067047310 success, Pages 53067047356 success. Live re-checked after deploy: index 200, assets/index-XDdmefeB.js 200 (214,853 B), assets/index-Cq24tt4M.css 200 (5,838 B), demo-video.mp4 HEAD 200 (6,565,602 B)."
+    "2027-01-01: docs updated for the increment â€” docs/EVIDENCE.md (1a SAC, 1b custom contracts, 3 tests 156/11, 4 rerun, 5 status matrix), README, FEATURE-GUIDE, DONE.md update section, ROADMAP/QUEUE/STATE/STATUS/PROGRESS/SESSION_LOG/AUDIT",
+    "2027-01-01: hygiene â€” .gitignore now ignores contracts/target/ and contracts/*.log; contracts/Cargo.lock committed for reproducible builds; removed stale scripts/evidence-commons-run.log and local contracts/*.log; proof script header documents Bun requirement",
+    "2027-01-01: 1c070e5 pushed (docs/EVIDENCE.md + FEATURE-GUIDE refresh; note: also force-added gitignored dist/ — untracked again in the following hygiene commit). CI on 1c070e5: Tests 53065648442 success, Pages 53065648391 success. DoraHacks API + build page read-back 2027-01-01: HTTP 200, URLs unchanged (recorded in docs/submission/dorahacks-submission.json)",
+    "2027-01-01: Rust contract host tests — `node scripts/test-contracts.mjs` (new script; rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\") ran cargo test on real Soroban testutils: 5/5 passed, exit 0 (completion-cert 2, handle-registry 1, bounty-registry 2); docs/EVIDENCE.md §1b, README, FEATURE-GUIDE, DONE.md updated with the real result and the corrected note that the MSVC toolchain has no linker installed here",
+    "2027-01-01: 32aff2e pushed (= origin/main, 23 commits): adds scripts/test-contracts.mjs (5/5 Rust host tests, exit 0), untracks the gitignored dist/ force-added in 1c070e5, refreshes docs/EVIDENCE.md (corrected host-test note, §1b 5/5 result), README, FEATURE-GUIDE, DONE.md, dorahacks-submission.json readback_2027_01_01, and all project-memory trackers. CI on 32aff2e: Tests 53067047310 success, Pages 53067047356 success. Live re-checked after deploy: index 200, assets/index-XDdmefeB.js 200 (214,853 B), assets/index-Cq24tt4M.css 200 (5,838 B), demo-video.mp4 HEAD 200 (6,565,602 B)."
   ],
   "pending": [
-    "DoraHacks Build 57727 screenshot under docs/submission/ (P1.5.1 BLOCKED: shared Chrome relay timeouts; headless Edge hit human check) \u00e2\u20ac\u201d API proof in docs/submission/dorahacks-submission.json",
+    "DoraHacks Build 57727 screenshot under docs/submission/ (P1.5.1 BLOCKED: shared Chrome relay timeouts; headless Edge hit human check) â€” API proof in docs/submission/dorahacks-submission.json",
     "P1.5.2 refresh demo-video.mp4 to cover every section incl. Lesson 4/5 and custom contracts (current video 2026-12-29 covers Home/Marketplace/Showcase/Handles/Opportunities/Lesson 1)",
     "P1.5.4 recorded end-to-end browser proof of every flow on the live site + screenshots; 2027-01-01 increment verified by tests, build and live HTTP fetch, not by a new browser click-through",
     "P1.5.7 fresh blind judges on the current build; P1.5.8 tour onboarding.html not regenerated (guides updated; tour predates Lesson 4/5)",
@@ -316,14 +316,14 @@
       "contracts/handle-registry/src/lib.rs",
       "contracts/bounty-registry/src/lib.rs"
     ],
-    "lesson": "src/lesson/lesson5.js (Lesson 5 \u00e2\u20ac\u201d Issue a completion certificate on Soroban, 4 steps)",
+    "lesson": "src/lesson/lesson5.js (Lesson 5 â€” Issue a completion certificate on Soroban, 4 steps)",
     "surface": [
       "src/App.jsx ProofStrip",
       "src/pages/Showcase.jsx custom contracts block",
       "src/handles/HandleDemo.jsx read-only on-chain registry panel",
       "src/lesson/lesson5.js CERT_CONTRACT_ID"
     ],
-    "note": "Host Rust unit tests: node scripts/test-contracts.mjs -> 5/5 passed, exit 0 on 2027-01-01 (see docs/EVIDENCE.md \u00a71b).",
+    "note": "Host Rust unit tests: node scripts/test-contracts.mjs -> 5/5 passed, exit 0 on 2027-01-01 (see docs/EVIDENCE.md §1b).",
     "host_tests": {
       "command": "node scripts/test-contracts.mjs",
       "script": "scripts/test-contracts.mjs",
@@ -356,9 +356,9 @@
     "P1.5.6": "DONE 2027-01-01 (docs/EVIDENCE.md updated, linked from README/guide)",
     "P1.5.7": "NOT DONE (no fresh blind judges)",
     "P1.5.8": "PARTIAL 2027-01-01 (FEATURE-GUIDE refreshed; tour onboarding.html not regenerated)",
-    "P1.5.9": "DONE 2027-01-01 \u2014 anonymous GET /api/v1/hub/buidls/57727 HTTP 200 (id 57727, name, review_status 1, github/demo/demo_video URLs) + build page HTTP 200 (271,995 bytes); URLs unchanged so no Build 57727 edit; recorded in docs/submission/dorahacks-submission.json readback_2027_01_01",
-    "C6_Rust_host_unit_tests": "DONE",
-    "C8_Remaining_Phase_1_5_items": "PARTIAL (DoraHacks screenshot pending, video refresh pending)"
+    "P1.5.9": "DONE 2027-01-01 — anonymous GET /api/v1/hub/buidls/57727 HTTP 200 (id 57727, name, review_status 1, github/demo/demo_video URLs) + build page HTTP 200 (271,995 bytes); URLs unchanged so no Build 57727 edit; recorded in docs/submission/dorahacks-submission.json readback_2027_01_01",
+    "C6_Rust_host_unit_tests": "DONE (2027-01-01: node scripts/test-contracts.mjs -> 5/5 passed)",
+    "C8_Remaining_Phase_1_5_items": "PARTIAL (2027-01-01 13:10 UTC: tour copied to public/onboarding.html so the Home link resolves on Pages; EVIDENCE 1b stale partial-run/planned rows replaced with the full 14-tx confirmed table; FEATURE-GUIDE placeholder wording fixed. Still open: P1.5.1 screenshot BLOCKED, P1.5.2 video refresh, P1.5.4 new browser click-through, P1.5.7 fresh blind judges, P1.5.8 tour content refresh)"
   },
   "pages_run_9a542e3": {
     "id": "53064762274",
@@ -415,5 +415,14 @@
     "created_at": "2027-01-01T01:09:14Z",
     "updated_at": "2027-01-01T01:09:45Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356"
+  },
+  "next_up": "Remaining Phase 1.5 before 2027-01-01 17:00 UTC: P1.5.8 tour content refresh (tour now served at /onboarding.html via public/ copy; content still 2026-12-29 9-slide), P1.5.2 video refresh, P1.5.7 fresh blind judges; P1.5.1 DoraHacks page screenshot BLOCKED (shared Chrome relay / human check).",
+  "final_verification_2027_01_01": {
+    "verified_at_utc": "2027-01-01T13:04:00Z",
+    "vitest": "11 files passed, 156 tests passed (npx vitest run)",
+    "build": "npm run build green (vite 5.4.21, 68 modules, index-XDdmefeB.js 214.65 kB, soroban-BZjfBm1X.js 946.70 kB); dist/ondemand onboarding.html 1,287,162 B included",
+    "rust_host_tests": "node scripts/test-contracts.mjs -> 5/5 passed exit 0",
+    "live_checks": "HTTP 200: index (610 B), assets/index-XDdmefeB.js (214,651 B), demo-video.mp4 (6,565,602 B) at 2027-01-01 13:04 UTC; /onboarding.html was 404 on Pages before public/onboarding.html was added (fixed in this commit, pending deploy)",
+    "hash_counts": "DONE.md 36 distinct 64-hex values (33 tx hashes incl. 14 Soroban proof txs + 3 WASM SHA-256); docs/EVIDENCE.md 26 distinct 64-hex values"
   }
 }

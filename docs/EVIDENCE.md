@@ -55,60 +55,59 @@ Three `#![no_std]` Rust contracts in `contracts/` (Soroban SDK 30.1.0, `wasm32v1
 | handle-registry | [`contracts/handle-registry/src/lib.rs`](../contracts/handle-registry/src/lib.rs) | 10,399 bytes |
 | bounty-registry | [`contracts/bounty-registry/src/lib.rs`](../contracts/bounty-registry/src/lib.rs) | 17,470 bytes |
 
-These contracts are exercised by Lesson 5 (`completion-cert`) and the Handles tab (`handle-registry`).
+These contracts are exercised by Lesson 5 (`completion-cert`) and the Handles tab (`handle-registry`);
+the Showcase and Home proof strip link to all three.
 
-**Deployed on Stellar testnet (partial proof run on 2026-12-31):**
+**Final proof run on Stellar testnet — 2027-01-01** (`scripts/soroban-commons-proof.mjs` under Bun;
+evidence written 2027-01-01T00:29:22.862Z; **14/14 transactions confirmed SUCCESS** at ledgers 6547920-6547937 by raw
+Soroban RPC `getTransaction`, `allConfirmed: true`). An earlier partial run on 2026-12-31 was superseded and is
+not referenced by the app; the three contract ids below are the ones in `COMMONS_PROOF` and Lesson 5.
 
-| Contract | Contract id | Deploy tx | Ledger |
-|---|---|---|---|
-| completion-cert | `CA6Z7U33SKXOMBCTF6M4S7NBBXZPJUODNS7XSUTYH5SP67IYP7AYX373` | `c83fa16479a4842a4c495db3dca18c4b6c5ae0beac33a248013dea42fb8a0139` | 6547593 |
-| handle-registry | `CBXZV5E5JC6FBEINLQHPRNZBRYRU6O2HDR3XMWTGSJ4LW3WXKTGQI3CI` | `52644b982a6e371ccaee8e28245ee64a6a5aaa89fe014a09960859eb1f0095e3` | 6547508 |
-| bounty-registry | `CDPTZT37JEJECJMKQ263LN423ASW43HGPTCLGDB2HYAQK2TR4YOKTYGO` | `e1664aee482d6508364b4fe26b7583f93fc6825688140628400407b9e91ae7ec` | 6547510 |
-
-Participants (fresh testnet accounts, funded by Friendbot):
-- `deployerIssuerOwner`: `GBD4ZJQG3GATJCEG7DFEFQFVOECTEWKFIHZFKLYXL654MGETMXAPRPGC`
-- `learnerHunter`: `GBXJSYXNA5WFLR4DPEBZOVGMZOPVAITMQKHRKCC2LRXR2XPMAGM3TS45`
-- `handleOwner`: `GBZVQHBRVFRASXMTPOGDF3OGZ44OJEGQ2NYSDZQEI2INZY3R5OSGVXVO`
-
-**What was exercised (8 call transactions from the partial run):**
-
-| Call | Tx hash | Ledger | Status |
-|---|---|---|---|
-| completion-cert `issue(issuer, learner, stellar_basics)` | (planned) | - | - |
-| handle-registry `register(orbitdev)` | (planned) | - | - |
-| handle-registry `register(constella)` | (planned) | - | - |
-| bounty-registry `create_bounty(orbit_docs, 1 XLM)` | (planned) | - | - |
-| bounty-registry `claim_bounty(#1, learner)` | (planned) | - | - |
-| bounty-registry `approve_work(#1)` | (planned) | - | - |
-| bounty-registry `create_bounty(orbit_audit, 0.5 XLM)` | (planned) | - | - |
-| bounty-registry `cancel_bounty(#2)` | (planned) | - | - |
-
-**Deployed SAC proof (Lesson 4):** The built-in Stellar Asset Contract for `CENT` was deployed and minted:
-- Contract: `CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3`
-- Deploy tx: `6dc582a1f744ea4d74681f65bf88f84ec620b128394a507dbae713d93d9099a8` — ledger 6542703
-- Mint tx: `4806614c122f24813b216d00791e0b3d3e21314b4df2644f4fb983803e28f61e` — ledger 6542705
-
-**Verification scripts:** See Section 4 below for the commands to re-run the full proof including all 14 transactions with all 14 confirmed on Soroban RPC.
+| Contract | Contract id | WASM size | WASM SHA-256 | Upload WASM tx | Deploy tx |
+|---|---|---|---|---|---|
+| completion-cert | `CBOEI7NGOGP2E4XRT3ER5U4NDI7EMMV6ROKVIJCD4QJRCSW4OGCD5YWB` | 17,695 bytes | `427585c2cff09dbbfb24a70c394cd01910c0f90e2b809fb60b096417f330c31c` | [`89d1d60569e8468d7dc105793b81e9606d237264ce01ed0d3f89f57952be8749`](https://stellar.expert/explorer/testnet/tx/89d1d60569e8468d7dc105793b81e9606d237264ce01ed0d3f89f57952be8749) (ledger 6547920) | [`369971d6ec8e9ac583fdda0ac0d53e06127acb167ae09c8f2203f965f18963dd`](https://stellar.expert/explorer/testnet/tx/369971d6ec8e9ac583fdda0ac0d53e06127acb167ae09c8f2203f965f18963dd) (ledger 6547921) |
+| handle-registry | `CDI3NGOMNWTEUZ5DX4PKRQFLIDPIMEI6CLP3MWE37U5DGYZRBNSTXQKR` | 10,399 bytes | `09c41e016208394d1ae1babfbe69d852bb6b41f5181d1ca303e5cd805fbe6877` | [`051ca9ba8eef18a524ee428ebdc5e89f52e7c6fd8c705d130cc02f3f0529c553`](https://stellar.expert/explorer/testnet/tx/051ca9ba8eef18a524ee428ebdc5e89f52e7c6fd8c705d130cc02f3f0529c553) (ledger 6547922) | [`64233f9146fc8867a37d7647b24d3ff185e14ac58f168a372789e1cab1587345`](https://stellar.expert/explorer/testnet/tx/64233f9146fc8867a37d7647b24d3ff185e14ac58f168a372789e1cab1587345) (ledger 6547923) |
+| bounty-registry | `CAYMZ6SZFPEB3KH6S553B6NQCZABGWHFCHAQ6UI54GS4VRTNA2XHT5KX` | 17,470 bytes | `4d637bf480d2874bd2420b1ec4679fb1af053cfd34f866322d15b87b7e16d9f1` | [`f3dcc5dee6eca03659a8aac6af6c8a8642bb0da8a7ddcfbb3230460b12eab606`](https://stellar.expert/explorer/testnet/tx/f3dcc5dee6eca03659a8aac6af6c8a8642bb0da8a7ddcfbb3230460b12eab606) (ledger 6547925) | [`8b91135b3b930f0f72cc925f0201ade175fb6b1414d1c509f21337723f5dbdc7`](https://stellar.expert/explorer/testnet/tx/8b91135b3b930f0f72cc925f0201ade175fb6b1414d1c509f21337723f5dbdc7) (ledger 6547926) |
 
 Participants (all fresh testnet accounts funded by Friendbot in the same run):
-`deployer` = `GCINAR4NZCDU2WIPCFOSGNLLLXF5U4FPIJFV2MXBEJABE2APBEOFJDEI`,
-`learner` = `GCLKZGOUNHPZAE3J4DMY6KJHLU7IPXSVPYL3DWZOW727DXLF4HT37X5B`,
+`deployerIssuerOwner` = `GCINAR4NZCDU2WIPCFOSGNLLLXF5U4FPIJFV2MXBEJABE2APBEOFJDEI`,
+`learnerHunter` = `GCLKZGOUNHPZAE3J4DMY6KJHLU7IPXSVPYL3DWZOW727DXLF4HT37X5B`,
 `handleOwner` = `GCK3Z362NO4RCFGVN45BHNJG47JPOQ7Q5ML3JVZDTGAPO7YUMIFFO24L`.
+
+**All 14 transactions (3 upload + 3 deploy + 8 calls), each independently confirmed `SUCCESS`:**
+
+| # | What it did | Transaction hash | Ledger | RPC status |
+|---|---|---|---|---|
+| 1 | completionCert uploadContractWasm | [`89d1d60569e8468d7dc105793b81e9606d237264ce01ed0d3f89f57952be8749`](https://stellar.expert/explorer/testnet/tx/89d1d60569e8468d7dc105793b81e9606d237264ce01ed0d3f89f57952be8749) | 6547920 | SUCCESS |
+| 2 | completionCert createCustomContract | [`369971d6ec8e9ac583fdda0ac0d53e06127acb167ae09c8f2203f965f18963dd`](https://stellar.expert/explorer/testnet/tx/369971d6ec8e9ac583fdda0ac0d53e06127acb167ae09c8f2203f965f18963dd) | 6547921 | SUCCESS |
+| 3 | handleRegistry uploadContractWasm | [`051ca9ba8eef18a524ee428ebdc5e89f52e7c6fd8c705d130cc02f3f0529c553`](https://stellar.expert/explorer/testnet/tx/051ca9ba8eef18a524ee428ebdc5e89f52e7c6fd8c705d130cc02f3f0529c553) | 6547922 | SUCCESS |
+| 4 | handleRegistry createCustomContract | [`64233f9146fc8867a37d7647b24d3ff185e14ac58f168a372789e1cab1587345`](https://stellar.expert/explorer/testnet/tx/64233f9146fc8867a37d7647b24d3ff185e14ac58f168a372789e1cab1587345) | 6547923 | SUCCESS |
+| 5 | bountyRegistry uploadContractWasm | [`f3dcc5dee6eca03659a8aac6af6c8a8642bb0da8a7ddcfbb3230460b12eab606`](https://stellar.expert/explorer/testnet/tx/f3dcc5dee6eca03659a8aac6af6c8a8642bb0da8a7ddcfbb3230460b12eab606) | 6547925 | SUCCESS |
+| 6 | bountyRegistry createCustomContract | [`8b91135b3b930f0f72cc925f0201ade175fb6b1414d1c509f21337723f5dbdc7`](https://stellar.expert/explorer/testnet/tx/8b91135b3b930f0f72cc925f0201ade175fb6b1414d1c509f21337723f5dbdc7) | 6547926 | SUCCESS |
+| 7 | completion-cert issue(issuer, learner, stellar_basics) | [`dc5c73d047249a5e798ce219c08579a71dbe16914a2759f5ccf770ca33468bfe`](https://stellar.expert/explorer/testnet/tx/dc5c73d047249a5e798ce219c08579a71dbe16914a2759f5ccf770ca33468bfe) | 6547927 | SUCCESS |
+| 8 | handle-registry register(orbitdev) | [`32462d25c77346e3b17a54937a778030e7470c75ff097113d37381329a99cafe`](https://stellar.expert/explorer/testnet/tx/32462d25c77346e3b17a54937a778030e7470c75ff097113d37381329a99cafe) | 6547929 | SUCCESS |
+| 9 | handle-registry register(constella) | [`ba03031a12fc83221e30c465c613c2cef5b069bfd6e6dc96585cc9d8e2f2218a`](https://stellar.expert/explorer/testnet/tx/ba03031a12fc83221e30c465c613c2cef5b069bfd6e6dc96585cc9d8e2f2218a) | 6547930 | SUCCESS |
+| 10 | bounty-registry create_bounty(orbit_docs, 1 XLM) | [`f9f127919e259f740c90e2445475d1beb5c20b4789167b98439994f190fbeb98`](https://stellar.expert/explorer/testnet/tx/f9f127919e259f740c90e2445475d1beb5c20b4789167b98439994f190fbeb98) | 6547932 | SUCCESS |
+| 11 | bounty-registry claim_bounty(#1, learner) | [`966ae8becde89667efce7279e9b02b874fd417892081b2560b236eaaa8c384d0`](https://stellar.expert/explorer/testnet/tx/966ae8becde89667efce7279e9b02b874fd417892081b2560b236eaaa8c384d0) | 6547934 | SUCCESS |
+| 12 | bounty-registry approve_work(#1) | [`10a294d3647bab486bdc170c53dbb572fb2d012c0b47cb7e76e653451214b076`](https://stellar.expert/explorer/testnet/tx/10a294d3647bab486bdc170c53dbb572fb2d012c0b47cb7e76e653451214b076) | 6547935 | SUCCESS |
+| 13 | bounty-registry create_bounty(orbit_audit, 0.5 XLM) | [`bb8a8a8bd81f73cec80b2a5ed4bae85a98485ed650858c1799ba1121ed41f27a`](https://stellar.expert/explorer/testnet/tx/bb8a8a8bd81f73cec80b2a5ed4bae85a98485ed650858c1799ba1121ed41f27a) | 6547936 | SUCCESS |
+| 14 | bounty-registry cancel_bounty(#2) | [`6ffcbb5d2cdf79a54c7eb253dc3fc63b3b43b3032d6f2b2c82a53f783c367e78`](https://stellar.expert/explorer/testnet/tx/6ffcbb5d2cdf79a54c7eb253dc3fc63b3b43b3032d6f2b2c82a53f783c367e78) | 6547937 | SUCCESS |
 
 What was exercised (8 call transactions, all linked on stellar.expert):
 
 | Call | Transaction | Ledger | Result read back by simulation |
 |---|---|---|---|
-| completion-cert `issue(issuer, learner, stellar_basics)` | [`dc5c73d0…3468bfe`](https://stellar.expert/explorer/testnet/tx/dc5c73d047249a5e798ce219c08579a71dbe16914a2759f5ccf770ca33468bfe) | 6547927 | certificate #1 (issuer/learner match, course `stellar_basics`, `awarded_at` `1798763298`); `certificate_count(learner)` = 1; `total_issued` = 1 |
-| handle-registry `register(orbitdev)` | [`32462d25…29a99cafe`](https://stellar.expert/explorer/testnet/tx/32462d25c77346e3b17a54937a778030e7470c75ff097113d37381329a99cafe) | 6547929 | `resolve(orbitdev)` = handleOwner |
-| handle-registry `register(constella)` | [`ba03031a…8e2f2218a`](https://stellar.expert/explorer/testnet/tx/ba03031a12fc83221e30c465c613c2cef5b069bfd6e6dc96585cc9d8e2f2218a) | 6547930 | `resolve(constella)` = deployer; reverse lookups return `orbitdev` / `constella`; `handle_count` = 2; unknown handle resolves to `null` |
-| bounty-registry `create_bounty(orbit_docs, 1 XLM)` | [`f9f12791…0fbeb98`](https://stellar.expert/explorer/testnet/tx/f9f127919e259f740c90e2445475d1beb5c20b4789167b98439994f190fbeb98) | 6547932 | bounty #1 escrow 1.0000000 XLM (XLM SAC `CDLZFC3S…GCYSC`) |
-| bounty-registry `claim_bounty(#1, learner)` | [`966ae8be…a8c384d0`](https://stellar.expert/explorer/testnet/tx/966ae8becde89667efce7279e9b02b874fd417892081b2560b236eaaa8c384d0) | 6547934 | status 1 (claimed) |
-| bounty-registry `approve_work(#1)` | [`10a294d3…14b076`](https://stellar.expert/explorer/testnet/tx/10a294d3647bab486bdc170c53dbb572fb2d012c0b47cb7e76e653451214b076) | 6547935 | status 2 (paid); hunter received 1 XLM reward, net **+0.9986429 XLM** after the **0.0013571 XLM** (13,571 raw) hunter-paid network fee |
-| bounty-registry `create_bounty(orbit_audit, 0.5 XLM)` + `cancel_bounty(#2)` | [`bb8a8a8b…ed41f27a`](https://stellar.expert/explorer/testnet/tx/bb8a8a8bd81f73cec80b2a5ed4bae85a98485ed650858c1799ba1121ed41f27a) (6547936), [`6ffcbb5d…83c367e78`](https://stellar.expert/explorer/testnet/tx/6ffcbb5d2cdf79a54c7eb253dc3fc63b3b43b3032d6f2b2c82a53f783c367e78) (6547937) | 6547936–6547937 | status 3 (cancelled); escrow after cancel = 0; `bounty_count` = 2 |
+| completion-cert `issue(issuer, learner, stellar_basics)` | [`dc5c73d047249a5e798ce219c08579a71dbe16914a2759f5ccf770ca33468bfe`](https://stellar.expert/explorer/testnet/tx/dc5c73d047249a5e798ce219c08579a71dbe16914a2759f5ccf770ca33468bfe) | 6547927 | certificate #1 (issuer/learner match, course `stellar_basics`, `awarded_at` `1798763298`); `certificate_count(learner)` = 1; `total_issued` = 1 |
+| handle-registry `register(orbitdev)` | [`32462d25c77346e3b17a54937a778030e7470c75ff097113d37381329a99cafe`](https://stellar.expert/explorer/testnet/tx/32462d25c77346e3b17a54937a778030e7470c75ff097113d37381329a99cafe) | 6547929 | `resolve(orbitdev)` = handleOwner |
+| handle-registry `register(constella)` | [`ba03031a12fc83221e30c465c613c2cef5b069bfd6e6dc96585cc9d8e2f2218a`](https://stellar.expert/explorer/testnet/tx/ba03031a12fc83221e30c465c613c2cef5b069bfd6e6dc96585cc9d8e2f2218a) | 6547930 | `resolve(constella)` = deployer; reverse lookups return `orbitdev` / `constella`; `handle_count` = 2; unknown handle resolves to `null` |
+| bounty-registry `create_bounty(orbit_docs, 1 XLM)` | [`f9f127919e259f740c90e2445475d1beb5c20b4789167b98439994f190fbeb98`](https://stellar.expert/explorer/testnet/tx/f9f127919e259f740c90e2445475d1beb5c20b4789167b98439994f190fbeb98) | 6547932 | bounty #1 escrow 1.0000000 XLM (XLM SAC `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`) |
+| bounty-registry `claim_bounty(#1, learner)` | [`966ae8becde89667efce7279e9b02b874fd417892081b2560b236eaaa8c384d0`](https://stellar.expert/explorer/testnet/tx/966ae8becde89667efce7279e9b02b874fd417892081b2560b236eaaa8c384d0) | 6547934 | status 1 (claimed) |
+| bounty-registry `approve_work(#1)` | [`10a294d3647bab486bdc170c53dbb572fb2d012c0b47cb7e76e653451214b076`](https://stellar.expert/explorer/testnet/tx/10a294d3647bab486bdc170c53dbb572fb2d012c0b47cb7e76e653451214b076) | 6547935 | status 2 (paid); hunter received 1 XLM reward, net **+0.9986429 XLM** after the **0.0013571 XLM** (13,571 raw) hunter-paid network fee |
+| bounty-registry `create_bounty(orbit_audit, 0.5 XLM)` | [`bb8a8a8bd81f73cec80b2a5ed4bae85a98485ed650858c1799ba1121ed41f27a`](https://stellar.expert/explorer/testnet/tx/bb8a8a8bd81f73cec80b2a5ed4bae85a98485ed650858c1799ba1121ed41f27a) | 6547936 | bounty #2 escrow 0.5 XLM |
+| bounty-registry `cancel_bounty(#2)` | [`6ffcbb5d2cdf79a54c7eb253dc3fc63b3b43b3032d6f2b2c82a53f783c367e78`](https://stellar.expert/explorer/testnet/tx/6ffcbb5d2cdf79a54c7eb253dc3fc63b3b43b3032d6f2b2c82a53f783c367e78) | 6547937 | status 3 (cancelled); escrow after cancel = 0; `bounty_count` = 2 |
 
 **Independent confirmation:** after submitting, the script waited for each transaction and then
-re-checked all **14/14** (3 × upload + 3 × deploy + 8 calls) with raw Soroban RPC `getTransaction`:
+re-checked all **14/14** (3 x upload + 3 x deploy + 8 calls) with raw Soroban RPC `getTransaction`:
 every one returned `status: "SUCCESS"` at the recorded ledger (`allConfirmed: true`). It only
 printed public keys and transaction hashes; secret keys stay in memory and are never written.
 
@@ -118,9 +117,14 @@ through `COMMONS_PROOF` in [`src/pages/evidence.js`](../src/pages/evidence.js) (
 by `node scripts/apply-commons-evidence.mjs`), which powers the Home proof strip, the Showcase
 custom-contracts block, Lesson 5 (`CERT_CONTRACT_ID`) and the Handles on-chain registry panel.
 
-**Host unit tests (2027-01-01):** `node scripts/test-contracts.mjs` → **5/5 passed, exit 0**:
-`completion-cert` — `issue_and_read_back`, `issue_requires_issuer_auth`; `handle-registry` —
-`register_resolve_reverse_release`; `bounty-registry` — `escrow_claim_and_pay`,
+**Deployed SAC proof (Lesson 4):** The built-in Stellar Asset Contract for `CENT` was deployed and minted:
+- Contract: `CBXGYPKWIB7XS4KEIBJUAVKL5HGA2OOCBNQ6T4ZZ4AG3WUHZSAMIIDX3`
+- Deploy tx: `6dc582a1f744ea4d74681f65bf88f84ec620b128394a507dbae713d93d7099a8` - ledger 6542703
+- Mint tx: `4806614c122f24813b216d00791e0b3d3e21314b4df2644f4fb983803e28f61e` - ledger 6542705
+
+**Host unit tests (2027-01-01):** `node scripts/test-contracts.mjs` -> **5/5 passed, exit 0**:
+`completion-cert` - `issue_and_read_back`, `issue_requires_issuer_auth`; `handle-registry` -
+`register_resolve_reverse_release`; `bounty-registry` - `escrow_claim_and_pay`,
 `cancel_refunds_and_rejects_bad_states`. (Compiler warnings only: deprecated
 `soroban_sdk::events::Events::publish`; no failures.)
 
@@ -142,7 +146,7 @@ node scripts/apply-commons-evidence.mjs
   The MSVC Rust toolchain is installed but this machine has no MSVC linker / Windows SDK (and
   `RUSTUP_TOOLCHAIN` pins the GNU toolchain), so it cannot link either. The script copies the
   workspace to a temp directory, switches the members to `crate-type = ["rlib"]` for the host test
-  build, shares `contracts/target` and runs `cargo test` there — the real `#[cfg(test)]` tests run
+  build, shares `contracts/target` and runs `cargo test` there - the real `#[cfg(test)]` tests run
   against the Soroban SDK testutils. The WASM build command above (`--target wasm32v1-none`) is
   unaffected and works with the default toolchain.
 - Soroban `Symbol` values cannot contain hyphens, so the contract arguments use `stellar_basics`,
@@ -164,8 +168,9 @@ These are the transactions shown in the Home proof strip and README. Each was co
 | Lesson 3 | 12.5 XLM payment with memo `live-final-42` | [`81365d1b1f7c8fd983f9d058e24d88c6561d62b27a8b22b37b4dd47b7a4c0853`](https://testnet.steexp.com/tx/81365d1b1f7c8fd983f9d058e24d88c6561d62b27a8b22b37b4dd47b7a4c0853) | 6504238 |
 | Lesson 3 | 42 XLM payment with memo `invoice-2026-42` | [`6136506a72f024f8c10486373f413d7d9d3366eddd1528d8045c459084acb29a`](https://testnet.steexp.com/tx/6136506a72f024f8c10486373f413d7d9d3366eddd1528d8045c459084acb29a) | 6504419 |
 
-More hashes (16 distinct full hashes in `DONE.md` §6) come from the live-site runs and the smoke
-scripts. Check any hash from the command line:
+More hashes: the 14 custom-contract proof transactions are listed in full in §1b above, and the
+classic-transaction and smoke-script runs are listed in full in `DONE.md` (Final verification —
+2027-01-01 and §6; 33 distinct transaction hashes). Check any hash from the command line:
 
 ```powershell
 Invoke-RestMethod "https://horizon-testnet.stellar.org/transactions/<hash>" | Select-Object hash, successful, ledger, memo_type, memo

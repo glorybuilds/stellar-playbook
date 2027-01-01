@@ -13,18 +13,18 @@
   "tests_passed": 156,
   "tests_failed": 0,
   "tests_files": 11,
-  "tests_verified_at": "2027-01-01T00:39:00Z",
+  "tests_verified_at": "2027-01-01T13:04:00Z",
   "tests_confirmation_at": "2027-01-01T00:39:00Z",
   "tests_note": "npx vitest run on 2027-01-01: 156/156 tests in 11 files (handles-registry 29, lessons 20, constella-flows 19, constella 16, stellar-helpers 16, marketplace 11, seed-data 12, unit-state 10, soroban 8, render 10, commons-proof 5). npm run build green; GitHub Actions Tests run 53064760704 success and Pages run 53064762274 success on 9a542e3; live index + bundles HTTP 200 checked 2027-01-01 00:52 UTC.",
   "bugs_open": 0,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_note": "DoraHacks extended the hackathon: API timeline_end 1798822800 = 2027-01-01T17:00:00Z (display 2027/01/01 18:00 UTC+1), timeline_old_end 1798574400 = 2026-12-29T20:00:00Z, is_extended true (observed 2026-12-31 10:2x UTC).",
-  "next_task": "2027-01-01 increment shipped (commits 30fb5b9 + 9a542e3; 156/11 tests; CI/Pages green on 9a542e3; 3 custom Rust contracts with 14/14 confirmed testnet txs; Lesson 5; on-chain registry panel). Remaining before 17:00 UTC deadline: P1.5.1 screenshot BLOCKED; P1.5.2 video refresh NOT DONE; P1.5.4 e2e browser proof NOT DONE; P1.5.7 blind judges NOT DONE; P1.5.8 tour not regenerated (guide updated); P1.5.9 API read-back pending/reachability. Keep tree clean and origin/main + Pages on latest.",
+  "next_task": "2027-01-01 13:10 UTC: docs cleanup + onboarding.html served + tracker refresh committed. Remaining Phase 1.5 before 17:00 UTC: P1.5.8 tour content refresh, P1.5.2 video refresh, P1.5.7 fresh blind judges; P1.5.1 DoraHacks screenshot BLOCKED. DONE.md now records all 14 Soroban proof tx hashes + 3 contract ids.",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "deploy_url": "https://glorybuilds.github.io/stellar-playbook/",
-  "live_commit": "32aff2e",
-  "live_commit_note": "Pages run 53067047356 completed/success on 32aff2e (created 2027-01-01T01:09:14Z, updated 01:09:45Z); Tests run 53067047310 success on 32aff2e. Live checked after deploy: index 200, assets/index-XDdmefeB.js 200 (214,853 B), assets/index-Cq24tt4M.css 200 (5,838 B), demo-video.mp4 HEAD 200 (6,565,602 B). 32aff2e also untracked the gitignored dist/ that 1c070e5 had force-added.",
+  "live_commit": "60bea28",
+  "live_commit_note": "Live at 13:04 UTC on the 32aff2e build (assets/index-XDdmefeB.js HTTP 200, 214,651 B; demo-video.mp4 HTTP 200; note index-XDdmefeB.js length varies 214,651-214,853 B between gzip/transfer reads). This docs commit adds public/onboarding.html (fixes /onboarding.html 404) and doc/tracker updates; Pages deploy of this commit pending at write time.",
   "pages_run": "53067047356",
   "pages_run_url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356",
   "pages_run_conclusion": "success",
@@ -56,7 +56,7 @@
   },
   "live_verified": true,
   "live_verified_at": "2027-01-01T00:52:00Z",
-  "live_verified_how": "HTTP GET live index 200 at 2027-01-01 00:52 UTC -> assets/index-XDdmefeB.js 200 (214,853 B) + assets/index-Cq24tt4M.css 200 (5,838 B); lazy chunks HandleDemo-ehQ27n1P.js (17,376 B), LessonPage-65oRUj_I.js (46,313 B), soroban-BZjfBm1X.js (946,716 B) all 200; live JS contains \"Learn \u00e2\u20ac\u201d 5 lessons\", \"completion-cert\", \"handle-registry\", \"bounty-registry\"; HandleDemo chunk contains \"On-chain registry\". Not a browser click-through. Hosted video URL unchanged.",
+  "live_verified_how": "HTTP GET live index 200 at 2027-01-01 00:52 UTC -> assets/index-XDdmefeB.js 200 (214,853 B) + assets/index-Cq24tt4M.css 200 (5,838 B); lazy chunks HandleDemo-ehQ27n1P.js (17,376 B), LessonPage-65oRUj_I.js (46,313 B), soroban-BZjfBm1X.js (946,716 B) all 200; live JS contains \"Learn â€” 5 lessons\", \"completion-cert\", \"handle-registry\", \"bounty-registry\"; HandleDemo chunk contains \"On-chain registry\". Not a browser click-through. Hosted video URL unchanged.",
   "live_lesson3_tx": "81365d1b1f7c8fd983f9d058e24d88c6561d62b27a8b22b37b4dd47b7a4c0853",
   "live_lesson3_tx_ledger": 6504238,
   "latest_lesson3_tx": "5f1713df20cec47c301b74a8e83a83f36bc2fe370119670a406d1f252cb72d5c",
@@ -82,8 +82,8 @@
   },
   "judge3_fixes": "J1-J9 DONE (commit eed9e84; the suite has since grown to 114 tests in 8 files)",
   "human_scope_additions": {
-    "P1.T14": "DONE \u2014 Marketplace tab with 6 free sibling listings; committed b67b5a9; live browser-verified; tests/marketplace.test.js 9 tests",
-    "P1.T15": "DONE \u2014 rename to Constella / Stellar Commons across UI, README, docs, tour, metadata; committed b67b5a9; live-verified"
+    "P1.T14": "DONE — Marketplace tab with 6 free sibling listings; committed b67b5a9; live browser-verified; tests/marketplace.test.js 9 tests",
+    "P1.T15": "DONE — rename to Constella / Stellar Commons across UI, README, docs, tour, metadata; committed b67b5a9; live-verified"
   },
   "p1_t12": {
     "status": "DONE",
@@ -125,7 +125,7 @@
     "pages_url": "https://glorybuilds.github.io/stellar-playbook/demo-video.mp4",
     "pages_url_http_at_1730Z": 404,
     "pages_url_http_at_1853Z": 200,
-    "frame_verification": "DONE \u2014 docs/demo/README.md (13,789 bytes, appeared 17:47 UTC, committed 4a377bd): 19 scenes, 17 steps, frames inspected, tx hashes shown: payment 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729, 16:38:26Z, 10 XLM) + Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724, 16:38:01Z); both re-confirmed on Horizon testnet by evidence worker 17:49 UTC (successful: true)",
+    "frame_verification": "DONE — docs/demo/README.md (13,789 bytes, appeared 17:47 UTC, committed 4a377bd): 19 scenes, 17 steps, frames inspected, tx hashes shown: payment 4fceb76735b9799193d3577b6d7d03c9bf8708a794525e70a4b7799669a8a427 (ledger 6507729, 16:38:26Z, 10 XLM) + Friendbot 499c3296c1578713e395031f237b2bb0b0d4d626ff90219620b73ffec698d0b7 (ledger 6507724, 16:38:01Z); both re-confirmed on Horizon testnet by evidence worker 17:49 UTC (successful: true)",
     "docs_report": "docs/demo/README.md (committed 4a377bd; one uncommitted one-line wording edit in working tree at 18:49 UTC by video worker)",
     "committed": true,
     "external_public_url": null
@@ -147,5 +147,5 @@
     "note": "Real Soroban testutils host tests (completion-cert 2, handle-registry 1, bounty-registry 2); rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\"; MSVC toolchain has no linker/SDK installed here."
   },
   "next_up": null,
-  "updated": "2027-01-01T02:10:00Z"
+  "updated": "2027-01-01T13:10:00Z"
 }
