@@ -1,0 +1,400 @@
+{
+  "capture_date": "2027-01-01",
+  "slides": [
+    {
+      "title": "The landing page",
+      "instr": "One page explains the whole product: learn by building with local key generation and real testnet transactions, a free Marketplace of six sibling hackathon builds, a Showcase of eight Stellar tools, and a demo Handles tab with a live on-chain lookup. The proof strip shows <b>real</b> testnet transactions plus the Stellar Asset Contract from Lesson 4 and our <b>three custom Rust/Soroban contracts</b> (completion certificate, handle registry, bounty registry).",
+      "image": "docs/tour/shots/slide-01-home.jpg",
+      "pins": [
+        {
+          "left": 13.33,
+          "top": 4.15,
+          "text": "Brand button — returns to Home from any tab"
+        },
+        {
+          "left": 20.83,
+          "top": 47.99,
+          "text": "Start Lesson 1 — your first Stellar payment"
+        },
+        {
+          "left": 17.92,
+          "top": 54.08,
+          "text": "Demo video, offline guided tour, evidence pack and source links"
+        },
+        {
+          "left": 58.33,
+          "top": 75.24,
+          "text": "Proof strip: our deployed contracts — completion-cert, handle-registry, bounty-registry (real testnet ids)"
+        },
+        {
+          "left": 41.67,
+          "top": 80.22,
+          "text": "Every proof row opens the real transaction in a block explorer with its ledger number"
+        }
+      ],
+      "caption": "Live site screenshot captured 2027-01-01 from https://glorybuilds.github.io/stellar-playbook/ (real build, real testnet data)."
+    },
+    {
+      "title": "Lesson 1 — your first Stellar payment, run for real",
+      "instr": "This is the app after step 3 of Lesson 1 was clicked. The browser generated a keypair locally, funded it through Friendbot, then signed and submitted a <b>real 10 XLM payment on Stellar testnet</b> — no mock data, no API keys. The transaction settled in ledger 6504660 (tx <code>0e820432…d01f51e60</code>).",
+      "image": "docs/tour/shots/slide-02-old2.jpg",
+      "pins": [
+        {
+          "left": 84.42,
+          "top": 30.29,
+          "text": "“Show me the code” opens the core Stellar SDK code the step runs (trimmed of UI plumbing) — the panel and the Run button describe the same operation."
+        },
+        {
+          "left": 11.79,
+          "top": 55.88,
+          "text": "“Run again” repeats the step for real. Re-running a step invalidates every later step, and a slow in-flight result is discarded, so results from an old keypair can never linger."
+        },
+        {
+          "left": 49.04,
+          "top": 85.48,
+          "text": "The real transaction hash returned by Horizon for the payment; the line below shows the ledger it settled in (6504660). Copy it, or open it on the explorer in step 4 to verify it yourself."
+        }
+      ],
+      "caption": "Real screenshot of the running app — captured from the production build on 2026-12-29. Transactions shown are real Stellar testnet transactions."
+    },
+    {
+      "title": "Lesson 3 — edit the amount and memo, then send it",
+      "instr": "Lesson 3 teaches the invoice / exchange-deposit pattern: a payment carrying a text memo. The amount and memo are editable inputs. Here the defaults were changed to <b>42 XLM</b> and <b>invoice-2026-42</b> and the step ran for real (tx <code>5f1713df…52cb72d5c</code>, ledger 6504670).",
+      "image": "docs/tour/shots/slide-03-old3.jpg",
+      "pins": [
+        {
+          "left": 19.42,
+          "top": 65.56,
+          "text": "Amount (XLM) — edit it to any valid amount."
+        },
+        {
+          "left": 49.71,
+          "top": 65.56,
+          "text": "Memo — a text memo capped at 28 bytes, enforced before anything is sent."
+        },
+        {
+          "left": 11.79,
+          "top": 75.8,
+          "text": "“Run again” sends a new signed payment with your values from the funded accounts."
+        },
+        {
+          "left": 23.2,
+          "top": 84.5,
+          "text": "The success line reports exactly what was sent and with which memo; the recipient, tx hash and settled ledger follow in the rows below."
+        }
+      ],
+      "caption": "Real screenshot of the running app — captured from the production build on 2026-12-29. Transactions shown are real Stellar testnet transactions."
+    },
+    {
+      "title": "Lesson 3 — read the memo back from the network",
+      "instr": "The last step asks Horizon for the transaction record and reads <code>memo</code> and <code>memo_type</code> straight from the network — the same check an exchange deposit scanner does. What comes back is what was sent: <b>invoice-2026-42</b>, type <b>text</b>, tx <code>5f1713df…52cb72d5c</code> (settled 2026-12-29T12:23:31Z in ledger 6504670).",
+      "image": "docs/tour/shots/slide-04-old4.jpg",
+      "pins": [
+        {
+          "left": 84.46,
+          "top": 26.42,
+          "text": "“Show me the code” — this step calls fetchTransactionMemo(hash) and prints the fields Horizon returned."
+        },
+        {
+          "left": 49.04,
+          "top": 69.16,
+          "text": "memo — exactly the text that was typed in step 3, read back from Horizon."
+        },
+        {
+          "left": 49.04,
+          "top": 81.33,
+          "text": "memo_type — “text”."
+        },
+        {
+          "left": 49.04,
+          "top": 93.15,
+          "text": "The same tx hash, linking the read-back to the payment."
+        }
+      ],
+      "caption": "Real screenshot of the running app — captured from the production build on 2026-12-29. Transactions shown are real Stellar testnet transactions."
+    },
+    {
+      "title": "Learn — five lessons, including two Soroban lessons",
+      "instr": "The Learn picker now shows <b>5 lessons</b>: the three classic ones (payment, your own asset, memo) plus <b>Lesson 4 — Put your asset on Soroban</b> (deploys a built-in Stellar Asset Contract and calls <code>mint()</code>) and <b>Lesson 5 — Issue a completion certificate on Soroban</b> (calls our own deployed Rust contract). Progress is counted out of 5 and kept in this browser.",
+      "image": "docs/tour/shots/slide-05-learn-picker.jpg",
+      "pins": [
+        {
+          "left": 16.67,
+          "top": 40.8,
+          "text": "Lessons 1–3 — classic Stellar: payment, asset issue, memo"
+        },
+        {
+          "left": 82.75,
+          "top": 40.8,
+          "text": "Lesson 4 — Put your asset on Soroban (5 steps, built-in Stellar Asset Contract)"
+        },
+        {
+          "left": 50.0,
+          "top": 57.54,
+          "text": "Lesson 5 — Issue a completion certificate on Soroban (4 steps, our own Rust contract)"
+        },
+        {
+          "left": 12.92,
+          "top": 67.77,
+          "text": "Progress counter — N/5 lessons completed, stored in this browser only"
+        }
+      ],
+      "caption": "Live site screenshot captured 2027-01-01 from https://glorybuilds.github.io/stellar-playbook/ (real build, real testnet data)."
+    },
+    {
+      "title": "Lesson 4 — put your asset on Soroban",
+      "instr": "Lesson 4 walks through deploying a real <b>Stellar Asset Contract</b> (SAC) for a fresh test asset and calling its <code>mint()</code> function on testnet, then reading <code>name()</code>, <code>symbol()</code>, <code>decimals()</code> and <code>balance()</code> back through read-only simulation. No WASM upload is needed — the network provides the SAC. The real proof (contract <code>CBXGYPKW…</code>, deploy tx ledger 6542703, mint tx ledger 6542705) is linked on Home and Showcase.",
+      "image": "docs/tour/shots/slide-06-lesson4.jpg",
+      "pins": [
+        {
+          "left": 82.75,
+          "top": 40.8,
+          "text": "Lesson 4 selected in the picker"
+        },
+        {
+          "left": 22.5,
+          "top": 75.1,
+          "text": "Lesson 4 — deploy a real Stellar Asset Contract and call mint() on testnet"
+        },
+        {
+          "left": 50.0,
+          "top": 94.33,
+          "text": "TESTNET-ONLY warning — never paste a mainnet secret key anywhere"
+        }
+      ],
+      "caption": "Live site screenshot captured 2027-01-01 from https://glorybuilds.github.io/stellar-playbook/ (real build, real testnet data)."
+    },
+    {
+      "title": "Lesson 5 — issue a completion certificate on Soroban",
+      "instr": "Lesson 5 calls our own Rust contract <code>completion-cert</code> (deployed at <code>CBOEI7NG…D5YWB</code>): step 1 creates an issuer and learner account locally, step 2 funds both through Friendbot, step 3 has the issuer sign <code>issue(issuer, learner, \"stellar_basics\")</code>, and step 4 reads the certificate straight back with a read-only simulation (<code>get_certificate</code> and <code>certificate_count</code>). The proof run issued certificate #1 in tx <code>dc5c73d0…</code> at ledger 6547927.",
+      "image": "docs/tour/shots/slide-07-lesson5.jpg",
+      "pins": [
+        {
+          "left": 50.0,
+          "top": 21.85,
+          "text": "Lesson 5 card selected"
+        },
+        {
+          "left": 33.33,
+          "top": 47.72,
+          "text": "Calls our own Rust contract; the issuer signs issue(), then a read-only simulation checks the certificate"
+        },
+        {
+          "left": 29.17,
+          "top": 72.89,
+          "text": "4 steps — finished steps are kept in this browser tab"
+        },
+        {
+          "left": 25.0,
+          "top": 91.98,
+          "text": "Step 1 — create an issuer and a learner account (local keys, testnet only)"
+        }
+      ],
+      "caption": "Live site screenshot captured 2027-01-01 from https://glorybuilds.github.io/stellar-playbook/ (real build, real testnet data); includes full Lesson 5 run with 4/4 steps done, real transactions, and no secret keys exposed."
+    },
+    {
+      "title": "Showcase — built-in and custom Soroban contracts",
+      "instr": "The Showcase starts with the real Soroban proofs: the built-in Stellar Asset Contract for CENT from Lesson 4, then a block for our <b>three custom Rust contracts</b> — <code>completion-cert</code>, <code>handle-registry</code> and <code>bounty-registry</code> — compiled to WASM, deployed on testnet and exercised by a 14-transaction proof run.",
+      "image": "docs/tour/shots/slide-08-showcase-contracts.jpg",
+      "pins": [
+        {
+          "left": 20.83,
+          "top": 45.78,
+          "text": "Built-in Stellar Asset Contract for CENT — deploy and mint proofs from Lesson 4"
+        },
+        {
+          "left": 37.5,
+          "top": 87.28,
+          "text": "Custom Rust/Soroban contracts — completion certificate, handle registry, bounty registry"
+        }
+      ],
+      "caption": "Live site screenshot captured 2027-01-01 from https://glorybuilds.github.io/stellar-playbook/ (real build, real testnet data)."
+    },
+    {
+      "title": "Showcase — contract ids and proof transactions",
+      "instr": "Each custom contract links its <b>contract id</b> on stellar.expert and the real proof transactions: <code>completion-cert</code> (certificate issued), <code>handle-registry</code> (handles registered), <code>bounty-registry</code> (a 1 XLM bounty escrowed, claimed, approved and paid, plus a second bounty cancelled and refunded). All 14 transactions in the proof run were confirmed <code>SUCCESS</code> via raw Soroban RPC <code>getTransaction</code>.",
+      "image": "docs/tour/shots/slide-09-showcase-detail.jpg",
+      "pins": [
+        {
+          "left": 36.67,
+          "top": 38.59,
+          "text": "Built-in SAC contract id CBXGYPKW… on stellar.expert"
+        },
+        {
+          "left": 36.67,
+          "top": 79.53,
+          "text": "completion-cert — contract id CBOEI7NG… and its deploy tx"
+        },
+        {
+          "left": 36.25,
+          "top": 83.26,
+          "text": "handle-registry — contract id CDI3NGOM… and a register tx"
+        },
+        {
+          "left": 36.42,
+          "top": 87.0,
+          "text": "bounty-registry — contract id CAYMZ6SZ… and a pay tx"
+        },
+        {
+          "left": 83.33,
+          "top": 87.0,
+          "text": "Every tx link opens the real testnet transaction in stellar.expert"
+        }
+      ],
+      "caption": "Live site screenshot captured 2027-01-01 from https://glorybuilds.github.io/stellar-playbook/ (real build, real testnet data)."
+    },
+    {
+      "title": "Showcase — real Stellar projects with snippets you can use",
+      "instr": "Eight real Stellar tools, tutorials and standards — the official BasicPay tutorial, the Varial wallet (formerly Freighter), Stellar Lab, the JS SDK, SEP-2, Soroban docs and examples. Each card carries a real snippet copied from the project's own docs and a one-click <b>Copy</b> button. All eight URLs were checked with curl on 2026-12-29; the log lives at the top of <code>src/pages/seed.js</code>.",
+      "image": "docs/tour/shots/slide-10-showcase-tools.jpg",
+      "pins": [
+        {
+          "left": 55.1,
+          "top": 28.36,
+          "text": "“Copy” puts the whole multi-line snippet on the clipboard (Clipboard API with a textarea fallback; if the browser blocks both, the button says “Copy failed” instead of pretending)."
+        },
+        {
+          "left": 49.04,
+          "top": 62.55,
+          "text": "Real code or commands — never a bare URL. Snippets wrap inside the card so they stay readable on any screen."
+        },
+        {
+          "left": 82.5,
+          "top": 37.17,
+          "text": "The outbound link to the real project (curl-verified: 200, or 301→200 for freighter.app → varialwallet.com)."
+        }
+      ],
+      "caption": "Real screenshot of the running app — captured from the production build on 2026-12-29. Transactions shown are real Stellar testnet transactions."
+    },
+    {
+      "title": "Marketplace — six free sibling hackathon builds",
+      "instr": "A free list of six sibling projects from the same hackathon: TrustLayer, Guardrail, PayPerPage, Telegram Stellar Pay (OrbitPay), Proof of Impact and Proofgate. Each card has the same four plain parts — what it is, how it was built, how to integrate it, and where to reach out. Every fact was checked on 2026-12-29 against the project's own repository, README and docs; the verification note is at the top of <code>src/pages/marketplace.js</code>.",
+      "image": "docs/tour/shots/slide-11-marketplace.jpg",
+      "pins": [
+        {
+          "left": 30.73,
+          "top": 15.08,
+          "text": "The Marketplace tab — six listings, all free: no payment, no sign-up, no paid placement. Owners can ask for an add or correction through the repo's GitHub issues."
+        },
+        {
+          "left": 29.2,
+          "top": 32.6,
+          "text": "“How it was built” — the real stack and what is deployed, taken from the project's own docs, with any limits stated."
+        },
+        {
+          "left": 30.2,
+          "top": 63.17,
+          "text": "“How to integrate” — what you need to run or call it, quoting the repo's README (for TrustLayer: Node 24 or newer and its REST API)."
+        },
+        {
+          "left": 50.5,
+          "top": 95.87,
+          "text": "“Where to reach out” — a link straight to the owner's GitHub issues so you can ask them yourself."
+        }
+      ],
+      "caption": "Real screenshot of the running app — captured from the production build on 2026-12-29. Transactions shown are real Stellar testnet transactions."
+    },
+    {
+      "title": "Marketplace — honest status, quick start and a real repo link",
+      "instr": "Every listing ends with an <b>Honest status</b> block that says what is and isn't built yet — for example, TrustLayer's prototype status, missing npm scripts and the policy API that is not admin-gated — followed by a copyable quick-start command and a link to the project's repository. No hype, and no claims the owner's repo does not support.",
+      "image": "docs/tour/shots/slide-12-marketplace-status.jpg",
+      "pins": [
+        {
+          "left": 28.2,
+          "top": 31.67,
+          "text": "“Honest status” — states plainly what works and what does not (prototype frontend, placeholder x402 endpoints, missing scripts, no audit)."
+        },
+        {
+          "left": 19.0,
+          "top": 64.32,
+          "text": "“Quick start” — the command to run the project locally, taken from its own docs."
+        },
+        {
+          "left": 86.54,
+          "top": 74.29,
+          "text": "“Copy” puts the whole quick-start command on the clipboard — the same shared Copy button the Showcase uses, with an honest “Copy failed” message if the browser blocks it."
+        },
+        {
+          "left": 38.5,
+          "top": 90.23,
+          "text": "A direct link to the project's repository (eleven-smg/trustlayer) so you can check every claim yourself."
+        }
+      ],
+      "caption": "Real screenshot of the running app — captured from the production build on 2026-12-29. Transactions shown are real Stellar testnet transactions."
+    },
+    {
+      "title": "Handles — read-only on-chain registry resolve",
+      "instr": "The Handles (demo) tab now has a <b>read-only on-chain registry</b> panel: type <code>orbitdev</code> or <code>constella</code> and it simulates a <code>resolve</code> call against our deployed <code>handle-registry</code> contract (<code>CDI3NGOM…XQKR</code>). Nothing is signed or submitted from the browser, and writing on-chain needs a wallet signature (Phase 2) — so the four modes below stay in this browser's demo registry.",
+      "image": "docs/tour/shots/slide-13-handles-onchain.jpg",
+      "pins": [
+        {
+          "left": 16.67,
+          "top": 51.45,
+          "text": "On-chain registry panel — live on Stellar testnet, read-only"
+        },
+        {
+          "left": 25.0,
+          "top": 74.97,
+          "text": "Type a handle: orbitdev or constella (from the proof run)"
+        },
+        {
+          "left": 15.0,
+          "top": 81.88,
+          "text": "Resolve on-chain — a read-only simulation call, no wallet needed"
+        },
+        {
+          "left": 41.67,
+          "top": 87.28,
+          "text": "Deployed contract id CDI3NGOM…, stellar.expert link and a real register proof tx"
+        }
+      ],
+      "caption": "Live site screenshot captured 2027-01-01 from https://glorybuilds.github.io/stellar-playbook/ (real build, real testnet data)."
+    },
+    {
+      "title": "Verified Handles — a demo of checking who you pay",
+      "instr": "A handle like <code>orbitaldev*demo.stellarplaybook.dev</code> replaces a 56-character address. Under SEP-2 federation a wallet splits at the <code>*</code> and resolves the name to an account ID; this Phase 1 demo simulates that lookup in the browser with SEP-2-shaped response fields. The anti-spoof half is <b>reverse verification</b>: paste any address to see whether it has a handle in this demo registry. Addresses are checked against Stellar's built-in StrKey checksum, so a typo or swapped character is rejected instead of being looked up. The result box says plainly that a Phase 1 registration is self-declared in this browser — no wallet signature is checked, so ownership is not proven until Phase 2.",
+      "image": "docs/tour/shots/slide-14-handles-demo.jpg",
+      "pins": [
+        {
+          "left": 84.0,
+          "top": 38.28,
+          "text": "Paste any G… address — the full StrKey checksum is validated, not just the 56-character shape."
+        },
+        {
+          "left": 26.0,
+          "top": 48.86,
+          "text": "“Verify address” does the reverse lookup in the local SEP-2-shaped demo registry."
+        },
+        {
+          "left": 31.0,
+          "top": 61.41,
+          "text": "“Has a handle (demo)” — the address is registered to orbitaldev*demo.stellarplaybook.dev in this browser's demo registry."
+        },
+        {
+          "left": 49.04,
+          "top": 83.4,
+          "text": "The disclaimer is part of the result: a Phase 1 mapping is self-declared in this browser — no wallet signature is checked, so ownership is not proven until Phase 2."
+        }
+      ],
+      "caption": "Real screenshot of the running app — captured from the production build on 2026-12-29. Transactions shown are real Stellar testnet transactions."
+    },
+    {
+      "title": "Opportunities — where to get funded, learn and compete",
+      "instr": "Eight hand-verified routes into the Stellar ecosystem: the Stellar Community Fund, the grants and funding hub, developer docs, Stellar Quest, Rise In, the Stellar Hacks: Full Orbit hackathon on DoraHacks, the events hub and the community hub. Each links directly to the real programme page.",
+      "image": "docs/tour/shots/slide-15-opportunities.jpg",
+      "pins": [
+        {
+          "left": 8.25,
+          "top": 60.31,
+          "text": "Category tag — Grant, Funding, Docs, Learn by doing, Programs, Hackathon, Events, Community."
+        },
+        {
+          "left": 88.36,
+          "top": 68.04,
+          "text": "Apply / Browse funding — opens the real programme page in a new tab. Every link was curl-checked; dead ones were replaced, not kept."
+        }
+      ],
+      "caption": "Real screenshot of the running app — captured from the production build on 2026-12-29. Transactions shown are real Stellar testnet transactions."
+    }
+  ]
+}
