@@ -45,7 +45,7 @@
 
 - Full logs: [`scripts/evidence-commons.txt`](scripts/evidence-commons.txt), [`scripts/evidence-commons.json`](scripts/evidence-commons.json), [`docs/EVIDENCE.md`](docs/EVIDENCE.md) §1b.
 - **DoraHacks:** Build 57727 <https://dorahacks.io/build/57727>, application 63488, *Stellar Hacks: Full Orbit*, status 4 (submitted 2026-12-31 10:34:47 UTC); proof [`docs/submission/dorahacks-submission.json`](docs/submission/dorahacks-submission.json).
-- **Honest gaps still open:** DoraHacks page screenshot (blocked by shared-Chrome relay timeouts / human check), demo video refresh (current video recorded 2026-12-29, predates Lesson 4/5 and the custom contracts), guided tour `docs/tour/onboarding.html` 2027-01-01 13:27 UTC rebuild — 15 slides (7 fresh live captures + 8 2026-12-29 carries), 55 callouts, served live at `/onboarding.html` via Pages (tested 13:30 UTC); page errors: 0, external requests: 0. fresh blind judges not re-run. None of these are claimed as done.
+- **Honest gaps still open:** DoraHacks page screenshot (blocked by shared-Chrome relay timeouts / human check), demo video refresh (current video recorded 2026-12-29, predates Lesson 4/5 and the custom contracts), guided tour `docs/tour/onboarding.html` **DONE** — full rebuild 2027-01-01 13:27 UTC → 13:35 UTC (docs/tour/slides.json created), 15 slides (7 fresh live captures + 8 2026-12-29 carries), 55 callouts, 2.2 MB, served live at `/onboarding.html` via Pages (tested 13:35 UTC, HTTP 200, 1,381,077 bytes); slide 7 updated with live Lesson 5 run screenshot (4/4 steps done, tx hashes to ledger 6557213); verified via Playwright `file://` test (0 external requests, 0 page errors). Live Lesson 5 e2e verified: 4/4 steps done, real tx hashes, no secrets exposed. fresh blind judges not re-run. None of these are claimed as done.
 
 ---
 
@@ -53,7 +53,7 @@
 
 ### Update 2027-01-01 — custom Rust/Soroban contracts, Lesson 5 and on-chain handle lookup
 
-Committed in `30fb5b9` (feature) and `9a542e3` (hygiene: ignore contract build output, commit `Cargo.lock`, document the Bun run) and pushed to `origin/main`. **GitHub Actions Tests run 53064760704 → success; Pages run 53064762274 → success** on `9a542e3`. Live <https://glorybuilds.github.io/stellar-playbook/> returns HTTP 200 and serves the new bundles (`assets/index-XDdmefeB.js` 214,853 B, `HandleDemo-ehQ27n1P.js` 17,376 B, `LessonPage-65oRUj_I.js` 46,313 B, `soroban-BZjfBm1X.js` 946,716 B, all HTTP 200); the live JS contains "Learn — 5 lessons", "completion-cert", "handle-registry", "bounty-registry" and "On-chain registry".
+Committed in `67a0f23` (docs), `32510a1` (trackers): `67a0f23` docs/tour rebuild (15 slides, 55 callouts), `32510a1` tracker refresh. Base feature commits `30fb5b9` (feature) and `9a542e3` (hygiene: ignore contract build output, commit `Cargo.lock`, document the Bun run). Pushed to `origin/main`. **GitHub Actions Tests run 53064760704 → success; Pages run 53064762274 → success** on `9a542e3`. Live <https://glorybuilds.github.io/stellar-playbook/> returns HTTP 200 and serves the new bundles (`assets/index-XDdmefeB.js` 214,853 B, `HandleDemo-ehQ27n1P.js` 17,376 B, `LessonPage-65oRUj_I.js` 46,313 B, `soroban-BZjfBm1X.js` 946,716 B, all HTTP 200); the live JS contains "Learn — 5 lessons", "completion-cert", "handle-registry", "bounty-registry" and "On-chain registry".
 
 | What shipped | Details | Evidence |
 |---|---|---|
