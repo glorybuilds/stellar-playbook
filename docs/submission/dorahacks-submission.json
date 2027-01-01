@@ -88,16 +88,16 @@
     "screenshots": [
       {
         "path": "docs/submission/dorahacks-buidl-57727.png",
-        "bytes": 136734,
-        "view": "public build page full page (The opportunity / What this addresses / Production readiness)"
+        "bytes": 71343,
+        "view": "public build page top section (The opportunity / What this addresses / Production readiness)"
       },
       {
         "path": "docs/submission/dorahacks-buidl-57727-production.png",
-        "bytes": 234245,
+        "bytes": 149743,
         "view": "public build page Production readiness section"
       }
     ],
-    "screenshot_note": "Captured 2027-01-01 from https://dorahacks.io/build/57727 in the OpenCode in-app browser (public page, title Constella / Stellar Commons | Buidls | DoraHacks), full page and Production readiness section; real screenshots, not rendered or fabricated.",
+    "screenshot_note": "Captured 2027-01-01 from https://dorahacks.io/build/57727 in the OpenCode in-app browser (public page, title Constella / Stellar Commons | Buidls | DoraHacks), top section and Production readiness section; real screenshots, not rendered or fabricated.",
     "public_reverification": [
       "2026-12-31 17:02 UTC anonymous GET /api/v1/hub/hackathons/2507/buidls?page=1&page_size=500 -> HTTP 200, count 2075, row id 63488 / buidl.id 57727 / status 4 / Default Track 4848 / submit_time 1798713287 (= 2026-12-31T10:34:47Z)",
       "2026-12-31 17:02 UTC anonymous GET /api/v1/hub/buidls/57727 -> HTTP 200, review_status 1, is_private false, repo + live + video links present",
@@ -276,12 +276,12 @@
       "files": [
         {
           "path": "docs/submission/dorahacks-buidl-57727.png",
-          "bytes": 136734,
-          "view": "public build page full page (The opportunity / What this addresses / Production readiness)"
+          "bytes": 71343,
+          "view": "public build page top section (The opportunity / What this addresses / Production readiness)"
         },
         {
           "path": "docs/submission/dorahacks-buidl-57727-production.png",
-          "bytes": 234245,
+          "bytes": 149743,
           "view": "public build page Production readiness section"
         }
       ],
