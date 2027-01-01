@@ -20,13 +20,13 @@
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_note": "DoraHacks extended the hackathon: API timeline_end 1798822800 = 2027-01-01T17:00:00Z (display 2027/01/01 18:00 UTC+1), timeline_old_end 1798574400 = 2026-12-29T20:00:00Z, is_extended true (observed 2026-12-31 10:2x UTC).",
-  "next_task": "2027-01-01 13:35 UTC: tour refresh complete, trackers updated. Remaining: P1.5.2 video refresh, P1.5.1 screenshot BLOCKED, P1.5.4 browser e2e NOT DONE, P1.5.7 fresh blind judges NOT DONE.",
+  "next_task": "2027-01-01 16:45 UTC: live BUIDL 57727 description updated with The opportunity / What this addresses / Production readiness, read back; repo clean at HEAD; Pages rebuilt. True remaining gaps: P1.5.2 demo video refresh NOT DONE (2026-12-29 video predates Lessons 4-5/custom contracts; gap stated), P1.5.1 DoraHacks screenshot BLOCKED, P1.5.4 every-flow browser pass NOT DONE, P1.5.7 fresh blind judges NOT DONE.",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "deploy_url": "https://glorybuilds.github.io/stellar-playbook/",
-  "live_commit": "67a0f23",
-  "live_commit_note": "Live at 2027-01-01T13:35:00Z on 67a0f23 — GitHub Actions Tests 53067047310, Pages wait for deploy. /onboarding.html now served via public/onboarding.html copy.",
-  "pages_run": "53067047356",
-  "pages_run_url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356",
+  "live_commit": "9d76215",
+  "live_commit_note": "Live at 2027-01-01T16:43:18Z on HEAD 9d76215: Pages run 53167722222 success, Tests run 53167722159 success; index HTTP 200, onboarding.html HTTP 200 (1,381,077 bytes compressed; 15 slides), demo-video.mp4 HTTP 200 video/mp4 6,565,602 bytes.",
+  "pages_run": "53167722222",
+  "pages_run_url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53167722222",
   "pages_run_conclusion": "success",
   "pages_run_previous": {
     "id": "52960407775",
@@ -46,17 +46,17 @@
     "note": "Marketplace + rename build; live browser-verified (5 tabs, Marketplace 6 cards, all Free)"
   },
   "tests_ci": {
-    "run_id": "53067047310",
+    "run_id": "53167722159",
     "workflow": "Tests",
-    "commit": "32aff2e",
+    "commit": "9d76215",
     "conclusion": "success",
-    "created_at": "2027-01-01T01:09:14Z",
-    "updated_at": "2027-01-01T01:09:35Z",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047310"
+    "created_at": "2027-01-01T16:42:30Z",
+    "updated_at": "2027-01-01T16:42:51Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53167722159"
   },
   "live_verified": true,
-  "live_verified_at": "2027-01-01T00:52:00Z",
-  "live_verified_how": "HTTP GET live index 200 at 2027-01-01 00:52 UTC -> assets/index-XDdmefeB.js 200 (214,853 B) + assets/index-Cq24tt4M.css 200 (5,838 B); lazy chunks HandleDemo-ehQ27n1P.js (17,376 B), LessonPage-65oRUj_I.js (46,313 B), soroban-BZjfBm1X.js (946,716 B) all 200; live JS contains \"Learn â€” 5 lessons\", \"completion-cert\", \"handle-registry\", \"bounty-registry\"; HandleDemo chunk contains \"On-chain registry\". Not a browser click-through. Hosted video URL unchanged.",
+  "live_verified_at": "2027-01-01T16:43:18Z",
+  "live_verified_how": "Live HTTP GET 2027-01-01 2027-01-01T16:43:18Z: index 200 (610 bytes), onboarding.html 200 (15 slides, 55 callouts; HTTP 200, 1381077 bytes compressed), demo-video.mp4 HTTP 200 video/mp4 6565602 bytes. Pages run 53167722222 success on 9d76215 (HEAD).",
   "live_lesson3_tx": "81365d1b1f7c8fd983f9d058e24d88c6561d62b27a8b22b37b4dd47b7a4c0853",
   "live_lesson3_tx_ledger": 6504238,
   "latest_lesson3_tx": "5f1713df20cec47c301b74a8e83a83f36bc2fe370119670a406d1f252cb72d5c",
@@ -133,8 +133,8 @@
   "untracked_at": "2026-12-29T19:23:00Z",
   "untracked_files": [],
   "uncommitted_modified_at_1923Z": [],
-  "status": "COMPLETE",
-  "last_updated": "2027-01-01T01:12:00Z",
+  "status": "SUBMITTED (BUIDL 57727 / application 63488 / Default Track 4848); live description current 2027-01-01 16:39 UTC; repo clean + Pages rebuilt from HEAD 9d76215; video refresh NOT DONE and stated as stale in live description",
+  "last_updated": "2027-01-01T16:43:18Z",
   "pages_run_4a377bd": "52587357548",
   "tests_ci_137d2bb": "52955301912",
   "uncommitted_note": "2026-12-29/31 working-tree updates were committed in 98dd931, 137d2bb and 08ff559; this doc-only refresh (DONE/SUBMISSION/STATE/STATUS/trackers + proof JSON) committed on top of 08ff559.",
@@ -147,5 +147,5 @@
     "note": "Real Soroban testutils host tests (completion-cert 2, handle-registry 1, bounty-registry 2); rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\"; MSVC toolchain has no linker/SDK installed here."
   },
   "next_up": null,
-  "updated": "2027-01-01T13:35:00Z"
+  "updated": "2027-01-01T16:43:18Z"
 }

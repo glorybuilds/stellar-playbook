@@ -1,29 +1,29 @@
 {
-  "updated": "2027-01-01T13:35:00Z",
+  "updated": "2027-01-01T16:43:18Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_extended": true,
-  "commit": "67a0f23",
-  "commit_full": "a3d9a2e5ac85c16ce7445a4a0034d834f67b042b",
-  "commit_subject": "docs: update state - Rust host tests DONE, C8 remaining items partial",
-  "commit_date_utc": "2027-01-01T02:08:00Z",
-  "origin_main": "60bea28",
-  "commit_count": 28,
-  "live_commit": "a3d9a2e",
+  "commit": "9d76215",
+  "commit_full": "9d762151aaa337f1335a6e2663c4006ec49ef49c",
+  "commit_subject": "docs: live BUIDL 57727 description refreshed (The opportunity / What this addresses / Production readiness); docs gaps corrected",
+  "commit_date_utc": "2027-01-01T16:42:14Z",
+  "origin_main": "9d76215",
+  "commit_count": 33,
+  "live_commit": "9d76215",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
   "pages_run": {
-    "id": "53067047356",
+    "id": "53167722222",
     "name": "Deploy to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_commit": "32aff2e",
-    "created_at": "2027-01-01T01:09:14Z",
-    "updated_at": "2027-01-01T01:09:45Z",
-    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356"
+    "head_commit": "9d76215",
+    "created_at": "2027-01-01T16:42:30Z",
+    "updated_at": "2027-01-01T16:43:06Z",
+    "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53167722222"
   },
   "pages_run_previous": {
     "id": "53065648391",
@@ -106,13 +106,13 @@
       "tests/commons-proof.test.js": 5
     },
     "ci": {
+      "run_id": "53167722159",
       "workflow": "Tests",
-      "run_id": "53067047310",
-      "head_commit": "32aff2e",
+      "commit": "9d76215",
       "conclusion": "success",
-      "created_at": "2027-01-01T01:09:14Z",
-      "updated_at": "2027-01-01T01:09:35Z",
-      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047310"
+      "created_at": "2027-01-01T16:42:30Z",
+      "updated_at": "2027-01-01T16:42:51Z",
+      "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53167722159"
     }
   },
   "build": {
@@ -224,7 +224,7 @@
     "Verified Handles: client-side SEP-2-shaped demo (register, resolve, reverse verify, one-time tag) with full StrKey checksum validation, honest self-declared/no-signature disclaimers",
     "Accessibility: ARIA tabs + arrow keys, aria-current, h1 per page, aria-live copy announcements, focus-visible",
     "Rename to Constella / Stellar Commons across UI, README, docs, tour, metadata (Stellar Playbook = Learn section only)",
-    "Docs: README.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (9 slides, 32 callouts, 9 embedded data-URI screenshots, 0 external refs, no side effects, 1,287,162 bytes), docs/screenshots/*.jpg batch 2 + live-verify-*.png, LICENSE MIT 'Constella / Stellar Commons contributors'",
+    "Docs: README.md, docs/FEATURE-GUIDE.md, docs/tour/onboarding.html (15 slides, 55 callouts, 15 embedded data-URI screenshots, 0 external refs, no side effects, 2,197,666 bytes; rebuilt 2027-01-01), docs/screenshots/*.jpg batch 2 + live-verify-*.png, LICENSE MIT 'Constella / Stellar Commons contributors'",
     "README.md + docs/FEATURE-GUIDE.md synced and committed in 4a377bd: 114 tests in 8 files, Demo video section (repo file + Pages URL + poster), DONE.md/SUBMISSION.md links, CI note",
     "Tests: 114/114 pass in 8 files (vitest, 16:47:39 UTC; confirmation 17:12:59 UTC); 6 files renamed to .test.js; tests/constella.test.js (15) + tests/constella-flows.test.js (16) added; no src/ or tests/ change after fd63c7f",
     "CI: GitHub Actions Tests run 52587357607 completed/success on 4a377bd (18:36:24–18:36:49Z); earlier run 52568021587 success on fd63c7f",
@@ -349,16 +349,16 @@
   },
   "phase1_5": {
     "P1.5.1": "BLOCKED (DoraHacks page screenshot; shared relay timeouts / human check)",
-    "P1.5.2": "NOT DONE (video refresh)",
+    "P1.5.2": "NOT DONE (video refresh; demo-video.mp4 recorded 2026-12-29, 163.21 s, 6,565,602 bytes, predates Lessons 4-5 and the 3 custom contracts; exact gap stated in live BUIDL description, DONE.md and README; hosted URL HTTP 200 video/mp4)",
     "P1.5.3": "DONE 2027-01-01 (3 custom Rust contracts, 14/14 confirmed txs, Lesson 5, proof strip, Showcase block, read-only handle registry)",
-    "P1.5.4": "NOT DONE (new recorded browser proof/screenshots)",
+    "P1.5.4": "NOT DONE for every flow (a recorded click-through of every tab is still missing); 2027-01-01 increments DONE: rebuilt 15-slide tour Playwright file:// test (0 external requests, 0 page errors) and live Lesson 5 browser e2e (4/4 steps done, tx dcd06eb7... ledger 6557213, redacted screenshot)",
     "P1.5.5": "DONE 2027-01-01 (156 tests in 11 files; CI Tests 53064760704 success)",
     "P1.5.6": "DONE 2027-01-01 (docs/EVIDENCE.md updated, linked from README/guide)",
     "P1.5.7": "NOT DONE (no fresh blind judges)",
     "P1.5.8": "DONE 2027-01-01 13:35 UTC (docs/tour/onboarding.html rebuilt with 15 slides, 55 callouts, 2.2 MB, verified via Playwright file:// test)",
-    "P1.5.9": "DONE 2027-01-01 — anonymous GET /api/v1/hub/buidls/57727 HTTP 200 (id 57727, name, review_status 1, github/demo/demo_video URLs) + build page HTTP 200 (271,995 bytes); URLs unchanged so no Build 57727 edit; recorded in docs/submission/dorahacks-submission.json readback_2027_01_01",
+    "P1.5.9": "DONE 2027-01-01 16:39 UTC: live BUIDL 57727 description + vision updated via signed-in PATCH HTTP 200; signed-in /buidls/me app 63488 status 4 Default Track 4848; public build API + build page HTTP 200 contain The opportunity / Production readiness and no The problem; video gap stated. Proof in docs/submission/dorahacks-submission.json live_update_2027_01_01",
     "C6_Rust_host_unit_tests": "DONE (2027-01-01: node scripts/test-contracts.mjs -> 5/5 passed)",
-    "C8_Remaining_Phase_1_5_items": "PARTIAL (2027-01-01 13:35 UTC: tour now fully refreshed with 15 slides and 55 callouts; P1.5.2 video refresh NOT DONE; P1.5.1 DoraHacks screenshot BLOCKED; P1.5.4 browser e2e NOT DONE; P1.5.7 fresh blind judges NOT DONE)"
+    "C8_Remaining_Phase_1_5_items": "PARTIAL (2027-01-01 16:45 UTC): tour, custom contracts, live Lesson 5 e2e, live BUIDL description update and clean repo DONE; true remaining: P1.5.2 video refresh NOT DONE (stale gap stated), P1.5.1 DoraHacks screenshot BLOCKED, P1.5.4 every-flow recorded click-through NOT DONE, P1.5.7 fresh blind judges NOT DONE."
   },
   "pages_run_9a542e3": {
     "id": "53064762274",
@@ -416,7 +416,7 @@
     "updated_at": "2027-01-01T01:09:45Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356"
   },
-  "next_up": "Remaining Phase 1.5 before 2027-01-01 17:00 UTC: P1.5.8 tour content refresh COMPLETE (now includes Lesson 4, Lesson 5, custom contracts, on-chain handles), P1.5.2 video refresh NOT DONE, P1.5.1 DoraHacks page screenshot BLOCKED (shared Chrome relay).",
+  "next_up": "No repo-side submission blocker before 17:00 UTC. True remaining gaps (not claimed done): P1.5.2 demo video refresh NOT DONE (video recorded 2026-12-29, predates Lessons 4-5 and custom contracts; gap stated in live BUIDL description and DONE.md); P1.5.1 DoraHacks page screenshot BLOCKED (relay). Live BUIDL 57727 description updated 16:39 UTC with The opportunity / What this addresses / Production readiness, read back via signed-in and public APIs; track 4848 verified; repo clean at HEAD; Pages rebuilt from HEAD; tests 156/156.",
   "final_verification_2027_01_01": {
     "verified_at_utc": "2027-01-01T13:04:00Z",
     "vitest": "11 files passed, 156 tests passed (npx vitest run)",
@@ -425,5 +425,24 @@
     "live_checks": "HTTP 200: index (610 B), assets/index-XDdmefeB.js (214,651 B), demo-video.mp4 (6,565,602 B) at 2027-01-01 13:04 UTC; /onboarding.html now served at /onboarding.html via public/ copy (tested 13:30 UTC, 200 OK, 2,197,666 B)",
     "hash_counts": "DONE.md 39 distinct 64-hex values (36 tx hashes + 3 WASM SHA-256); docs/EVIDENCE.md 26 distinct 64-hex values",
     "tour_verification": "2027-01-01 13:30 UTC: file:// Playwright test — title \"Constella / Stellar Commons — guided tour\", 1/15, arrow navigation, dot navigation, End->Finish, Back, 0 external requests, 0 page errors"
+  },
+  "live_verified_at": "2027-01-01T16:43:18Z",
+  "live_verified_how": "Live HTTP GET 2027-01-01 2027-01-01T16:43:18Z: index 200 (610 bytes), onboarding.html 200 (15 slides, 55 callouts; HTTP 200, 1381077 bytes compressed), demo-video.mp4 HTTP 200 video/mp4 6565602 bytes. Pages run 53167722222 success on 9d76215 (HEAD).",
+  "live_update_2027_01_01": {
+    "checked_at_utc": "2027-01-01T16:43:18Z",
+    "buidl_id": 57727,
+    "application_id": 63488,
+    "track_id": 4848,
+    "track_name": "Default Track",
+    "description_length": 3140,
+    "vision_length": 287,
+    "headings": [
+      "The opportunity",
+      "What this addresses",
+      "Production readiness",
+      "Links"
+    ],
+    "readback": "signed-in /buidls/me + public build API + public build page HTTP 200; no The problem/Honest limitations; video stale gap stated",
+    "proof": "docs/submission/dorahacks-submission.json live_update_2027_01_01"
   }
 }
