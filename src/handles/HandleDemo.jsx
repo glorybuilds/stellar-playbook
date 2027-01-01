@@ -3,8 +3,11 @@
 // handle, resolve handle → address (SEP-2 semantics), reverse-verify
 // address → handle (the anti-spoof core), and a one-time payment tag.
 import React, { useEffect, useState } from 'react'
+import { nativeToScVal } from '@stellar/stellar-sdk'
 import './handles.css'
 import { copyText } from '../utils/clipboard.js'
+import { readContract, sorobanContractExplorerUrl, sorobanTxExplorerUrl } from '../lesson/soroban.js'
+import { COMMONS_PROOF } from '../pages/evidence.js'
 import {
   DOMAIN,
   generateOneTimeTag,
@@ -317,6 +320,115 @@ function TagMode({ presetHandle }) {
   )
 }
 
+// Read-only window into the custom on-chain Handle Registry contract
+// (contracts/handle-registry). Resolving only simulates a call — no wallet or
+// signature is needed and nothing is submitted. Registering on-chain requires
+// the owner's signature (a wallet, Phase 2), so writes stay in the localStorage
+// demo below.
+function OnChainRegistry() {
+  const registry = COMMONS_PROOF?.handleRegistry
+  const [handle, setHandle] = useState('orbitdev')
+  const [result, setResult] = useState(null)
+  const [busy, setBusy] = useState(false)
+  if (!registry) return null
+
+  const submit = async (e) => {
+    e.preventDefault()
+    const h = handle.trim().toLowerCase()
+    if (!/^[a-z0-9_]{2,32}$/.test(h)) {
+      setResult({
+        error: 'Handles are 2–32 characters: lowercase letters, digits or underscore (Soroban Symbol rules).',
+      })
+      return
+    }
+    setBusy(true)
+    setResult(null)
+    try {
+      const res = await readContract({
+        sourcePublic: COMMONS_PROOF.participants.handleOwner,
+        contractId: registry.contractId,
+        method: 'resolve',
+        args: [nativeToScVal(h, { type: 'symbol' })],
+      })
+      setResult({
+        handle: h,
+        address: res.value ? String(res.value) : null,
+        ledger: res.latestLedger ?? null,
+      })
+    } catch (err) {
+      setResult({ error: err?.message ?? String(err) })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="card onchain-registry">
+      <h3>On-chain registry — live on Stellar testnet</h3>
+      <p className="muted">
+        The same idea as a real Rust smart contract:{' '}
+        <code>contracts/handle-registry</code> stores one handle per Stellar address and checks
+        the owner&apos;s signature when a handle is registered. This box does a{' '}
+        <strong>read-only resolve</strong> by simulating a contract call — no wallet, no
+        signature, nothing submitted. Writing on-chain needs a wallet to sign (Phase 2), so the
+        four modes below stay in this browser&apos;s demo registry.
+      </p>
+      <form className="hd-form" onSubmit={submit}>
+        <label>
+          Resolve a handle on-chain
+          <input
+            className="hd-input"
+            value={handle}
+            onChange={(e) => setHandle(e.target.value)}
+            placeholder="orbitdev"
+            autoComplete="off"
+            spellCheck="false"
+          />
+        </label>
+        <div>
+          <button className="btn btn-primary" type="submit" disabled={busy}>
+            {busy ? 'Reading contract…' : 'Resolve on-chain'}
+          </button>
+        </div>
+      </form>
+      {result?.error ? <p className="bad hd-err">{result.error}</p> : null}
+      {result && !result.error ? (
+        <div className="hd-okbox">
+          {result.address ? (
+            <>
+              <p className="ok">
+                On-chain resolve: <code>{result.handle}</code> → <code>{result.address}</code>
+              </p>
+              <p className="muted">
+                Read by simulating <code>resolve(&quot;{result.handle}&quot;)</code> at ledger{' '}
+                {result.ledger ?? 'latest'} — nothing was signed or submitted.
+              </p>
+            </>
+          ) : (
+            <p className="muted">
+              No on-chain handle <code>{result.handle}</code> is registered.{' '}
+              <code>orbitdev</code> and <code>constella</code> are registered in the testnet
+              proof run — try one of those.
+            </p>
+          )}
+        </div>
+      ) : null}
+      <p className="muted onchain-links">
+        Contract <code>{registry.contractId}</code> ·{' '}
+        <a href={sorobanContractExplorerUrl(registry.contractId)} target="_blank" rel="noreferrer">
+          stellar.expert
+        </a>{' '}
+        · proof register tx{' '}
+        <a href={sorobanTxExplorerUrl(registry.registerTx.hash)} target="_blank" rel="noreferrer">
+          {registry.registerTx.hash.slice(0, 10)}…
+        </a>{' '}
+        (ledger {registry.registerTx.ledger}) · the registry is a read-only contract view; writing
+        on-chain needs a wallet signature.
+      </p>
+    </div>
+  )
+}
+
 export default function HandleDemo() {
   const [mode, setMode] = useState('register')
   const [entries, setEntries] = useState([])
@@ -349,6 +461,7 @@ export default function HandleDemo() {
         checked yet — Phase 2). The tab is labelled &ldquo;Handles (demo)&rdquo; so the name never
         overstates what is delivered.
       </p>
+      <OnChainRegistry />
       <div className="hd-tabs" role="tablist" aria-label="Handle demo modes">
         {MODES.map((m) => (
           <button

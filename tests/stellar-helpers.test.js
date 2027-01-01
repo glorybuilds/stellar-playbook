@@ -91,6 +91,18 @@ describe('fundWithFriendbotRetry', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
+  it('retries a transient network error (Could not reach Friendbot) then succeeds', async () => {
+    let calls = 0
+    const fetchMock = mockFetch(async () => {
+      calls += 1
+      if (calls === 1) throw new TypeError('fetch failed')
+      return res(200, JSON.stringify({ hash: 'nettx' }))
+    })
+    const out = await fundWithFriendbotRetry('GPUBLIC', { attempts: 3, delayMs: 1 })
+    expect(out).toEqual({ funded: true, friendbotTx: 'nettx', alreadyFunded: false })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
   it('gives up after the configured attempts with the rate-limit error', async () => {
     const fetchMock = mockFetch(async () => res(429, 'slow down'))
     await expect(

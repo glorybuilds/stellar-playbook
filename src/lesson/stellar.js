@@ -138,9 +138,14 @@ export async function verifyTransactionOnHorizon(hash) {
 }
 
 // Friendbot allows a handful of requests per IP per minute, so funding two
-// accounts in one lesson can hit HTTP 429 on the second call. This helper
-// retries only rate-limited calls (each account independently, so an account
-// that was already funded is never lost) and gives up after `attempts`.
+// accounts in one lesson can hit HTTP 429 on the second call, and a transient
+// network error can drop the very first request. This helper retries
+// rate-limited and unreachable calls (each account independently, so an
+// account that was already funded is never lost) and gives up after `attempts`.
+export function isRetryableFriendbotError(e) {
+  return e?.kind === 'rate-limit' || /Could not reach Friendbot/.test(e?.message ?? '')
+}
+
 export async function fundWithFriendbotRetry(publicKey, { attempts = 4, delayMs = 3000 } = {}) {
   let lastErr
   for (let i = 0; i < attempts; i++) {
@@ -148,7 +153,7 @@ export async function fundWithFriendbotRetry(publicKey, { attempts = 4, delayMs 
       return await fundWithFriendbot(publicKey)
     } catch (e) {
       lastErr = e
-      if (e?.kind !== 'rate-limit' || i === attempts - 1) throw e
+      if (!isRetryableFriendbotError(e) || i === attempts - 1) throw e
       await new Promise((resolve) => setTimeout(resolve, delayMs))
     }
   }

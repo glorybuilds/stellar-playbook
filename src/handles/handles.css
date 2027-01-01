@@ -41,6 +41,12 @@
 
 .hd-err { margin: 0; font-size: 13.5px; }
 
+.onchain-registry { display: grid; gap: 10px; }
+.onchain-registry h3 { margin: 0; }
+.onchain-registry p { margin: 0; }
+.onchain-registry code { overflow-wrap: anywhere; }
+.onchain-links { font-size: 12.5px; }
+
 .hd-list { display: grid; gap: 8px; margin-top: 12px; }
 .hd-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
 .hd-row code { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }

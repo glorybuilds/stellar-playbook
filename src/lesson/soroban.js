@@ -17,10 +17,13 @@ import {
   Keypair,
   Networks,
   Operation,
+  StrKey,
   TransactionBuilder,
+  hash as sha256,
   nativeToScVal,
   rpc,
   scValToNative,
+  xdr,
 } from '@stellar/stellar-sdk'
 
 export const SOROBAN_RPC_URL = 'https://soroban-testnet.stellar.org'
@@ -206,6 +209,78 @@ export async function mintSac({
     Operation.invokeContractFunction({ contract: contractId, function: 'mint', args }),
   )
   return { ...res, contractId, to: recipientPublic, amount: String(amount) }
+}
+
+// Generic signed contract call, used by Lesson 5 (Completion Certificate).
+export async function invokeContract({
+  signerSecret,
+  contractId,
+  method,
+  args = [],
+  server = sorobanServer(),
+}) {
+  const signer = Keypair.fromSecret(signerSecret)
+  const res = await submitInvoke(server, signer, () =>
+    Operation.invokeContractFunction({ contract: contractId, function: method, args }),
+  )
+  return { ...res, contractId, method }
+}
+
+// Deterministic contract id for a custom WASM contract deployed with
+// Operation.createCustomContract by `deployerPublic` with `salt` (32 bytes):
+// sha256(networkId || HashIdPreimage::ContractId(Address(deployer), salt)).
+export function customContractId(
+  deployerPublic,
+  salt = new Uint8Array(32),
+  networkPassphrase = NETWORK_PASSPHRASE,
+) {
+  const networkId = sha256(new TextEncoder().encode(networkPassphrase))
+  const preimage = xdr.HashIdPreimage.envelopeTypeContractId(
+    new xdr.HashIdPreimageContractId({
+      networkId,
+      contractIdPreimage: xdr.ContractIdPreimage.contractIdPreimageFromAddress(
+        new xdr.ContractIdPreimageFromAddress({
+          address: Address.fromString(deployerPublic).toScAddress(),
+          salt: Uint8Array.from(salt),
+        }),
+      ),
+    }),
+  )
+  return StrKey.encodeContract(sha256(preimage.toXDR()))
+}
+
+// Upload WASM + deploy a custom contract in two signed transactions.
+// Node-oriented (expects a Buffer wasm); used by scripts/soroban-commons-proof.mjs
+// and verified against the same createCustomContract operation.
+export async function deployCustomContract({
+  sourceSecret,
+  wasm,
+  salt = new Uint8Array(32),
+  constructorArgs = [],
+  server = sorobanServer(),
+}) {
+  const source = Keypair.fromSecret(sourceSecret)
+  const wasmHash = sha256(wasm)
+  const upload = await submitInvoke(server, source, () =>
+    Operation.uploadContractWasm({ wasm }),
+  )
+  const deploy = await submitInvoke(server, source, () =>
+    Operation.createCustomContract({
+      address: Address.fromString(source.publicKey()),
+      wasmHash,
+      salt: Uint8Array.from(salt),
+      constructorArgs,
+    }),
+  )
+  const contractId = customContractId(source.publicKey(), salt)
+  return {
+    contractId,
+    wasmHash: wasmHash.toString('hex'),
+    uploadHash: upload.hash,
+    uploadLedger: upload.ledger,
+    deployHash: deploy.hash,
+    deployLedger: deploy.ledger,
+  }
 }
 
 // Read-only contract call: simulate only, never signs or submits anything.

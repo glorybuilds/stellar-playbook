@@ -3,7 +3,7 @@ import Showcase from './pages/Showcase.jsx'
 import Marketplace from './pages/Marketplace.jsx'
 import { MARKETPLACE } from './pages/marketplace.js'
 import Opportunities from './pages/Opportunities.jsx'
-import { PROOF_TRANSACTIONS, REPO_URL, SOROBAN_PROOF } from './pages/evidence.js'
+import { COMMONS_PROOF, PROOF_TRANSACTIONS, REPO_URL, SOROBAN_PROOF } from './pages/evidence.js'
 
 // The Learn and Handles tabs pull in @stellar/stellar-sdk, which is large.
 // Load them on demand so the landing page opens fast; each tab shows a short
@@ -31,6 +31,22 @@ function ProofStrip() {
             <code>{SOROBAN_PROOF.contractId.slice(0, 12)}…</code>
           </a>{' '}
           (ledgers {SOROBAN_PROOF.deployLedger} &amp; {SOROBAN_PROOF.mintLedger}).
+        </p>
+        <p className="muted">
+          Our own Rust/Soroban contracts on testnet (Lesson 5 + the on-chain handle registry and
+          bounty escrow) —{' '}
+          <a href={COMMONS_PROOF.completionCert.explorerUrl} target="_blank" rel="noreferrer">
+            <code>{COMMONS_PROOF.completionCert.contractId.slice(0, 12)}…</code> completion-cert
+          </a>
+          {' · '}
+          <a href={COMMONS_PROOF.handleRegistry.explorerUrl} target="_blank" rel="noreferrer">
+            <code>{COMMONS_PROOF.handleRegistry.contractId.slice(0, 12)}…</code> handle-registry
+          </a>
+          {' · '}
+          <a href={COMMONS_PROOF.bountyRegistry.explorerUrl} target="_blank" rel="noreferrer">
+            <code>{COMMONS_PROOF.bountyRegistry.contractId.slice(0, 12)}…</code> bounty-registry
+          </a>{' '}
+          — issue, resolve, escrow, pay and cancel calls confirmed on Soroban RPC.
         </p>
       </div>
       <ul className="proof-list">
@@ -60,9 +76,9 @@ function Home({ go }) {
       <p className="lede">
         Not a course you read — a class you <em>do</em>. Every step explains the code, then does
         real work with one click: keys generated in your browser, transactions and reads on
-        Stellar&apos;s test network, including a real Soroban Stellar Asset Contract. Learn by
-        doing, see what others built, browse projects you can integrate in the Marketplace, and
-        try a demo of an address-spoofing check with handles.
+        Stellar&apos;s test network, including a Soroban Stellar Asset Contract and our own custom
+        Rust smart contracts. Learn by doing, see what others built, browse projects you can
+        integrate in the Marketplace, and try the handle demo with its live on-chain lookup.
       </p>
       <div className="hero-actions">
         <button className="btn btn-primary" onClick={() => go('learn')}>
@@ -89,11 +105,12 @@ function Home({ go }) {
       <ProofStrip />
       <div className="grid grid-4">
         <div className="card">
-          <h3>📚 Learn — 4 lessons</h3>
+          <h3>📚 Learn — 5 lessons</h3>
           <p>
-            Four interactive lessons: generate keys in your browser, send real payments, issue an
-            asset, pay with a memo, and deploy + call a real Soroban Stellar Asset Contract on
-            testnet. Show-me-the-code on every step.
+            Five interactive lessons: generate keys in your browser, send real payments, issue an
+            asset, pay with a memo, deploy + call a Stellar Asset Contract, and issue + verify a
+            completion certificate with our own Rust Soroban contract. Show-me-the-code on every
+            step.
           </p>
         </div>
         <div className="card">
@@ -109,15 +126,16 @@ function Home({ go }) {
           <p>
             Eight real Stellar tools, docs and example contracts — not hackathon entries — each
             with a snippet you can copy straight into your own build, plus our own Soroban
-            contract proof.
+            contract proofs.
           </p>
         </div>
         <div className="card">
           <h3>🛡️ Handles (demo)</h3>
           <p>
             One username per address, as Stellar&apos;s SEP-2 federation describes. A client-side
-            demo of an address-spoofing check — registrations are self-declared and no wallet
-            signature is checked yet (Phase 2).
+            demo of an address-spoofing check, with a read-only lookup against our deployed
+            on-chain handle-registry contract — demo registrations stay self-declared and no
+            wallet signature is checked yet (Phase 2).
           </p>
         </div>
         <div className="card">
@@ -167,7 +185,8 @@ export default function App() {
       </main>
       <footer className="footer">
         Built for the Stellar community · lessons do real keygen, live testnet calls and Soroban
-        contract calls · Handles (demo) is a client-side, SEP-2-shaped demo ·{' '}
+        contract calls (incl. our own Rust contracts) · Handles (demo) is a client-side,
+        SEP-2-shaped demo with a read-only on-chain lookup ·{' '}
         <a
           href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md"
           target="_blank"

@@ -1,0 +1,45 @@
+Stellar Commons — custom Soroban contract proof (testnet)
+time: 2027-01-01T00:27:23.862Z
+XLM SAC: CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+
+1. Fund three fresh testnet accounts with Friendbot
+  deployer: GCINAR4NZCDU2WIPCFOSGNLLLXF5U4FPIJFV2MXBEJABE2APBEOFJDEI (friendbot tx 04ee6e42727b5067e5fdfee4ba7b9f9b0506c3d52bb773f255267b937a64d332)
+  learner: GCLKZGOUNHPZAE3J4DMY6KJHLU7IPXSVPYL3DWZOW727DXLF4HT37X5B (friendbot tx 0b6a959856c7badaa9a4cb41e840846a4ed432d9353d61f2b6a6128fdd3ae23d)
+  handleOwner: GCK3Z362NO4RCFGVN45BHNJG47JPOQ7Q5ML3JVZDTGAPO7YUMIFFO24L (friendbot tx cc98752474ef36bbb6fd648dca3de268ed3f23810e8bdf0e59e7e10c4a8bd8f8)
+
+2. Deploy the three custom contracts (upload WASM + createCustomContract)
+  completionCert uploadContractWasm: 89d1d60569e8468d7dc105793b81e9606d237264ce01ed0d3f89f57952be8749 (ledger 6547920)
+  completionCert createCustomContract: 369971d6ec8e9ac583fdda0ac0d53e06127acb167ae09c8f2203f965f18963dd (ledger 6547921)
+  completionCert contract: CBOEI7NGOGP2E4XRT3ER5U4NDI7EMMV6ROKVIJCD4QJRCSW4OGCD5YWB
+  handleRegistry uploadContractWasm: 051ca9ba8eef18a524ee428ebdc5e89f52e7c6fd8c705d130cc02f3f0529c553 (ledger 6547922)
+  handleRegistry createCustomContract: 64233f9146fc8867a37d7647b24d3ff185e14ac58f168a372789e1cab1587345 (ledger 6547923)
+  handleRegistry contract: CDI3NGOMNWTEUZ5DX4PKRQFLIDPIMEI6CLP3MWE37U5DGYZRBNSTXQKR
+  bountyRegistry uploadContractWasm: f3dcc5dee6eca03659a8aac6af6c8a8642bb0da8a7ddcfbb3230460b12eab606 (ledger 6547925)
+  bountyRegistry createCustomContract: 8b91135b3b930f0f72cc925f0201ade175fb6b1414d1c509f21337723f5dbdc7 (ledger 6547926)
+  bountyRegistry contract: CAYMZ6SZFPEB3KH6S553B6NQCZABGWHFCHAQ6UI54GS4VRTNA2XHT5KX
+
+3. Completion Certificate contract
+  completion-cert issue(issuer, learner, stellar_basics): dc5c73d047249a5e798ce219c08579a71dbe16914a2759f5ccf770ca33468bfe (ledger 6547927)
+  certificate #1: issuer=GCINAR4NZCDU2WIPCFOSGNLLLXF5U4FPIJFV2MXBEJABE2APBEOFJDEI learner=GCLKZGOUNHPZAE3J4DMY6KJHLU7IPXSVPYL3DWZOW727DXLF4HT37X5B course=stellar_basics awarded_at=1798763298
+  certificate_count(learner)=1 total_issued=1
+
+4. Handle Registry contract
+  handle-registry register(orbitdev): 32462d25c77346e3b17a54937a778030e7470c75ff097113d37381329a99cafe (ledger 6547929)
+  resolve(orbitdev) = GCK3Z362NO4RCFGVN45BHNJG47JPOQ7Q5ML3JVZDTGAPO7YUMIFFO24L
+  handle-registry register(constella): ba03031a12fc83221e30c465c613c2cef5b069bfd6e6dc96585cc9d8e2f2218a (ledger 6547930)
+  resolve(constella) = GCINAR4NZCDU2WIPCFOSGNLLLXF5U4FPIJFV2MXBEJABE2APBEOFJDEI
+  reverse(handleOwner)=orbitdev reverse(deployer)=constella handle_count=2
+
+5. Bounty Registry contract (escrow, claim, approve, pay, cancel)
+  bounty-registry create_bounty(orbit_docs, 1 XLM): f9f127919e259f740c90e2445475d1beb5c20b4789167b98439994f190fbeb98 (ledger 6547932)
+  bounty-registry claim_bounty(#1, learner): 966ae8becde89667efce7279e9b02b874fd417892081b2560b236eaaa8c384d0 (ledger 6547934)
+  bounty-registry approve_work(#1): 10a294d3647bab486bdc170c53dbb572fb2d012c0b47cb7e76e653451214b076 (ledger 6547935)
+  bounty-registry create_bounty(orbit_audit, 0.5 XLM): bb8a8a8bd81f73cec80b2a5ed4bae85a98485ed650858c1799ba1121ed41f27a (ledger 6547936)
+  bounty-registry cancel_bounty(#2): 6ffcbb5d2cdf79a54c7eb253dc3fc63b3b43b3032d6f2b2c82a53f783c367e78 (ledger 6547937)
+  bounty #1 status 1 -> 2; hunter received 1.0000000 XLM reward, net +0.9986429 XLM after 0.0013571 XLM network fee
+  bounty #2 status 3; escrow after cancel = 0
+
+6. Independently confirm every transaction with raw Soroban RPC getTransaction
+  14/14 transactions confirmed SUCCESS at the recorded ledger
+
+Wrote scripts\evidence-commons.json (14 transactions, 3 contracts)

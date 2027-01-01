@@ -10,6 +10,8 @@ import { lesson1 } from '../src/lesson/lesson1.js'
 import { lesson2, ASSET_CODE } from '../src/lesson/lesson2.js'
 import { lesson3 } from '../src/lesson/lesson3.js'
 import { lesson4, MINT_AMOUNT } from '../src/lesson/lesson4.js'
+import { lesson5, CERT_CONTRACT_ID } from '../src/lesson/lesson5.js'
+import { lesson5, CERT_CONTRACT_ID } from '../src/lesson/lesson5.js'
 import {
   clearAllProgress,
   completedLessonCount,
@@ -18,9 +20,15 @@ import {
 } from '../src/lesson/progress.js'
 
 describe('lessons structure', () => {
-  it('ships four lessons numbered 1, 2, 3 and 4 with unique ids', () => {
-    expect(LESSONS.map((l) => l.id)).toEqual(['lesson-1', 'lesson-2', 'lesson-3', 'lesson-4'])
-    expect(LESSONS.map((l) => l.number)).toEqual([1, 2, 3, 4])
+  it('ships five lessons numbered 1, 2, 3, 4 and 5 with unique ids', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual([
+      'lesson-1',
+      'lesson-2',
+      'lesson-3',
+      'lesson-4',
+      'lesson-5',
+    ])
+    expect(LESSONS.map((l) => l.number)).toEqual([1, 2, 3, 4, 5])
     expect(new Set(LESSONS.map((l) => l.id)).size).toBe(LESSONS.length)
   })
 
@@ -67,6 +75,12 @@ describe('Lesson 1 code panels match what the step runs', () => {
     expect(byId('step-3').code).toContain('tx.sign(')
     expect(byId('step-3').code).toContain('server.submitTransaction(tx)')
     expect(byId('step-4').code).toContain('testnet.steexp.com/tx/')
+  })
+
+  it('step 4 verifies the transaction on Horizon instead of an opaque explorer probe', () => {
+    const step4 = byId('step-4')
+    expect(step4.code).toContain('horizon-testnet.stellar.org/transactions/')
+    expect(step4.code).toContain('record.successful')
   })
 })
 
@@ -158,11 +172,32 @@ describe('Lesson 4 — Soroban Stellar Asset Contract', () => {
     expect(MINT_AMOUNT).toMatch(/^\d+$/)
     expect(String(MINT_AMOUNT)).toHaveLength(10) // 100.0000000 at 7 decimals
   })
+})
 
-  it('Lesson 1 step 4 verifies the transaction on Horizon instead of an opaque explorer probe', () => {
-    const step4 = lesson1.steps.find((s) => s.id === 'step-4')
-    expect(step4.code).toContain('horizon-testnet.stellar.org/transactions/')
-    expect(step4.code).toContain('record.successful')
+describe('Lesson 5 — Completion Certificate on Soroban', () => {
+  const byId = (id) => lesson5.steps.find((s) => s.id === id)
+
+  it('has four steps: keygen, funding, issue certificate, read it back', () => {
+    expect(lesson5.steps).toHaveLength(4)
+    expect(lesson5.steps.map((s) => s.id)).toEqual(['step-1', 'step-2', 'step-3', 'step-4'])
+    expect(lesson5.number).toBe(5)
+  })
+
+  it('shows the custom Soroban contract calls in the code panels', () => {
+    expect(byId('step-1').code).toContain('Keypair.random()')
+    expect(byId('step-1').code).toContain('contracts/completion-cert')
+    expect(byId('step-2').code).toContain('friendbot.stellar.org')
+    expect(byId('step-3').code).toContain('Operation.invokeContractFunction')
+    expect(byId('step-3').code).toContain("function: 'issue'")
+    expect(byId('step-3').code).toContain('stellar_basics')
+    expect(byId('step-4').code).toContain("function: 'get_certificate'")
+    expect(byId('step-4').code).toContain("function: 'certificate_count'")
+    expect(byId('step-4').code).toContain('server.simulateTransaction')
+  })
+
+  it('CERT_CONTRACT_ID is a valid Stellar contract ID (starts with C and has 55 chars)', () => {
+    expect(CERT_CONTRACT_ID).toMatch(/^C[A-Z2-7]{55}$/)
+    expect(CERT_CONTRACT_ID).not.toContain('DUMMY')
   })
 })
 

@@ -1,7 +1,7 @@
 // Core product checks for Constella / Stellar Commons.
 //
 // These are the discoverable, top-level assertions a reviewer runs first:
-// package + page identity, the five tabs and brand button, the three lessons,
+// package + page identity, the five tabs and brand button, the five lessons,
 // the payment code panel, validators, explorer URL, seed data, Marketplace
 // listings, and the required docs/tour/README files.
 //
@@ -13,6 +13,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { LESSONS } from '../src/lesson/lessons.js'
 import { lesson1 } from '../src/lesson/lesson1.js'
+
 import { explorerTxUrl } from '../src/lesson/stellar.js'
 import { validateAmount, validateMemo } from '../src/lesson/validate.js'
 import { SHOWCASE, OPPORTUNITIES } from '../src/pages/seed.js'
@@ -63,11 +64,11 @@ describe('Constella / Stellar Commons identity', () => {
 })
 
 describe('Lessons', () => {
-  it('LESSONS is exactly 4 lessons with unique ids (3 classic + 1 Soroban)', () => {
-    expect(LESSONS).toHaveLength(4)
+  it('ships five lessons numbered 1, 2, 3, 4 and 5 with unique ids (3 classic + 2 Soroban contracts)', () => {
+    expect(LESSONS).toHaveLength(5)
     const ids = LESSONS.map((l) => l.id)
-    expect(ids).toEqual(['lesson-1', 'lesson-2', 'lesson-3', 'lesson-4'])
-    expect(new Set(ids).size).toBe(4)
+    expect(ids).toEqual(['lesson-1', 'lesson-2', 'lesson-3', 'lesson-4', 'lesson-5'])
+    expect(new Set(ids).size).toBe(5)
   })
 
   it('every lesson step has non-empty id, title, explain, code and a run function', () => {
