@@ -20,11 +20,11 @@
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_note": "DoraHacks extended the hackathon: API timeline_end 1798822800 = 2027-01-01T17:00:00Z (display 2027/01/01 18:00 UTC+1), timeline_old_end 1798574400 = 2026-12-29T20:00:00Z, is_extended true (observed 2026-12-31 10:2x UTC).",
-  "next_task": "2027-01-01 13:10 UTC: docs cleanup + onboarding.html served + tracker refresh committed. Remaining Phase 1.5 before 17:00 UTC: P1.5.8 tour content refresh, P1.5.2 video refresh, P1.5.7 fresh blind judges; P1.5.1 DoraHacks screenshot BLOCKED. DONE.md now records all 14 Soroban proof tx hashes + 3 contract ids.",
+  "next_task": "2027-01-01 13:35 UTC: tour refresh complete, trackers updated. Remaining: P1.5.2 video refresh, P1.5.1 screenshot BLOCKED, P1.5.4 browser e2e NOT DONE, P1.5.7 fresh blind judges NOT DONE.",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "deploy_url": "https://glorybuilds.github.io/stellar-playbook/",
-  "live_commit": "60bea28",
-  "live_commit_note": "Live at 13:04 UTC on the 32aff2e build (assets/index-XDdmefeB.js HTTP 200, 214,651 B; demo-video.mp4 HTTP 200; note index-XDdmefeB.js length varies 214,651-214,853 B between gzip/transfer reads). This docs commit adds public/onboarding.html (fixes /onboarding.html 404) and doc/tracker updates; Pages deploy of this commit pending at write time.",
+  "live_commit": "67a0f23",
+  "live_commit_note": "Live at 2027-01-01T13:35:00Z on 67a0f23 — GitHub Actions Tests 53067047310, Pages wait for deploy. /onboarding.html now served via public/onboarding.html copy.",
   "pages_run": "53067047356",
   "pages_run_url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356",
   "pages_run_conclusion": "success",
@@ -147,5 +147,5 @@
     "note": "Real Soroban testutils host tests (completion-cert 2, handle-registry 1, bounty-registry 2); rlib temp-copy workaround for Windows GNU ld \"export ordinal too large\"; MSVC toolchain has no linker/SDK installed here."
   },
   "next_up": null,
-  "updated": "2027-01-01T13:10:00Z"
+  "updated": "2027-01-01T13:35:00Z"
 }

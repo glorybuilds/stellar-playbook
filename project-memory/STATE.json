@@ -1,17 +1,17 @@
 {
-  "updated": "2027-01-01T13:10:00Z",
+  "updated": "2027-01-01T13:35:00Z",
   "project": "Constella / Stellar Commons",
   "phase": 1,
   "phase_count": 3,
   "deadline_utc": "2027-01-01T17:00:00Z",
   "deadline_old_utc": "2026-12-29T20:00:00Z",
   "deadline_extended": true,
-  "commit": "60bea28",
+  "commit": "67a0f23",
   "commit_full": "a3d9a2e5ac85c16ce7445a4a0034d834f67b042b",
   "commit_subject": "docs: update state - Rust host tests DONE, C8 remaining items partial",
   "commit_date_utc": "2027-01-01T02:08:00Z",
   "origin_main": "60bea28",
-  "commit_count": 27,
+  "commit_count": 28,
   "live_commit": "a3d9a2e",
   "repo": "https://github.com/glorybuilds/stellar-playbook",
   "live_url": "https://glorybuilds.github.io/stellar-playbook/",
@@ -355,10 +355,10 @@
     "P1.5.5": "DONE 2027-01-01 (156 tests in 11 files; CI Tests 53064760704 success)",
     "P1.5.6": "DONE 2027-01-01 (docs/EVIDENCE.md updated, linked from README/guide)",
     "P1.5.7": "NOT DONE (no fresh blind judges)",
-    "P1.5.8": "PARTIAL 2027-01-01 (FEATURE-GUIDE refreshed; tour onboarding.html not regenerated)",
+    "P1.5.8": "DONE 2027-01-01 13:35 UTC (docs/tour/onboarding.html rebuilt with 15 slides, 55 callouts, 2.2 MB, verified via Playwright file:// test)",
     "P1.5.9": "DONE 2027-01-01 — anonymous GET /api/v1/hub/buidls/57727 HTTP 200 (id 57727, name, review_status 1, github/demo/demo_video URLs) + build page HTTP 200 (271,995 bytes); URLs unchanged so no Build 57727 edit; recorded in docs/submission/dorahacks-submission.json readback_2027_01_01",
     "C6_Rust_host_unit_tests": "DONE (2027-01-01: node scripts/test-contracts.mjs -> 5/5 passed)",
-    "C8_Remaining_Phase_1_5_items": "PARTIAL (2027-01-01 13:10 UTC: tour copied to public/onboarding.html so the Home link resolves on Pages; EVIDENCE 1b stale partial-run/planned rows replaced with the full 14-tx confirmed table; FEATURE-GUIDE placeholder wording fixed. Still open: P1.5.1 screenshot BLOCKED, P1.5.2 video refresh, P1.5.4 new browser click-through, P1.5.7 fresh blind judges, P1.5.8 tour content refresh)"
+    "C8_Remaining_Phase_1_5_items": "PARTIAL (2027-01-01 13:35 UTC: tour now fully refreshed with 15 slides and 55 callouts; P1.5.2 video refresh NOT DONE; P1.5.1 DoraHacks screenshot BLOCKED; P1.5.4 browser e2e NOT DONE; P1.5.7 fresh blind judges NOT DONE)"
   },
   "pages_run_9a542e3": {
     "id": "53064762274",
@@ -416,13 +416,14 @@
     "updated_at": "2027-01-01T01:09:45Z",
     "url": "https://github.com/glorybuilds/stellar-playbook/actions/runs/53067047356"
   },
-  "next_up": "Remaining Phase 1.5 before 2027-01-01 17:00 UTC: P1.5.8 tour content refresh (tour now served at /onboarding.html via public/ copy; content still 2026-12-29 9-slide), P1.5.2 video refresh, P1.5.7 fresh blind judges; P1.5.1 DoraHacks page screenshot BLOCKED (shared Chrome relay / human check).",
+  "next_up": "Remaining Phase 1.5 before 2027-01-01 17:00 UTC: P1.5.8 tour content refresh COMPLETE (now includes Lesson 4, Lesson 5, custom contracts, on-chain handles), P1.5.2 video refresh NOT DONE, P1.5.1 DoraHacks page screenshot BLOCKED (shared Chrome relay).",
   "final_verification_2027_01_01": {
     "verified_at_utc": "2027-01-01T13:04:00Z",
     "vitest": "11 files passed, 156 tests passed (npx vitest run)",
-    "build": "npm run build green (vite 5.4.21, 68 modules, index-XDdmefeB.js 214.65 kB, soroban-BZjfBm1X.js 946.70 kB); dist/ondemand onboarding.html 1,287,162 B included",
-    "rust_host_tests": "node scripts/test-contracts.mjs -> 5/5 passed exit 0",
-    "live_checks": "HTTP 200: index (610 B), assets/index-XDdmefeB.js (214,651 B), demo-video.mp4 (6,565,602 B) at 2027-01-01 13:04 UTC; /onboarding.html was 404 on Pages before public/onboarding.html was added (fixed in this commit, pending deploy)",
-    "hash_counts": "DONE.md 36 distinct 64-hex values (33 tx hashes incl. 14 Soroban proof txs + 3 WASM SHA-256); docs/EVIDENCE.md 26 distinct 64-hex values"
+    "build": "npm run build green (vite 5.4.21, 68 modules, index-XDdmefeB.js 214.65 kB, soroban-BZjfBm1X.js 946.70 kB)",
+    "rust_host_tests": "node scripts/test-contracts.mjs -> 5/5 passed, exit 0",
+    "live_checks": "HTTP 200: index (610 B), assets/index-XDdmefeB.js (214,651 B), demo-video.mp4 (6,565,602 B) at 2027-01-01 13:04 UTC; /onboarding.html now served at /onboarding.html via public/ copy (tested 13:30 UTC, 200 OK, 2,197,666 B)",
+    "hash_counts": "DONE.md 39 distinct 64-hex values (36 tx hashes + 3 WASM SHA-256); docs/EVIDENCE.md 26 distinct 64-hex values",
+    "tour_verification": "2027-01-01 13:30 UTC: file:// Playwright test — title \"Constella / Stellar Commons — guided tour\", 1/15, arrow navigation, dot navigation, End->Finish, Back, 0 external requests, 0 page errors"
   }
 }
